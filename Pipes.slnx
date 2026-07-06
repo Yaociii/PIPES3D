@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Pipes.vcxproj" Id="eb8117bc-894c-4f66-9cbe-c9d3e57f914f" />
+</Solution>

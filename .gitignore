@@ -1,0 +1,20 @@
+# Visual Studio 生成文件
+x64/
+Debug/
+Release/
+*.user
+*.vs/
+*.VC.db
+*.VC.opendb
+.vs/
+
+# 编译产物
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.log
+*.tlog
+
+# raylib.dll 会在生成后事件中自动复制，不用上传
+# 但 libs 里的源文件需要上传
