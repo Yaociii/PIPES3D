@@ -9,7 +9,7 @@ int main()
     {
         BeginDrawing();
         ClearBackground(RAYWHITE);
-        DrawText("rayl", 200, 280, 30, DARKGRAY);
+        DrawText("raylib success", 200, 280, 30, DARKGRAY);
         EndDrawing();
     }
 
