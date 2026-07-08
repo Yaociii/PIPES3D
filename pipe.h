@@ -1,0 +1,112 @@
+#pragma once
+#include<vector>
+#include<string>
+#include<utility>
+
+//六向定义
+enum class Direction {
+	RIGHT,  //+x
+	LEFT,  //-x
+	UP,   //+y
+	DOWN,  //-y
+	FRONT,  //+z
+	BACK   //-z
+};
+
+//管道类型
+enum class PipeType {
+	STRAIGHT,
+	L_BEND,
+	T_JUNC,
+	CROSS,
+	TERMINAL
+};
+
+//游戏状态
+enum class GameState {
+	MAIN_MENU,
+	LEVEL_SELECT,
+	PLAYING,
+	PAUSED,
+	LEVEL_COMPLETE
+	//预留 SETTINGS
+};
+
+//内联辅助函数 取反方向
+inline Direction opposistDir(Direction d) {
+	return static_cast<Direction>(
+		(static_cast<int>(d) % 2) == 0 ? static_cast<int>(d) + 1 : static_cast<int>(d) - 1
+		);
+}
+
+//管道数据结构
+//单个管道
+struct Pipe {
+	PipeType type;
+	int yRotation = 0;
+	int xRotation = 0;
+	bool isConnected = false;
+	bool hasWater = false;
+	void getInterfaces(bool out[6]) const;
+};
+
+
+// ---------- 棋盘数据结构 ----------
+
+// 水源/终端位置
+struct GridPos {
+    int layer = 0;
+    int row = 0;
+    int col = 0;
+};
+
+// 关卡数据
+struct LevelData {
+    std::string name;                    // 关卡名称
+    int width = 3;                      // 列数（X轴）
+    int height = 3;                      // 行数（Z轴）
+    int depth = 1;                      // 层数（Y轴，1=纯2D）
+    GridPos source;                      // 水源起始位置
+    std::vector<GridPos> terminals;      // 所有终端管位置
+
+    // 棋盘数据：cells[layer][row][col]
+    std::vector<std::vector<std::vector<Pipe>>> cells;
+};
+
+// ---------- 全局游戏状态 ----------
+
+//游戏配置（预留）
+struct GameConfig {
+    float musicVolume = 0.8f;
+    float sfxVolume = 1.0f;
+    // 扩展预留: bool showGrid, bool showHints, ...
+};
+
+
+// 游戏运行时状态（单例，在main.cpp中定义）
+struct GameRuntime {
+    GameState state = GameState::MAIN_MENU;
+    int currentLevel = 0;          // 当前关卡索引
+    int moveCount = 0;          // 操作步数
+    float elapsedTime = 0.0f;       // 当前关卡用时（秒）
+
+    // 当前选中管道（-1表示未选中）
+    int selectedLayer = -1;
+    int selectedRow = -1;
+    int selectedCol = -1;
+
+    // 当前编辑层（选中管道时自动更新为该管道所在层）
+    int activeLayer = 0;
+
+    // 重置用：保存所有管道初始的 yRotation 和 xRotation
+    // initialRot[layer][row][col] = { yRot, xRot }
+    std::vector<std::vector<std::vector<std::pair<int, int>>>> initialRot;
+
+    // 标记位（模块间通信）
+    bool boardChanged = false;  // 管道被旋转，需重新BFS
+    bool connectivityUpdated = false;  // BFS完成，渲染需刷新颜色
+    bool levelLoaded = false;  // 新关卡加载，渲染需重建
+
+    //游戏配置（为音乐音效预留）
+    GameConfig config;
+};

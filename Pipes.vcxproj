@@ -18,6 +18,21 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="bfs_solver.cpp" />
+    <ClCompile Include="level\level_data.cpp" />
+    <ClCompile Include="level\level_manager.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="pipe.cpp" />
+    <ClCompile Include="restart_manager.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="bfs_solver.h" />
+    <ClInclude Include="level\level_data.h" />
+    <ClInclude Include="level\level_manager.h" />
+    <ClInclude Include="pipe.h" />
+    <ClInclude Include="restart_manager.h" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
@@ -141,9 +156,6 @@
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
   </ItemDefinitionGroup>
-  <ItemGroup>
-    <ClCompile Include="FileName.cpp" />
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
