@@ -44,7 +44,7 @@ inline Direction opposistDir(Direction d) {
 struct Pipe {
 	PipeType type;
 	int yRotation = 0;
-	int xRoation = 0;
+	int xRotation = 0;
 	bool isConnected = false;
 	bool hasWater = false;
 	void getInterfaces(bool out[6]) const;
