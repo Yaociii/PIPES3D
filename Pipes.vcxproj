@@ -19,27 +19,41 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="camera_control.cpp" />
     <ClCompile Include="core\bfs_solver.cpp" />
+    <ClCompile Include="input_handler.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="core\pipe.cpp" />
     <ClCompile Include="core\restart_manager.cpp" />
     <ClCompile Include="level\level_data.cpp" />
     <ClCompile Include="level\level_manager.cpp" />
+    <ClCompile Include="pipe_selection.cpp" />
     <ClCompile Include="render\board_visual.cpp" />
     <ClCompile Include="render\pipe_model.cpp" />
     <ClCompile Include="render\renderer.cpp" />
     <ClCompile Include="render\water_effect.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="camera_control.h" />
     <ClInclude Include="core\bfs_solver.h" />
     <ClInclude Include="core\pipe.h" />
     <ClInclude Include="core\restart_manager.h" />
+    <ClInclude Include="input_handler.h" />
     <ClInclude Include="level\level_data.h" />
     <ClInclude Include="level\level_manager.h" />
+    <ClInclude Include="pipe_selection.h" />
     <ClInclude Include="render\board_visual.h" />
     <ClInclude Include="render\pipe_model.h" />
     <ClInclude Include="render\renderer.h" />
     <ClInclude Include="render\water_effect.h" />
+    <ClInclude Include="resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Pipes.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Pipes.aps" />
+    <None Include="Pipes.slnx" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
