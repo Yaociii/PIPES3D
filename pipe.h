@@ -16,7 +16,7 @@ enum class Direction {
 //管道类型
 enum class PipeType {
     EMPTY,
-	STRAIGHT,
+    STRAIGHT,
 	L_BEND,
 	T_JUNC,
 	CROSS,

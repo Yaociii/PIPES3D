@@ -20,12 +20,16 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="bfs_solver.cpp" />
+    <ClCompile Include="level\level_data.cpp" />
+    <ClCompile Include="level\level_manager.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="pipe.cpp" />
     <ClCompile Include="restart_manager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="bfs_solver.h" />
+    <ClInclude Include="level\level_data.h" />
+    <ClInclude Include="level\level_manager.h" />
     <ClInclude Include="pipe.h" />
     <ClInclude Include="restart_manager.h" />
   </ItemGroup>
