@@ -2,7 +2,7 @@
 #pragma once
 
 #include "raylib.h"
-#include "pipe.h"
+#include "../core/pipe.h"
 
 // 棋盘渲染配置
 struct RenderConfig {

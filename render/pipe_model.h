@@ -2,7 +2,7 @@
 // pipe_model.h
 #pragma once
 #include "raylib.h"
-#include "pipe.h"  
+#include "../core/pipe.h"  
 #include <vector>
 
 // ✅ 参数改为 rotationHistory

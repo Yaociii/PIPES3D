@@ -13,69 +13,96 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="头文件\core">
+      <UniqueIdentifier>{f936ec7a-b7c1-414f-b2c6-07c8d6f6a718}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\render">
+      <UniqueIdentifier>{3f9fb571-d8d0-43e2-b36b-35a9b90bf4e3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\level">
+      <UniqueIdentifier>{1efafc24-6fab-4c70-8597-ba054cac9379}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\ui">
+      <UniqueIdentifier>{ceaa2ebe-31d4-4f76-902f-b2e0dd7a5252}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\interact">
+      <UniqueIdentifier>{7ef9b556-9b05-4c3b-9f29-18d6983f7a2a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\core">
+      <UniqueIdentifier>{bd8940c6-b10c-4e27-b9bb-9d025d1391aa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\ui">
+      <UniqueIdentifier>{ef124bfb-6527-49c4-951e-52a0b5e87f7a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\interact">
+      <UniqueIdentifier>{66364b94-305e-48ff-8220-89cc8fca2547}</UniqueIdentifier>
+    </Filter>
     <Filter Include="源文件\render">
-      <UniqueIdentifier>{88a7eaed-4368-4558-ac99-9ed2a9428deb}</UniqueIdentifier>
+      <UniqueIdentifier>{85c09b93-3bee-4717-b661-0901b0b1533e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\level">
+      <UniqueIdentifier>{861a40ee-bf92-4307-991d-22a9aa5e0829}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="pipe.cpp">
-      <Filter>源文件</Filter>
+    <ClCompile Include="core\bfs_solver.cpp">
+      <Filter>源文件\core</Filter>
     </ClCompile>
-    <ClCompile Include="bfs_solver.cpp">
-      <Filter>源文件</Filter>
+    <ClCompile Include="core\pipe.cpp">
+      <Filter>源文件\core</Filter>
     </ClCompile>
-    <ClCompile Include="restart_manager.cpp">
-      <Filter>源文件</Filter>
+    <ClCompile Include="core\restart_manager.cpp">
+      <Filter>源文件\core</Filter>
     </ClCompile>
     <ClCompile Include="level\level_data.cpp">
-      <Filter>源文件</Filter>
+      <Filter>源文件\level</Filter>
     </ClCompile>
     <ClCompile Include="level\level_manager.cpp">
-      <Filter>源文件</Filter>
+      <Filter>源文件\level</Filter>
     </ClCompile>
-    <ClCompile Include="board_visual.cpp">
+    <ClCompile Include="render\board_visual.cpp">
       <Filter>源文件\render</Filter>
     </ClCompile>
-    <ClCompile Include="pipe_model.cpp">
+    <ClCompile Include="render\pipe_model.cpp">
       <Filter>源文件\render</Filter>
     </ClCompile>
-    <ClCompile Include="renderer.cpp">
+    <ClCompile Include="render\renderer.cpp">
       <Filter>源文件\render</Filter>
     </ClCompile>
-    <ClCompile Include="water_effect.cpp">
+    <ClCompile Include="render\water_effect.cpp">
       <Filter>源文件\render</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="pipe.h">
-      <Filter>头文件</Filter>
+    <ClInclude Include="core\bfs_solver.h">
+      <Filter>头文件\core</Filter>
     </ClInclude>
-    <ClInclude Include="bfs_solver.h">
-      <Filter>头文件</Filter>
+    <ClInclude Include="core\pipe.h">
+      <Filter>头文件\core</Filter>
     </ClInclude>
-    <ClInclude Include="restart_manager.h">
-      <Filter>头文件</Filter>
+    <ClInclude Include="core\restart_manager.h">
+      <Filter>头文件\core</Filter>
     </ClInclude>
-    <ClInclude Include="level\level_data.h">
-      <Filter>头文件</Filter>
+    <ClInclude Include="render\board_visual.h">
+      <Filter>头文件\render</Filter>
+    </ClInclude>
+    <ClInclude Include="render\pipe_model.h">
+      <Filter>头文件\render</Filter>
+    </ClInclude>
+    <ClInclude Include="render\renderer.h">
+      <Filter>头文件\render</Filter>
+    </ClInclude>
+    <ClInclude Include="render\water_effect.h">
+      <Filter>头文件\render</Filter>
     </ClInclude>
     <ClInclude Include="level\level_manager.h">
-      <Filter>头文件</Filter>
+      <Filter>头文件\level</Filter>
     </ClInclude>
-    <ClInclude Include="board_visual.h">
-      <Filter>源文件\render</Filter>
-    </ClInclude>
-    <ClInclude Include="pipe_model.h">
-      <Filter>源文件\render</Filter>
-    </ClInclude>
-    <ClInclude Include="renderer.h">
-      <Filter>源文件\render</Filter>
-    </ClInclude>
-    <ClInclude Include="water_effect.h">
-      <Filter>源文件\render</Filter>
+    <ClInclude Include="level\level_data.h">
+      <Filter>头文件\level</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
