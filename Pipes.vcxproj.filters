@@ -13,6 +13,9 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="源文件\inter">
+      <UniqueIdentifier>{385a46e6-f08f-4ae1-9820-cd68d4a0a816}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -27,6 +30,15 @@
     <ClCompile Include="restart_manager.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="input_handler.cpp">
+      <Filter>源文件\inter</Filter>
+    </ClCompile>
+    <ClCompile Include="camera_control.cpp">
+      <Filter>源文件\inter</Filter>
+    </ClCompile>
+    <ClCompile Include="pipe_selection.cpp">
+      <Filter>源文件\inter</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pipe.h">
@@ -38,5 +50,22 @@
     <ClInclude Include="restart_manager.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="input_handler.h">
+      <Filter>源文件\inter</Filter>
+    </ClInclude>
+    <ClInclude Include="pipe_selection.h">
+      <Filter>源文件\inter</Filter>
+    </ClInclude>
+    <ClInclude Include="camera_control.h">
+      <Filter>源文件\inter</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Pipes.rc">
+      <Filter>资源文件</Filter>
+    </ResourceCompile>
   </ItemGroup>
 </Project>

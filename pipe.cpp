@@ -46,21 +46,35 @@ void Pipe::getInterfaces(bool out[6]) const {
 		break;
 	}
 
-	//绕y轴旋转yRotation次 自上往下看绕y轴逆时针旋转90度
-	for (int r = 0; r < yRotation; r++) {
-		bool tmp = out[(int)Direction::RIGHT];
-		out[(int)Direction::RIGHT] = out[(int)Direction::FRONT];
-		out[(int)Direction::FRONT] = out[(int)Direction::LEFT];
-		out[(int)Direction::LEFT] = out[(int)Direction::BACK];
-		out[(int)Direction::BACK] = tmp;
-	}
-
-	//绕x轴旋转xRotation次  自右往左看绕x轴顺时针旋转90度
-	for (int r = 0; r < xRotation; r++) {
-		bool tmp = out[(int)Direction::UP];
-		out[(int)Direction::UP] = out[(int)Direction::FRONT];
-		out[(int)Direction::FRONT]=out[(int)Direction::DOWN];
-		out[(int)Direction::DOWN]=out[(int)Direction::BACK];
-		out[(int)Direction::BACK] = tmp;
+	// 按序列重放所有旋转
+	for (int op : rotationHistory) {
+		if (op == 0) {        // Y轴逆时针
+			bool tmp = out[(int)Direction::RIGHT];
+			out[(int)Direction::RIGHT] = out[(int)Direction::FRONT];
+			out[(int)Direction::FRONT] = out[(int)Direction::LEFT];
+			out[(int)Direction::LEFT] = out[(int)Direction::BACK];
+			out[(int)Direction::BACK] = tmp;
+		}
+		else if (op == 1) {   // Y轴顺时针
+			bool tmp = out[(int)Direction::RIGHT];
+			out[(int)Direction::RIGHT] = out[(int)Direction::BACK];
+			out[(int)Direction::BACK] = out[(int)Direction::LEFT];
+			out[(int)Direction::LEFT] = out[(int)Direction::FRONT];
+			out[(int)Direction::FRONT] = tmp;
+		}
+		else if (op == 2) {   // X轴顺时针
+			bool tmp = out[(int)Direction::UP];
+			out[(int)Direction::UP] = out[(int)Direction::FRONT];
+			out[(int)Direction::FRONT] = out[(int)Direction::DOWN];
+			out[(int)Direction::DOWN] = out[(int)Direction::BACK];
+			out[(int)Direction::BACK] = tmp;
+		}
+		else if (op == 3) {   // X轴逆时针
+			bool tmp = out[(int)Direction::UP];
+			out[(int)Direction::UP] = out[(int)Direction::BACK];
+			out[(int)Direction::BACK] = out[(int)Direction::DOWN];
+			out[(int)Direction::DOWN] = out[(int)Direction::FRONT];
+			out[(int)Direction::FRONT] = tmp;
+		}
 	}
 }

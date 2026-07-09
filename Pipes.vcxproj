@@ -22,16 +22,25 @@
     <ClCompile Include="bfs_solver.cpp" />
     <ClCompile Include="level\level_data.cpp" />
     <ClCompile Include="level\level_manager.cpp" />
+    <ClCompile Include="camera_control.cpp" />
+    <ClCompile Include="input_handler.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="pipe.cpp" />
+    <ClCompile Include="pipe_selection.cpp" />
     <ClCompile Include="restart_manager.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="camera_control.h" />
     <ClInclude Include="bfs_solver.h" />
     <ClInclude Include="level\level_data.h" />
     <ClInclude Include="level\level_manager.h" />
     <ClInclude Include="pipe.h" />
+    <ClInclude Include="pipe_selection.h" />
+    <ClInclude Include="resource.h" />
     <ClInclude Include="restart_manager.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Pipes.rc" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
