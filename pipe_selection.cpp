@@ -42,7 +42,7 @@ void SelectionInit(int& selectedIndex)
 
 void SelectionUpdate(int& selectedIndex, Camera3D rayCam, Vector3 positions[], int totalBlocks, float blockSize)
 {
-    // 1. 鼠标左键拾取（去掉Shift切换逻辑，固定表面选中）
+    // 1. 鼠标左键拾取
     if (InputIsMouseButtonDown(MOUSE_BUTTON_LEFT))
     {
         Ray ray = GetScreenToWorldRay(GetMousePosition(), rayCam);
