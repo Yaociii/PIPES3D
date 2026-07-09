@@ -13,6 +13,9 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="源文件\render">
+      <UniqueIdentifier>{88a7eaed-4368-4558-ac99-9ed2a9428deb}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -27,6 +30,24 @@
     <ClCompile Include="restart_manager.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="level\level_data.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="level\level_manager.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="board_visual.cpp">
+      <Filter>源文件\render</Filter>
+    </ClCompile>
+    <ClCompile Include="pipe_model.cpp">
+      <Filter>源文件\render</Filter>
+    </ClCompile>
+    <ClCompile Include="renderer.cpp">
+      <Filter>源文件\render</Filter>
+    </ClCompile>
+    <ClCompile Include="water_effect.cpp">
+      <Filter>源文件\render</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pipe.h">
@@ -37,6 +58,24 @@
     </ClInclude>
     <ClInclude Include="restart_manager.h">
       <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="level\level_data.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="level\level_manager.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="board_visual.h">
+      <Filter>源文件\render</Filter>
+    </ClInclude>
+    <ClInclude Include="pipe_model.h">
+      <Filter>源文件\render</Filter>
+    </ClInclude>
+    <ClInclude Include="renderer.h">
+      <Filter>源文件\render</Filter>
+    </ClInclude>
+    <ClInclude Include="water_effect.h">
+      <Filter>源文件\render</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
