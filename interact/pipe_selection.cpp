@@ -1,7 +1,7 @@
 #include "pipe_selection.h"
 #include "input_handler.h"
 #include "resource.h"
-#include "pipe.h"
+#include "../core/pipe.h"
 
 // 全局网格与渲染配置
 #define GRID_SIZE 4
