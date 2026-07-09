@@ -49,9 +49,14 @@ inline bool isPipe(PipeType t) {
 //单个管道
 struct Pipe {
 	PipeType type;
-	int yRotation = 0;
-	int xRotation = 0;
-	bool isConnected = false;
+    
+     //旋转操作序列， 0=Y轴逆时针，1=Y轴顺时针，2=X轴顺时针，3=X轴逆时针
+    std::vector<int> rotationHistory;
+
+    //连通性
+    bool isConnected = false;
+
+    //接口方向
 	void getInterfaces(bool out[6]) const;
 };
 
@@ -105,9 +110,9 @@ struct GameRuntime {
     // 当前编辑层（选中管道时自动更新为该管道所在层）
     int activeLayer = 0;
 
-    // 重置用：保存所有管道初始的 yRotation 和 xRotation
-    // initialRot[layer][row][col] = { yRot, xRot }
-    std::vector<std::vector<std::vector<std::pair<int, int>>>> initialRot;
+    // 重置用：保存所有管道初始的旋转操作序列
+    // initialRot[layer][row][col] = initialHistory
+    std::vector<std::vector<std::vector<std::vector<int>>>> initialHistory;
 
     // 标记位（模块间通信）
     bool boardChanged = false;  // 管道被旋转，需重新BFS

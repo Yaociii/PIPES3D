@@ -51,7 +51,7 @@ bool SolveBFS(LevelData& level) {
 				continue;
 
 			//对应接口是否连通
-			else {
+			
 				bool out[6],in[6];
 				level.cells[cur.layer][cur.row][cur.col].getInterfaces(out);
 				level.cells[np.layer][np.row][np.col].getInterfaces(in);
@@ -62,7 +62,6 @@ bool SolveBFS(LevelData& level) {
 					q.push(np);
 				}
 
-			}
 		}
 
 	}
