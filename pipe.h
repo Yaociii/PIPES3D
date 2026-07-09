@@ -15,7 +15,8 @@ enum class Direction {
 
 //管道类型
 enum class PipeType {
-	STRAIGHT,
+    EMPTY,
+    STRAIGHT,
 	L_BEND,
 	T_JUNC,
 	CROSS,
@@ -33,10 +34,15 @@ enum class GameState {
 };
 
 //内联辅助函数 取反方向
-inline Direction opposistDir(Direction d) {
+inline Direction oppositeDir(Direction d) {
 	return static_cast<Direction>(
 		(static_cast<int>(d) % 2) == 0 ? static_cast<int>(d) + 1 : static_cast<int>(d) - 1
 		);
+}
+
+//内联辅助函数 判断是否为管道
+inline bool isPipe(PipeType t) {
+    return t != PipeType::EMPTY;
 }
 
 //管道数据结构
@@ -86,6 +92,8 @@ struct GameConfig {
 // 游戏运行时状态（单例，在main.cpp中定义）
 struct GameRuntime {
     GameState state = GameState::MAIN_MENU;
+
+    //游戏内状态
     int currentLevel = 0;          // 当前关卡索引
     int moveCount = 0;          // 操作步数
     float elapsedTime = 0.0f;       // 当前关卡用时（秒）
@@ -106,6 +114,7 @@ struct GameRuntime {
     bool boardChanged = false;  // 管道被旋转，需重新BFS
     bool connectivityUpdated = false;  // BFS完成，渲染需刷新颜色
     bool levelLoaded = false;  // 新关卡加载，渲染需重建
+    bool levelCompleted = false;//关卡通关，渲染通关效果
 
     //游戏配置（为音乐音效预留）
     GameConfig config;
