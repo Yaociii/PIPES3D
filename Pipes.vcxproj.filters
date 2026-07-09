@@ -16,6 +16,9 @@
     <Filter Include="源文件\inter">
       <UniqueIdentifier>{385a46e6-f08f-4ae1-9820-cd68d4a0a816}</UniqueIdentifier>
     </Filter>
+    <Filter Include="源文件\render">
+      <UniqueIdentifier>{88a7eaed-4368-4558-ac99-9ed2a9428deb}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -30,6 +33,9 @@
     <ClCompile Include="restart_manager.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="level\level_data.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
     <ClCompile Include="input_handler.cpp">
       <Filter>源文件\inter</Filter>
     </ClCompile>
@@ -38,6 +44,21 @@
     </ClCompile>
     <ClCompile Include="pipe_selection.cpp">
       <Filter>源文件\inter</Filter>
+    </ClCompile>
+    <ClCompile Include="level\level_manager.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="board_visual.cpp">
+      <Filter>源文件\render</Filter>
+    </ClCompile>
+    <ClCompile Include="pipe_model.cpp">
+      <Filter>源文件\render</Filter>
+    </ClCompile>
+    <ClCompile Include="renderer.cpp">
+      <Filter>源文件\render</Filter>
+    </ClCompile>
+    <ClCompile Include="water_effect.cpp">
+      <Filter>源文件\render</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -49,6 +70,24 @@
     </ClInclude>
     <ClInclude Include="restart_manager.h">
       <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="level\level_data.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="level\level_manager.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="board_visual.h">
+      <Filter>源文件\render</Filter>
+    </ClInclude>
+    <ClInclude Include="pipe_model.h">
+      <Filter>源文件\render</Filter>
+    </ClInclude>
+    <ClInclude Include="renderer.h">
+      <Filter>源文件\render</Filter>
+    </ClInclude>
+    <ClInclude Include="water_effect.h">
+      <Filter>源文件\render</Filter>
     </ClInclude>
     <ClInclude Include="resource.h">
       <Filter>头文件</Filter>

@@ -20,6 +20,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="bfs_solver.cpp" />
+    <ClCompile Include="board_visual.cpp" />
     <ClCompile Include="level\level_data.cpp" />
     <ClCompile Include="level\level_manager.cpp" />
     <ClCompile Include="camera_control.cpp" />
@@ -27,17 +28,24 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="pipe.cpp" />
     <ClCompile Include="pipe_selection.cpp" />
+    <ClCompile Include="pipe_model.cpp" />
+    <ClCompile Include="renderer.cpp" />
     <ClCompile Include="restart_manager.cpp" />
+    <ClCompile Include="water_effect.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="camera_control.h" />
     <ClInclude Include="bfs_solver.h" />
+    <ClInclude Include="board_visual.h" />
     <ClInclude Include="level\level_data.h" />
     <ClInclude Include="level\level_manager.h" />
     <ClInclude Include="pipe.h" />
+    <ClInclude Include="pipe_model.h" />
+    <ClInclude Include="renderer.h" />
     <ClInclude Include="pipe_selection.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="restart_manager.h" />
+    <ClInclude Include="water_effect.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Pipes.rc" />
