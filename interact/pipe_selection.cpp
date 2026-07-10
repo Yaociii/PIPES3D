@@ -4,9 +4,7 @@
 #include "../core/pipe.h"
 
 // 全局网格与渲染配置
-#define GRID_SIZE 4
 #define BLOCKSIZE 2.0f
-#define GAP 0.05f
 
 // 内部工具函数：射线拾取，返回命中的最近方块索引（固定表面选中模式）
 // 未命中返回-1
@@ -63,14 +61,13 @@ void SelectionUpdate(Vector3& selectedIndex, Camera3D rayCam, const LevelData& l
 
     Vector3 nextIndex = selectedIndex;
     
-    if (InputIsKeyPressed(KEY_UP) && !InputIsKeyDown(KEY_LEFT_SHIFT)) nextIndex.y += 1;
-    if (InputIsKeyPressed(KEY_DOWN) && !InputIsKeyDown(KEY_LEFT_SHIFT)) nextIndex.y -= 1;
-    if (InputIsKeyPressed(KEY_LEFT) && !InputIsKeyDown(KEY_LEFT_SHIFT)) nextIndex.x -= 1;
-    if (InputIsKeyPressed(KEY_RIGHT) && !InputIsKeyDown(KEY_LEFT_SHIFT)) nextIndex.x +=1;
-    if (nextIndex.x >= level.width) {
-        nextIndex.z += 1;
-        nextIndex.x = 0;
-    }
+    if (InputIsKeyPressed(KEY_KP_7)) nextIndex.y += 1;
+    if (InputIsKeyPressed(KEY_KP_9)) nextIndex.y -= 1;
+    if (InputIsKeyPressed(KEY_KP_8)) nextIndex.z -= 1;
+    if (InputIsKeyPressed(KEY_KP_5)) nextIndex.z +=1;
+    if (InputIsKeyPressed(KEY_KP_4)) nextIndex.x -= 1;
+    if (InputIsKeyPressed(KEY_KP_6)) nextIndex.x += 1;
+
     // 边界校验，合法才更新
     if (nextIndex.x >= 0 && nextIndex.y < level.height &&nextIndex.x < level.width && nextIndex.y >=0 &&nextIndex.z >=0 && nextIndex.z < level.depth)
     {
@@ -101,6 +98,5 @@ bool HandlePipeRotation(Vector3 selectedIndex, std::vector<int>& rotationHistory
         rotationHistory.push_back(3);
         rotated = true;
     }
-
     return rotated;
 }

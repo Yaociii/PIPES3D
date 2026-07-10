@@ -2,11 +2,9 @@
 #include "input_handler.h"
 #include "../level/level_manager.h"
 #include "raylib.h"
-#include "../render/pipe_model.h"
+#include "../render/renderer.h"
 
-//默认设置长宽高
-#define BLOCKSIZE 2.0f //方块长宽高
-#define GRIDSIZE 2.0f  //网格长宽高
+static RenderConfig g_config;
 
 // 俯仰角限制：最大±85°，防止相机翻转
 const float MAX_ALTITUDE = 85.0f * DEG2RAD;
@@ -16,7 +14,7 @@ void CameraInit(OrbitCamera& cam,const LevelData& level)
 {
     cam.target = Vector3{ 0, 0, 0 };
     // 根据网格大小自动计算初始距离，保证完整显示
-    cam.distance = BLOCKSIZE * GRIDSIZE * 1.8f;
+    cam.distance = g_config.cellSize * g_config.cellSize * 1.8f;
     // 初始视角：45度水平 + 35度俯视
     cam.azimuth = 45.0f * DEG2RAD;
     cam.altitude = 35.0f * DEG2RAD;
@@ -24,24 +22,9 @@ void CameraInit(OrbitCamera& cam,const LevelData& level)
     cam.rotateSpeed = 0.003f;
     cam.zoomSpeed = 0.1f;
     cam.panSpeed = 0.08f;
-    cam.minDistance = BLOCKSIZE * 2;
-    cam.maxDistance = GRIDSIZE * BLOCKSIZE * 5;
-    
-    //开始渲染
-    float halfTotalx = (level.width - 1) * BLOCKSIZE * 0.5f;
-    float halfTotaly = (level.depth - 1) * BLOCKSIZE * 0.5f;
-    float halfTotalz = (level.height - 1) * BLOCKSIZE * 0.5f;
-    //渲染关卡
-    for (int i = 0; i < level.width; i++) {   //x
-        for (int j = 0; j < level.height; j++) { //y
-            for (int k = 0; k < level.depth; k++) {  //z
-                float x = i*BLOCKSIZE - halfTotalx;
-                float z = j*BLOCKSIZE - halfTotalz;
-                float y = k *BLOCKSIZE - halfTotaly;
-                DrawPipeModel(level.cells[i][j][k].type,level.cells[i][j][k].rotationHistory,Vector3{x,y,z},BLOCKSIZE,RED,false,false);
-            }
-        }
-    }
+    cam.minDistance = g_config.cellSize * 2;
+    cam.maxDistance = g_config.cellSize * g_config.cellSize * 5;
+
 }
 
 void CameraUpdate(OrbitCamera& cam)
