@@ -95,7 +95,6 @@ void AttachLevelToRuntime(const LevelData& data, GameRuntime& runtime) {
     runtime.connectivityUpdated = false;
     runtime.levelLoaded = true;
     runtime.levelCompleted = false;
-    runtime.state = GameState::PLAYING;
 }
 
 void SaveProgress(int index) {
