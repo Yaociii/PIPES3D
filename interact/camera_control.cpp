@@ -1,6 +1,6 @@
 #include "camera_control.h"
 #include "input_handler.h"
-#include "../level/level_data.h"
+#include "../level/level_manager.h"
 #include "raylib.h"
 #include "../render/pipe_model.h"
 
@@ -31,17 +31,6 @@ void CameraInit(OrbitCamera& cam,const LevelData& level)
     float halfTotalx = (level.width - 1) * BLOCKSIZE * 0.5f;
     float halfTotaly = (level.depth - 1) * BLOCKSIZE * 0.5f;
     float halfTotalz = (level.height - 1) * BLOCKSIZE * 0.5f;
-    //渲染关卡
-    for (int i = 0; i < level.width; i++) {   //x
-        for (int j = 0; j < level.height; j++) { //y
-            for (int k = 0; k < level.depth; k++) {  //z
-                float x = i*BLOCKSIZE - halfTotalx;
-                float z = j*BLOCKSIZE - halfTotalz;
-                float y = k *BLOCKSIZE - halfTotaly;
-                DrawPipeModel(level.cells[i][j][k].type,level.cells[i][j][k].rotationHistory,Vector3{x,y,z},BLOCKSIZE,RED,false,false);
-            }
-        }
-    }
 }
 
 void CameraUpdate(OrbitCamera& cam)

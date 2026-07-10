@@ -70,6 +70,9 @@ struct GridPos {
     int col = 0;
 };
 
+//渲染配置常量
+const float CELL_SIZE = 2.0f;   // 每个格子的边长（世界单位）
+
 // 关卡数据
 struct LevelData {
     std::string name;                    // 关卡名称

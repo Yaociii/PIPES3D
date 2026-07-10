@@ -52,6 +52,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="interact\Pipes.aps" />
+    <None Include="level_01.json" />
+    <None Include="level_02.json" />
+    <None Include="level_03.json" />
     <None Include="Pipes.slnx" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
