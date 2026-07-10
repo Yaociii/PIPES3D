@@ -28,9 +28,9 @@ void RenderBoard(const LevelData& level, const GameRuntime& rt) {
                 const Pipe& pipe = level.cells[layer][row][col];
 
                 // 计算世界坐标
-                float offsetX = -(width - 1) * cellSize * 0.5f;
-                float offsetZ = -(height - 1) * cellSize * 0.5f;
-                float y = layer * (cellSize + 0.3f);
+                float offsetX = -width  * cellSize * 0.5f;//1
+                float offsetZ = -height  * cellSize * 0.5f;//1
+                float y = layer * cellSize ;
                 Vector3 worldPos = {
                     offsetX + col * cellSize + cellSize * 0.5f,//+0.5cellSize
                     y + cellSize * 0.5,

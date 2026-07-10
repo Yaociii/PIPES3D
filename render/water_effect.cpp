@@ -24,7 +24,15 @@ Color GetPipeDisplayColor(const Pipe& pipe, bool isSelected,bool isSource) {
     if (pipe.isConnected) {
         return SKYBLUE;
     }
+   
+   //颜色混杂解决方案2
+    switch (pipe.type) {
+    case PipeType::STRAIGHT: return Color{ 100, 160, 130, 255 };  // 
+    case PipeType::L_BEND:   return Color{ 90, 148, 120, 255 };  // 
+    case PipeType::T_JUNC:   return Color{ 110, 170, 140, 255 };  // 
+    case PipeType::CROSS:    return Color{ 80, 138, 112, 255};  // 
+    default: return Color{ 95,155,125,255 };
+    }
+    
 
-    // 未连通 → 灰色
-    return GRAY;
 }
