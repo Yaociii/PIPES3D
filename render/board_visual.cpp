@@ -3,16 +3,11 @@
 
 void DrawBoardBase(int width, int height, int depth, float cellSize) {
     // 计算整体偏移使棋盘居中
-    float offsetX = -(width - 1) * cellSize * 0.5f;
-    float offsetZ = -(height - 1) * cellSize * 0.5f;
+    float offsetX = -width  * cellSize * 0.5f;//1
+    float offsetZ = -height  * cellSize * 0.5f;//1
 
     for (int layer = 0; layer <= depth; layer++) {
         float y = layer * cellSize;  // 层间垂直间距
-
-        // 半透明底板
-        Vector2 planeSize = { width * cellSize + 0.8f, height * cellSize + 0.8f };
-        Vector3 center = { offsetX + (width - 1) * cellSize * 0.5f, y - 0.05f, offsetZ + (height - 1) * cellSize * 0.5f };
-        //DrawPlane(center, planeSize, Color { 40, 40, 60, 180 });
 
         // 绘制该层网格线
         DrawGridLinesAtLayer(layer, width, height, cellSize);
@@ -24,25 +19,25 @@ void DrawBoardBase(int width, int height, int depth, float cellSize) {
 
 
 void DrawGridLinesAtLayer(int layer, int gridW, int gridH, float cellSize) {
-    float offsetX = -(gridW - 1) * cellSize * 0.5f;
-    float offsetZ = -(gridH - 1) * cellSize * 0.5f;
+    float offsetX = -gridW  * cellSize * 0.5f;//1
+    float offsetZ = -gridH  * cellSize * 0.5f;//1
     float y = layer * cellSize;
 
     for (int i = 0; i <= gridW; i++) {
         float x = offsetX + i * cellSize;
-        DrawLine3D({ x, y, offsetZ }, { x, y, offsetZ + gridH * cellSize }, { 80, 80, 120, 150 });
+        DrawLine3D({ x, y, offsetZ }, { x, y, offsetZ + gridH * cellSize }, { 80, 80, 120, 50 });
 
     }
     for (int i = 0; i <= gridH; i++) {
         float z = offsetZ + i * cellSize;
-        DrawLine3D({ offsetX, y, z }, { offsetX + gridW * cellSize, y, z }, { 80, 80, 120, 150 });
+        DrawLine3D({ offsetX, y, z }, { offsetX + gridW * cellSize, y, z }, { 80, 80, 120, 50 });
     }
 }
 void DrawLayerConnectors(int width, int height, int depth, float cellSize)
 {
-    float offsetX = -(width - 1) * cellSize * 0.5f;
-    float offsetZ = -(height - 1) * cellSize * 0.5f;
-    Color verticalColor = Color{ 60, 60, 100, 100 };
+    float offsetX = -width  * cellSize * 0.5f;//1
+    float offsetZ = -height * cellSize * 0.5f;//1
+    Color verticalColor = Color{ 60, 60, 100, 50 };
 
     for (int layer = 0; layer <= depth - 1; layer++)
     {
@@ -61,7 +56,7 @@ void DrawLayerConnectors(int width, int height, int depth, float cellSize)
                 (
                     { x, yBottom, z },
                     { x, yTop, z },
-                    0.03f, 0.03f, 4,
+                    0.01f, 0.01f, 4,
                     verticalColor
                 );
             }

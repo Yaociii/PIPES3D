@@ -11,11 +11,11 @@ static void GetInterfaces(PipeType type, const std::vector<int>& rotationHistory
 }
 
 void DrawPipeModel(PipeType type, const std::vector<int>& rotationHistory,
-    Vector3 worldPos, float cellSize, Color color, bool selected,bool isSource)
+    Vector3 worldPos, float cellSize, Color color, bool selected, bool isSource)
 {
     float halfSize = cellSize * 0.5f;
-    float radius = cellSize * 0.2f;
-    float ballR = cellSize * 0.3f;
+    float radius = cellSize * 0.1f;
+    float ballR = cellSize * 0.2f;
 
     //1. 画管道主体（根据接口方向画圆柱）
     bool faces[6];
@@ -46,6 +46,9 @@ void DrawPipeModel(PipeType type, const std::vector<int>& rotationHistory,
             worldPos.z + dirs[i].z * halfSize
         };
         DrawCylinderEx(start, end, radius, radius, 6, color);
+        //颜色混杂解决方案3  描边
+        DrawCylinderWiresEx(start, end, radius, radius, 6, Color { 30, 30, 40, 200 });
+
     }
 
     //2. 画中心球体（连接节点
@@ -53,22 +56,11 @@ void DrawPipeModel(PipeType type, const std::vector<int>& rotationHistory,
         color = RED;
         }
     DrawSphere(worldPos, ballR, color);
+    //颜色混杂解决方案3  描边
+    DrawSphereWires(worldPos, ballR, 12, 4, Color { 30, 30, 40, 200 });
 
-    //3. 如果是终端管，画封盖
-    if (type == PipeType::TERMINAL) {
-        // 找到唯一接口方向
-        for (int i = 0; i < 6; i++) {
-            if (faces[i]) {
-                Vector3 capPos = {
-                    worldPos.x + dirs[i].x * halfSize,
-                    worldPos.y + dirs[i].y * halfSize,
-                    worldPos.z + dirs[i].z * halfSize
-                };
-                DrawSphere(capPos, radius * 0.8f, color);
-                break;
-            }
-        }
-    }
+    
+
 
     //4. 选中高亮线框（始终在最后绘制，覆盖在上面）
     if (selected) {
