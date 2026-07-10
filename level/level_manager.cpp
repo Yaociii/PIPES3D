@@ -58,7 +58,7 @@ static LevelData ParseLevelFromStream(std::istream& stream) {
 }
 
 LevelData LoadLevelByIndex(int index) {
-    std::string filename = "level_0" + std::to_string(index + 1) + ".json";
+    std::string filename = "level/level_0" + std::to_string(index + 1) + ".json";
 
     std::ifstream file(filename);
     if (!file.is_open()) {

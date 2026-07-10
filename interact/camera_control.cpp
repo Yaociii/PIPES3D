@@ -1,6 +1,6 @@
 #include "camera_control.h"
 #include "input_handler.h"
-#include "../level/level_data.h"
+#include "../level/level_manager.h"
 #include "raylib.h"
 #include "../render/pipe_model.h"
 
