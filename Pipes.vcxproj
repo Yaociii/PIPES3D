@@ -19,18 +19,40 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="bfs_solver.cpp" />
-    <ClCompile Include="level\level_manager.cpp" />
+    <ClCompile Include="core\bfs_solver.cpp" />
+    <ClCompile Include="interact\camera_control.cpp" />
+    <ClCompile Include="interact\input_handler.cpp" />
+    <ClCompile Include="interact\pipe_selection.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="pipe.cpp" />
-    <ClCompile Include="restart_manager.cpp" />
+    <ClCompile Include="core\pipe.cpp" />
+    <ClCompile Include="core\restart_manager.cpp" />
+    <ClCompile Include="level\level_manager.cpp" />
+    <ClCompile Include="render\board_visual.cpp" />
+    <ClCompile Include="render\pipe_model.cpp" />
+    <ClCompile Include="render\renderer.cpp" />
+    <ClCompile Include="render\water_effect.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="bfs_solver.h" />
+    <ClInclude Include="core\bfs_solver.h" />
+    <ClInclude Include="core\pipe.h" />
+    <ClInclude Include="core\restart_manager.h" />
+    <ClInclude Include="interact\camera_control.h" />
+    <ClInclude Include="interact\input_handler.h" />
+    <ClInclude Include="interact\pipe_selection.h" />
+    <ClInclude Include="interact\resource.h" />
     <ClInclude Include="json.hpp" />
     <ClInclude Include="level\level_manager.h" />
-    <ClInclude Include="pipe.h" />
-    <ClInclude Include="restart_manager.h" />
+    <ClInclude Include="render\board_visual.h" />
+    <ClInclude Include="render\pipe_model.h" />
+    <ClInclude Include="render\renderer.h" />
+    <ClInclude Include="render\water_effect.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="interact\Pipes.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="interact\Pipes.aps" />
+    <None Include="Pipes.slnx" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>

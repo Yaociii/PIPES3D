@@ -1,4 +1,4 @@
-﻿#include "level_manager.h"
+#include "level_manager.h"
 #include "../json.hpp"
 #include <fstream>
 #include <string>
@@ -69,6 +69,7 @@ LevelData LoadLevelByIndex(int index) {
 }
 
 void AttachLevelToRuntime(const LevelData& data, GameRuntime& runtime) {
+    // 保存所有管道的初始旋转序列（供 ResetLevel 使用）
     runtime.initialHistory.clear();
     runtime.initialHistory.resize(data.depth);
     for (int l = 0; l < data.depth; l++) {
@@ -104,7 +105,7 @@ void SaveProgress(int index) {
 
 int LoadProgress() {
     std::ifstream file("progress.dat");
-    int index = 0;
+    int index = 0;  // 默认返回 0（仅第1关解锁）
     if (file.is_open()) {
         file >> index;
     }
