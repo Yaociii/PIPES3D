@@ -31,6 +31,12 @@
     <ClCompile Include="render\pipe_model.cpp" />
     <ClCompile Include="render\renderer.cpp" />
     <ClCompile Include="render\water_effect.cpp" />
+    <ClCompile Include="ui\ui_button.cpp" />
+    <ClCompile Include="ui\ui_game.cpp" />
+    <ClCompile Include="ui\ui_main.cpp" />
+    <ClCompile Include="ui\ui_scene_init.cpp" />
+    <ClCompile Include="ui\ui_scene_render.cpp" />
+    <ClCompile Include="ui\ui_window.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core\bfs_solver.h" />
@@ -46,6 +52,13 @@
     <ClInclude Include="render\pipe_model.h" />
     <ClInclude Include="render\renderer.h" />
     <ClInclude Include="render\water_effect.h" />
+    <ClInclude Include="ui\ui_button.h" />
+    <ClInclude Include="ui\ui_const.h" />
+    <ClInclude Include="ui\ui_game.h" />
+    <ClInclude Include="ui\ui_scene_init.h" />
+    <ClInclude Include="ui\ui_scene_render.h" />
+    <ClInclude Include="ui\ui_scene_state.h" />
+    <ClInclude Include="ui\ui_window.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="interact\Pipes.rc" />

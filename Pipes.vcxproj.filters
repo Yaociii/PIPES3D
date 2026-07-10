@@ -22,9 +22,6 @@
     <Filter Include="头文件\level">
       <UniqueIdentifier>{1efafc24-6fab-4c70-8597-ba054cac9379}</UniqueIdentifier>
     </Filter>
-    <Filter Include="头文件\ui">
-      <UniqueIdentifier>{ceaa2ebe-31d4-4f76-902f-b2e0dd7a5252}</UniqueIdentifier>
-    </Filter>
     <Filter Include="头文件\interact">
       <UniqueIdentifier>{7ef9b556-9b05-4c3b-9f29-18d6983f7a2a}</UniqueIdentifier>
     </Filter>
@@ -42,6 +39,9 @@
     </Filter>
     <Filter Include="源文件\level">
       <UniqueIdentifier>{861a40ee-bf92-4307-991d-22a9aa5e0829}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\ui\ui">
+      <UniqueIdentifier>{ceaa2ebe-31d4-4f76-902f-b2e0dd7a5252}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -80,6 +80,24 @@
     </ClCompile>
     <ClCompile Include="render\water_effect.cpp">
       <Filter>源文件\render</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\ui_button.cpp">
+      <Filter>源文件\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\ui_game.cpp">
+      <Filter>源文件\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\ui_main.cpp">
+      <Filter>源文件\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\ui_scene_init.cpp">
+      <Filter>源文件\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\ui_scene_render.cpp">
+      <Filter>源文件\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\ui_window.cpp">
+      <Filter>源文件\ui</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -122,5 +140,38 @@
     <ClInclude Include="json.hpp">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="ui\ui_scene_init.h">
+      <Filter>源文件\ui\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="ui\ui_button.h">
+      <Filter>源文件\ui\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="ui\ui_const.h">
+      <Filter>源文件\ui\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="ui\ui_game.h">
+      <Filter>源文件\ui\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="ui\ui_scene_render.h">
+      <Filter>源文件\ui\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="ui\ui_scene_state.h">
+      <Filter>源文件\ui\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="ui\ui_window.h">
+      <Filter>源文件\ui\ui</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="interact\Pipes.rc">
+      <Filter>资源文件</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="interact\Pipes.aps" />
+    <None Include="level_01.json" />
+    <None Include="level_02.json" />
+    <None Include="level_03.json" />
+    <None Include="Pipes.slnx" />
   </ItemGroup>
 </Project>
