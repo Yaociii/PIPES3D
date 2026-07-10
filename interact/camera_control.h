@@ -20,7 +20,7 @@ struct OrbitCamera {
 };
 
 // 初始化相机，自动适配网格大小居中
-void CameraInit(OrbitCamera& cam, int gridSize, float blockSize, float gap);
+void CameraInit(OrbitCamera& cam, const LevelData& level);
 // 每帧更新：处理右键旋转、滚轮缩放、WASD平移
 void CameraUpdate(OrbitCamera& cam);
 // 转换为Raylib原生Camera3D，供渲染/射线检测使用
