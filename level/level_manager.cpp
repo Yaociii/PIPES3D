@@ -1,5 +1,6 @@
 #include "level_manager.h"
 #include "../json.hpp"
+#include <cstdio>
 #include <fstream>
 #include <string>
 
@@ -58,7 +59,8 @@ static LevelData ParseLevelFromStream(std::istream& stream) {
 }
 
 LevelData LoadLevelByIndex(int index) {
-    std::string filename = "level/level_0" + std::to_string(index + 1) + ".json";
+    char filename[64];
+    std::snprintf(filename, sizeof(filename), "level/level_%02d.json", index + 1);
 
     std::ifstream file(filename);
     if (!file.is_open()) {
