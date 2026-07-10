@@ -14,10 +14,13 @@ struct OrbitCamera {
     float panSpeed;          // WASD平移速度
     float minDistance;       // 最小距离（防穿模）
     float maxDistance;       // 最大距离（防拉太远）
+
+    Vector2 lastMousePos;    // 上一帧鼠标位置（内部状态）
+    bool    initialized;     // 是否已初始化
 };
 
 // 初始化相机，自动适配网格大小居中
-void CameraInit(OrbitCamera& cam, int gridSize, float blockSize, float gap);
+void CameraInit(OrbitCamera& cam, const LevelData& level);
 // 每帧更新：处理右键旋转、滚轮缩放、WASD平移
 void CameraUpdate(OrbitCamera& cam);
 // 转换为Raylib原生Camera3D，供渲染/射线检测使用
