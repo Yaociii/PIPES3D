@@ -14,6 +14,9 @@ struct OrbitCamera {
     float panSpeed;          // WASD平移速度
     float minDistance;       // 最小距离（防穿模）
     float maxDistance;       // 最大距离（防拉太远）
+
+    Vector2 lastMousePos;    // 上一帧鼠标位置（内部状态）
+    bool    initialized;     // 是否已初始化
 };
 
 // 初始化相机，自动适配网格大小居中

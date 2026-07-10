@@ -1,16 +1,22 @@
 #include "camera_control.h"
 #include "input_handler.h"
+#include "../level/level_data.h"
+#include "raylib.h"
+#include "../render/pipe_model.h"
+
+//默认设置长宽高
+#define BLOCKSIZE 2.0f //方块长宽高
+#define GRIDSIZE 2.0f  //网格长宽高
 
 // 俯仰角限制：最大±85°，防止相机翻转
 const float MAX_ALTITUDE = 85.0f * DEG2RAD;
 const float MIN_ALTITUDE = -85.0f * DEG2RAD;
 
-void CameraInit(OrbitCamera& cam, int gridSize, float blockSize, float gap)
+void CameraInit(OrbitCamera& cam,const LevelData& level)
 {
-    float cellSize = blockSize + gap;
     cam.target = Vector3{ 0, 0, 0 };
     // 根据网格大小自动计算初始距离，保证完整显示
-    cam.distance = gridSize * cellSize * 1.8f;
+    cam.distance = BLOCKSIZE * GRIDSIZE * 1.8f;
     // 初始视角：45度水平 + 35度俯视
     cam.azimuth = 45.0f * DEG2RAD;
     cam.altitude = 35.0f * DEG2RAD;
@@ -18,8 +24,24 @@ void CameraInit(OrbitCamera& cam, int gridSize, float blockSize, float gap)
     cam.rotateSpeed = 0.003f;
     cam.zoomSpeed = 0.1f;
     cam.panSpeed = 0.08f;
-    cam.minDistance = blockSize * 2;
-    cam.maxDistance = gridSize * cellSize * 5;
+    cam.minDistance = BLOCKSIZE * 2;
+    cam.maxDistance = GRIDSIZE * BLOCKSIZE * 5;
+    
+    //开始渲染
+    float halfTotalx = (level.width - 1) * BLOCKSIZE * 0.5f;
+    float halfTotaly = (level.depth - 1) * BLOCKSIZE * 0.5f;
+    float halfTotalz = (level.height - 1) * BLOCKSIZE * 0.5f;
+    //渲染关卡
+    for (int i = 0; i < level.width; i++) {   //x
+        for (int j = 0; j < level.height; j++) { //y
+            for (int k = 0; k < level.depth; k++) {  //z
+                float x = i*BLOCKSIZE - halfTotalx;
+                float z = j*BLOCKSIZE - halfTotalz;
+                float y = k *BLOCKSIZE - halfTotaly;
+                DrawPipeModel(level.cells[i][j][k].type,level.cells[i][j][k].rotationHistory,Vector3{x,y,z},BLOCKSIZE,RED,false,false);
+            }
+        }
+    }
 }
 
 void CameraUpdate(OrbitCamera& cam)
@@ -54,7 +76,7 @@ void CameraUpdate(OrbitCamera& cam)
     if (Vector3Length(moveDir) > 0.001f)
     {
         moveDir = Vector3Normalize(moveDir);
-        // 计算水平前方向量（忽略俯仰，只在水平面移动）
+        // 计算水平前方向量(只在水平面移动）,但是通过上面的右键拖动实现一个视角转换
         Vector3 forward = { sinf(cam.azimuth), 0, cosf(cam.azimuth) };
         Vector3 right = Vector3CrossProduct(forward, Vector3{ 0,1,0 });
 
