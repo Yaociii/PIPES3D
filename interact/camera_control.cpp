@@ -52,10 +52,10 @@ void CameraUpdate(OrbitCamera& cam)
 
     // 3. WASD：水平平移视角中心
     Vector3 moveDir = { 0 };
-    if (InputIsKeyDown(KEY_W)&&!PressedCaps_lock) moveDir.z -= 1.0f;
-    if (InputIsKeyDown(KEY_S)&&!PressedCaps_lock) moveDir.z += 1.0f;
-    if (InputIsKeyDown(KEY_A)&&!PressedCaps_lock) moveDir.x += 1.0f;
-    if (InputIsKeyDown(KEY_D)&&!PressedCaps_lock) moveDir.x -= 1.0f;
+    if (InputIsKeyDown(KEY_W)&&!swapMode) moveDir.z -= 1.0f;
+    if (InputIsKeyDown(KEY_S)&&!swapMode) moveDir.z += 1.0f;
+    if (InputIsKeyDown(KEY_A)&&!swapMode) moveDir.x += 1.0f;
+    if (InputIsKeyDown(KEY_D)&&!swapMode) moveDir.x -= 1.0f;
 
     if (Vector3Length(moveDir) > 0.001f)
     {

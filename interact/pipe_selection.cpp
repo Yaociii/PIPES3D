@@ -2,8 +2,8 @@
 #include "input_handler.h"
 #include "resource.h"
 #include "../core/pipe.h"
+bool swapMode = false;
 
-bool PressedCaps_lock = false;
 
 // 内部工具函数：射线拾取，返回命中的最近方块索引（固定表面选中模式）
 // 未命中返回{-1,-1,-1}
@@ -59,11 +59,14 @@ void SelectionUpdate(Vector3& selectedIndex, Camera3D rayCam, const LevelData& l
     // 无选中项直接退出
     if (selectedIndex.x < 0 || selectedIndex.y < 0 || selectedIndex.z < 0)
         return;
-
-    // CapsLock 切换锁定状态
-    if (InputIsKeyPressed(KEY_CAPS_LOCK))
+    if (InputIsKeyPressed(KEY_CAPS_LOCK)) {
+        swapMode = !swapMode;
+    }
+   
+    if(IsKeyReleased(KEY_CAPS_LOCK))
     {
-        PressedCaps_lock = !PressedCaps_lock;
+        swapMode = !swapMode; // swapMode保证在caps_lock松开时也要变.
+   
     }
 
     Vector3 nextIndex = selectedIndex;
@@ -77,7 +80,7 @@ void SelectionUpdate(Vector3& selectedIndex, Camera3D rayCam, const LevelData& l
     if (InputIsKeyPressed(KEY_KP_5)) nextIndex.z += 1;
 
     // ========== 新增：CapsLock开启后 QWE ASD 移动 ==========
-    if (PressedCaps_lock)
+    if (swapMode)
     {
         if (InputIsKeyPressed(KEY_Q)) nextIndex.y += 1;
         if (InputIsKeyPressed(KEY_W)) nextIndex.z -= 1;
