@@ -40,14 +40,11 @@
     <Filter Include="源文件\level">
       <UniqueIdentifier>{861a40ee-bf92-4307-991d-22a9aa5e0829}</UniqueIdentifier>
     </Filter>
-    <Filter Include="源文件\ui\ui">
+    <Filter Include="头文件\ui">
       <UniqueIdentifier>{ceaa2ebe-31d4-4f76-902f-b2e0dd7a5252}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
     <ClCompile Include="core\bfs_solver.cpp">
       <Filter>源文件\core</Filter>
     </ClCompile>
@@ -80,6 +77,18 @@
     </ClCompile>
     <ClCompile Include="render\water_effect.cpp">
       <Filter>源文件\render</Filter>
+    </ClCompile>
+    <ClCompile Include="..\我的学习\raylib_demo\raylib_demo\menu.cpp">
+      <Filter>源文件\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\我的学习\raylib_demo\raylib_demo\popup.cpp">
+      <Filter>源文件\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\我的学习\raylib_demo\raylib_demo\select.cpp">
+      <Filter>源文件\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
+      <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -119,29 +128,20 @@
     <ClInclude Include="level\level_manager.h">
       <Filter>头文件\level</Filter>
     </ClInclude>
+    <ClInclude Include="..\我的学习\raylib_demo\raylib_demo\menu.h">
+      <Filter>头文件\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\我的学习\raylib_demo\raylib_demo\popup.h">
+      <Filter>头文件\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\我的学习\raylib_demo\raylib_demo\select.h">
+      <Filter>头文件\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\我的学习\raylib_demo\raylib_demo\ui.h">
+      <Filter>头文件\ui</Filter>
+    </ClInclude>
     <ClInclude Include="json.hpp">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="ui\ui_scene_init.h">
-      <Filter>源文件\ui\ui</Filter>
-    </ClInclude>
-    <ClInclude Include="ui\ui_button.h">
-      <Filter>源文件\ui\ui</Filter>
-    </ClInclude>
-    <ClInclude Include="ui\ui_const.h">
-      <Filter>源文件\ui\ui</Filter>
-    </ClInclude>
-    <ClInclude Include="ui\ui_game.h">
-      <Filter>源文件\ui\ui</Filter>
-    </ClInclude>
-    <ClInclude Include="ui\ui_scene_render.h">
-      <Filter>源文件\ui\ui</Filter>
-    </ClInclude>
-    <ClInclude Include="ui\ui_scene_state.h">
-      <Filter>源文件\ui\ui</Filter>
-    </ClInclude>
-    <ClInclude Include="ui\ui_window.h">
-      <Filter>源文件\ui\ui</Filter>
+      <Filter>头文件\render</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
