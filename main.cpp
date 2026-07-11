@@ -91,9 +91,9 @@ int main()
             // 将 P3 的 Vector3 选中状态同步到 GameRuntime
             if (selectedIndex.x >= 0) {
                 rt.selectedCol = (int)selectedIndex.x;
-                rt.selectedRow = (int)selectedIndex.y;
-                rt.selectedLayer = (int)selectedIndex.z;
-                rt.activeLayer = (int)selectedIndex.z;
+                rt.selectedRow = (int)selectedIndex.z;
+                rt.selectedLayer = (int)selectedIndex.y;
+                rt.activeLayer = (int)selectedIndex.y;
             }
             else {
                 rt.selectedCol = -1;

@@ -3,81 +3,96 @@
 #include "resource.h"
 #include "../core/pipe.h"
 
-bool PressedCaps_lock = false; 
+bool PressedCaps_lock = false;
 
 // 内部工具函数：射线拾取，返回命中的最近方块索引（固定表面选中模式）
 // 未命中返回{-1,-1,-1}
 Vector3 GetSelected(Ray ray, const LevelData& level)
 {
-    Vector3 targetIndex = {-1,-1,-1};
-    float halfSize = CELL_SIZE/ 2.0f;
-    float minDistance = 100000.0f; // 只保留最近的命中（表面选中）
-    float halfTotalx = (level.width - 1) * CELL_SIZE* 0.5f;
-    float halfTotaly = (level.depth- 1) * CELL_SIZE * 0.5f;
-    float halfTotalz = (level.height - 1) * CELL_SIZE * 0.5f;
+    Vector3 targetIndex = { -1.0f, -1.0f, -1.0f };
+    float halfSize = CELL_SIZE / 2.0f;
+    float minDistance = 100000.0f;
 
+    // 世界空间整体半偏移
+    float halfTotalX = (level.width - 1) * CELL_SIZE * 0.5f;
+    float halfTotalY = (level.depth - 1) * CELL_SIZE * 0.5f;
+    float halfTotalZ = (level.height - 1) * CELL_SIZE * 0.5f;
 
-    //循环检测
-    for (int i = 0; i < level.width; i++) { //x
-        for (int j = 0; j < level.height; j++) { //z
-            for (int k = 0; k < level.depth; k++) { //y
-                float x = i * CELL_SIZE - halfTotalx;
-                float z = j * CELL_SIZE - halfTotalz;
-                float y = k * CELL_SIZE - halfTotaly;
+    // i=X(width)  k=Y(depth)  j=Z(height)
+    for (int i = 0; i < level.width; i++)    // X
+        for (int k = 0; k < level.depth; k++)    // Y
+            for (int j = 0; j < level.height; j++)    // Z
+            {
+                float worldX = i * CELL_SIZE - halfTotalX;
+                float worldY = k * CELL_SIZE - halfTotalY;
+                float worldZ = j * CELL_SIZE - halfTotalZ;
+
                 BoundingBox box = {
-                    {x - halfSize,y - halfSize,z - halfSize},
-                    {x + halfSize,y + halfSize,z + halfSize}
+                    {worldX - halfSize, worldY - halfSize, worldZ - halfSize},
+                    {worldX + halfSize, worldY + halfSize, worldZ + halfSize}
                 };
+
                 RayCollision collision = GetRayCollisionBox(ray, box);
-                // 只保留距离最近的命中方块
                 if (collision.hit && collision.distance < minDistance)
                 {
                     minDistance = collision.distance;
-                    targetIndex = {(float)i,(float)j,(float)k};
+                    targetIndex = { (float)i, (float)k, (float)j };
                 }
             }
-        }
-    }
     return targetIndex;
 }
 
 void SelectionInit(Vector3& selectedIndex)
 {
-    selectedIndex = {-1,-1,-1};
+    selectedIndex = { -1.0f, -1.0f, -1.0f };
 }
 
 void SelectionUpdate(Vector3& selectedIndex, Camera3D rayCam, const LevelData& level)
 {
-    // 1. 鼠标左键拾取
+    // 1. 鼠标左键持续拾取选中
     if (InputIsMouseButtonDown(MOUSE_BUTTON_LEFT))
     {
         Ray ray = GetScreenToWorldRay(GetMousePosition(), rayCam);
-        selectedIndex = GetSelected(ray,level);
+        selectedIndex = GetSelected(ray, level);
     }
 
-    // 2. 方向键移动选中光标（未选中时不响应；按住Shift时不移动，留给旋转功能）
-    if (selectedIndex.x<0||selectedIndex.y<0||selectedIndex.z<0) return;
+    // 无选中项直接退出
+    if (selectedIndex.x < 0 || selectedIndex.y < 0 || selectedIndex.z < 0)
+        return;
+
+    // CapsLock 切换锁定状态
+    if (InputIsKeyPressed(KEY_CAPS_LOCK))
+    {
+        PressedCaps_lock = !PressedCaps_lock;
+    }
 
     Vector3 nextIndex = selectedIndex;
-    
-    //点击caps lock键,再按qweasd实现上下左右选中模块的移动
-    if (InputIsKeyPressed(KEY_CAPS_LOCK)) {
-        if (PressedCaps_lock)
-            PressedCaps_lock = false;
-        else {
-            PressedCaps_lock = true;
-        }
+
+    // ========== 小键盘方向移动==========
+    if (InputIsKeyPressed(KEY_KP_9)) nextIndex.y -= 1;
+    if (InputIsKeyPressed(KEY_KP_7)) nextIndex.y += 1;
+    if (InputIsKeyPressed(KEY_KP_6)) nextIndex.x += 1;
+    if (InputIsKeyPressed(KEY_KP_4)) nextIndex.x -= 1;
+    if (InputIsKeyPressed(KEY_KP_8)) nextIndex.z -= 1;
+    if (InputIsKeyPressed(KEY_KP_5)) nextIndex.z += 1;
+
+    // ========== 新增：CapsLock开启后 QWE ASD 移动 ==========
+    if (PressedCaps_lock)
+    {
+        if (InputIsKeyPressed(KEY_Q)) nextIndex.y += 1;
+        if (InputIsKeyPressed(KEY_W)) nextIndex.z -= 1;
+        if (InputIsKeyPressed(KEY_E)) nextIndex.y -= 1;
+        if (InputIsKeyPressed(KEY_A)) nextIndex.x -= 1;
+        if (InputIsKeyPressed(KEY_S)) nextIndex.z += 1;
+        if (InputIsKeyPressed(KEY_D)) nextIndex.x += 1;
     }
 
-    if (InputIsKeyPressed(KEY_KP_9)||PressedCaps_lock&&InputIsKeyPressed(KEY_E))nextIndex.y -= 1;
-    if (InputIsKeyPressed(KEY_KP_7)||PressedCaps_lock&&InputIsKeyPressed(KEY_Q)) nextIndex.y += 1;
-    if (InputIsKeyPressed(KEY_KP_6)||PressedCaps_lock&&InputIsKeyPressed(KEY_D)) nextIndex.x += 1;
-    if (InputIsKeyPressed(KEY_KP_5)||PressedCaps_lock&&InputIsKeyPressed(KEY_S)) nextIndex.z +=1;
-    if (InputIsKeyPressed(KEY_KP_4)||PressedCaps_lock&&InputIsKeyPressed(KEY_A)) nextIndex.x -= 1;
-    if (InputIsKeyPressed(KEY_KP_8)||PressedCaps_lock && InputIsKeyPressed(KEY_W)) nextIndex.z -= 1;
+    // 校验
+    bool validX = (nextIndex.x >= 0 && nextIndex.x < level.width);
+    bool validY = (nextIndex.y >= 0 && nextIndex.y < level.depth);
+    bool validZ = (nextIndex.z >= 0 && nextIndex.z < level.height);
 
-    // 边界校验，合法才更新
-    if (nextIndex.x >= 0 && nextIndex.y < level.depth &&nextIndex.x < level.width && nextIndex.y >=0 &&nextIndex.z >=0 && nextIndex.z < level.height)
+    if (validX && validY && validZ)
     {
         selectedIndex = nextIndex;
     }
@@ -87,19 +102,23 @@ bool HandlePipeRotation(Vector3 selectedIndex, std::vector<int>& rotationHistory
 {
     bool rotated = false;
     // 0=Y轴顺时针，1=Y轴逆时针，2=X轴顺时针，3=X轴逆时针
-    if (InputIsKeyPressed(KEY_LEFT)) {
+    if (InputIsKeyPressed(KEY_LEFT))
+    {
         rotationHistory.push_back(1);
         rotated = true;
     }
-    if (InputIsKeyPressed(KEY_RIGHT)) {
+    if (InputIsKeyPressed(KEY_RIGHT))
+    {
         rotationHistory.push_back(0);
         rotated = true;
     }
-    if (InputIsKeyPressed(KEY_UP)) {
+    if (InputIsKeyPressed(KEY_UP))
+    {
         rotationHistory.push_back(2);
         rotated = true;
     }
-    if (InputIsKeyPressed(KEY_DOWN)) {
+    if (InputIsKeyPressed(KEY_DOWN))
+    {
         rotationHistory.push_back(3);
         rotated = true;
     }
