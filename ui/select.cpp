@@ -36,8 +36,8 @@ int UIDrawLevelSelect(int maxUnlocked, bool& backClicked)
     float startX = 80;
     float startY = 200;
     float btWidth = 140, btHeight = 90;///按键长度的统一
-    int colCount = 6;//总关卡数
-    int totalLevel = 24;
+    int colCount = 6;//每行代表关卡数
+    int totalLevel = 24;//总关卡数
     //根据循环来均分6个按键的分布位置
     //6个键
     for (int i = 0; i < totalLevel; i++)
@@ -47,7 +47,7 @@ int UIDrawLevelSelect(int maxUnlocked, bool& backClicked)
         float x = startX + col * (btWidth + 12);
         float y = startY + row * (btHeight + 12);
         char text[32];
-        sprintf_s(text, "game %d", i + 1);
+        sprintf_s(text, "level %d", i + 1);
         MenuButton selectBt={ {x, y, btWidth, btHeight}, text, MIDDLE };
 
         if (DrawLevelBt(selectBt, i, maxUnlocked, GetMousePosition()))

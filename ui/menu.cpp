@@ -16,21 +16,21 @@ int UIDrawMainMenu()
     // 分割线
     DrawLine(sw / 2 - 400, 290, sw / 2 + 400, 290, LINE);
 
-    std::string subTitle = "3D Brain Puzzle Game";
+    std::string subTitle = "3D Puzzle Game";
     int subWidth = MeasureText(subTitle.c_str(), MIDDLE);
     DrawText(subTitle.c_str(), sw / 2 - subWidth / 2, 250, MIDDLE, TEXT);
 
     // 菜单按钮
     MenuButton btStart={ {sw / 2 - 200, sh / 2 - 80, 400, 100}, "START GAME", BIG };
-    MenuButton btSelect={ {sw / 2 - 200, sh / 2+60, 400, 100}, "Rule", BIG };
+    MenuButton btRule={ {sw / 2 - 200, sh / 2+60, 400, 100}, "Rule", BIG };
     MenuButton btQuit={ {sw / 2 - 200, sh / 2 +200, 400, 100}, "EXIT GAME", BIG };
 
     bool isStart = CheckCollisionPointRec(GetMousePosition(), btStart.rect);
-    bool isSelect = CheckCollisionPointRec(GetMousePosition(), btSelect.rect);
+    bool isRule = CheckCollisionPointRec(GetMousePosition(), btRule.rect);
     bool isQuit= CheckCollisionPointRec(GetMousePosition(), btQuit.rect);
 
     DrawMenuButton(btStart, isStart);
-    DrawMenuButton(btSelect, isSelect);
+    DrawMenuButton(btRule, isRule);
     DrawMenuButton(btQuit, isQuit);
 
     // 提示
@@ -45,7 +45,7 @@ int UIDrawMainMenu()
         {
             action = 1;
         }
-        if (isSelect)
+        if (isRule)
         {
             action = 2;
         }

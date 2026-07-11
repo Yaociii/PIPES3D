@@ -7,10 +7,10 @@
 #include "interact/input_handler.h"  
 #include"interact/pipe_selection.h"
 #include "level/level_manager.h"         
-// #include "ui/main_menu.h"
-// #include "ui/level_select.h"
-// #include "ui/hud.h"
-// #include "ui/popup.h"
+#include "ui/menu.h"
+#include "ui/select.h"
+//#include "ui/hud.h"
+#include "ui/popup.h"
 
 const int   SCREEN_W = 1024;
 const int   SCREEN_H = 768;
@@ -47,7 +47,7 @@ int main()
     // ----- P3 选中状态（Vector3 格式）-----
     Vector3 selectedIndex;
     SelectionInit(selectedIndex);
-   
+
     // 主循环
     while (!WindowShouldClose())
     {
@@ -66,23 +66,22 @@ int main()
         // 状态机：输入 + 逻辑更新
         switch (rt.state)
         {
-            // ----------------------------------------------------
+            
         case GameState::MAIN_MENU:
-            // ----------------------------------------------------
+            
         {
-            // [P5 待接入] UIDrawMainMenu() 内部处理输入
             break;
         }
 
-        // ----------------------------------------------------
+       
         case GameState::LEVEL_SELECT:
-            // ----------------------------------------------------
+            
         {
             // [P5 待接入] UIDrawLevelSelect() 内部处理输入
             break;
         }
 
-        // ----------------------------------------------------
+      
         case GameState::PLAYING:
         {
             // P3 输入处理 
@@ -91,9 +90,9 @@ int main()
             // 将 P3 的 Vector3 选中状态同步到 GameRuntime
             if (selectedIndex.x >= 0) {
                 rt.selectedCol = (int)selectedIndex.x;
-                rt.selectedRow = (int)selectedIndex.y;
-                rt.selectedLayer = (int)selectedIndex.z;
-                rt.activeLayer = (int)selectedIndex.z;
+                rt.selectedRow = (int)selectedIndex.z;
+                rt.selectedLayer = (int)selectedIndex.y;
+                rt.activeLayer = (int)selectedIndex.y;
             }
             else {
                 rt.selectedCol = -1;
@@ -170,30 +169,14 @@ int main()
         case GameState::MAIN_MENU:
             // ----------------------------------------------------
         {
-            // [P5 待接入]
-            // int action = UIDrawMainMenu();
-            // HandleMainMenuAction(action, rt, level);
-            //
-            // 临时占位：
-            DrawText("Pipes 3D", SCREEN_W / 2 - MeasureText("Pipes 3D", 48) / 2, 200, 48,
-                { 100, 180, 255, 255 });
-            DrawText("3D立体水管解谜游戏", SCREEN_W / 2 - MeasureText("3D立体水管解谜游戏", 20) / 2, 260, 20, LIGHTGRAY);
-            DrawText("按 ENTER 进入游戏", SCREEN_W / 2 - MeasureText("按 ENTER 进入游戏", 18) / 2, 400, 18, GRAY);
-
-            if (IsKeyPressed(KEY_ENTER)) {
-                level = LoadLevelByIndex(rt.currentLevel);
-                AttachLevelToRuntime(level, rt);
-                SaveInitialState(level, rt);
-
-                boardCenter = {
-                    (level.width - 1) * 0.5f * CELL_SIZE, //x
-                    (level.depth - 1) * 0.5f * CELL_SIZE, //y
-                    (level.height - 1) * 0.5f * CELL_SIZE //z
-                };
-                CameraInit(orbitCam, level);
-
-                rt.state = GameState::PLAYING;
+            int action = UIDrawMainMenu();
+            switch (action) {
+            case 1:rt.state = GameState::LEVEL_SELECT; break;
+                //待实现：规则页  case 2:rt.state=GameState::Rule;break;
+            case 3:CloseWindow(); break;
+            default:break;
             }
+
             break;
         }
 
@@ -201,18 +184,15 @@ int main()
         case GameState::LEVEL_SELECT:
             // ----------------------------------------------------
         {
-            // [P5 待接入]
-            // int maxUnlocked = LoadProgress();
-            // bool backClicked = false;
-            // int sel = UIDrawLevelSelect(maxUnlocked, backClicked);
-            // HandleLevelSelectAction(sel, backClicked, rt, level, orbitCam);
-            //
-            // 临时占位：
-            DrawText("选关界面", 50, 50, 30, WHITE);
-            DrawText("（等 P5 接入）", 50, 90, 16, GRAY);
-            DrawText("按 ESC 返回主菜单", 50, 140, 16, GRAY);
-            if (IsKeyPressed(KEY_ESCAPE))
-                rt.state = GameState::MAIN_MENU;
+            int maxUnlocked = LoadProgress();
+            bool backClicked = false;
+            int sel = UIDrawLevelSelect(maxUnlocked, backClicked);
+            if (backClicked) rt.state = GameState::MAIN_MENU;
+            else if (sel != -1) {
+                rt.state = GameState::PLAYING;
+                level = LoadLevelByIndex(sel);
+            }
+                
             break;
         }
 
