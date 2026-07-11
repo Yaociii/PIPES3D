@@ -81,24 +81,6 @@
     <ClCompile Include="render\water_effect.cpp">
       <Filter>源文件\render</Filter>
     </ClCompile>
-    <ClCompile Include="ui\ui_button.cpp">
-      <Filter>源文件\ui</Filter>
-    </ClCompile>
-    <ClCompile Include="ui\ui_game.cpp">
-      <Filter>源文件\ui</Filter>
-    </ClCompile>
-    <ClCompile Include="ui\ui_main.cpp">
-      <Filter>源文件\ui</Filter>
-    </ClCompile>
-    <ClCompile Include="ui\ui_scene_init.cpp">
-      <Filter>源文件\ui</Filter>
-    </ClCompile>
-    <ClCompile Include="ui\ui_scene_render.cpp">
-      <Filter>源文件\ui</Filter>
-    </ClCompile>
-    <ClCompile Include="ui\ui_window.cpp">
-      <Filter>源文件\ui</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core\bfs_solver.h">
@@ -169,9 +151,21 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="interact\Pipes.aps" />
-    <None Include="level_01.json" />
-    <None Include="level_02.json" />
-    <None Include="level_03.json" />
     <None Include="Pipes.slnx" />
+    <None Include="level\level_01.json">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="level\level_02.json">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="level\level_03.json">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="level\level_04.json">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="level\level_05.json">
+      <Filter>资源文件</Filter>
+    </None>
   </ItemGroup>
 </Project>
