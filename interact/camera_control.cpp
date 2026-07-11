@@ -4,7 +4,7 @@
 #include "../render/renderer.h"
 #include "../core/pipe.h"
 #include "../interact/camera_control.h"
-
+#include "pipe_selection.h"
 
 
 // 俯仰角限制：最大±85°，防止相机翻转
@@ -52,10 +52,10 @@ void CameraUpdate(OrbitCamera& cam)
 
     // 3. WASD：水平平移视角中心
     Vector3 moveDir = { 0 };
-    if (InputIsKeyDown(KEY_W)) moveDir.z -= 1.0f;
-    if (InputIsKeyDown(KEY_S)) moveDir.z += 1.0f;
-    if (InputIsKeyDown(KEY_A)) moveDir.x += 1.0f;
-    if (InputIsKeyDown(KEY_D)) moveDir.x -= 1.0f;
+    if (InputIsKeyDown(KEY_W)&&!PressedCaps_lock) moveDir.z -= 1.0f;
+    if (InputIsKeyDown(KEY_S)&&!PressedCaps_lock) moveDir.z += 1.0f;
+    if (InputIsKeyDown(KEY_A)&&!PressedCaps_lock) moveDir.x += 1.0f;
+    if (InputIsKeyDown(KEY_D)&&!PressedCaps_lock) moveDir.x -= 1.0f;
 
     if (Vector3Length(moveDir) > 0.001f)
     {

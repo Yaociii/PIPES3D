@@ -5,6 +5,9 @@
 #include "../core/pipe.h"
 #include <vector>
 
+//caps_lock状态量
+extern bool PressedCaps_lock = false;
+
 // 初始化选中状态（3D 索引：x=col, y=row, z=layer）
 void SelectionInit(Vector3& selectedIndex);
 
