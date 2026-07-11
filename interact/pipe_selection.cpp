@@ -3,8 +3,7 @@
 #include "resource.h"
 #include "../core/pipe.h"
 
-//caps_lock状态量
-extern bool PressedCaps_lock = false;
+bool PressedCaps_lock = false; 
 
 // 内部工具函数：射线拾取，返回命中的最近方块索引（固定表面选中模式）
 // 未命中返回{-1,-1,-1}
