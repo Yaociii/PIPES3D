@@ -162,7 +162,7 @@ int main()
         // 渲染
         // ========================================================
         BeginDrawing();
-        ClearBackground({ 25, 25, 45, 255 });
+        ClearBackground({ 248, 245, 242, 255 });
 
         switch (rt.state)
         {

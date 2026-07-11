@@ -59,11 +59,5 @@ void DrawPipeModel(PipeType type, const std::vector<int>& rotationHistory,
     //颜色混杂解决方案3  描边
     DrawSphereWires(worldPos, ballR, 12, 4, Color { 30, 30, 40, 200 });
 
-    
-
-
-    //4. 选中高亮线框（始终在最后绘制，覆盖在上面）
-    if (selected) {
-        DrawCubeWires(worldPos, cellSize, cellSize, cellSize, { 255, 255, 255, 200 });
-    }
+ 
 }

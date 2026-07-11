@@ -25,19 +25,19 @@ void DrawGridLinesAtLayer(int layer, int gridW, int gridH, float cellSize) {
 
     for (int i = 0; i <= gridW; i++) {
         float x = offsetX + i * cellSize;
-        DrawLine3D({ x, y, offsetZ }, { x, y, offsetZ + gridH * cellSize }, { 80, 80, 120, 50 });
+        DrawLine3D({ x, y, offsetZ }, { x, y, offsetZ + gridH * cellSize }, { 70, 65, 60, 100 });
 
     }
     for (int i = 0; i <= gridH; i++) {
         float z = offsetZ + i * cellSize;
-        DrawLine3D({ offsetX, y, z }, { offsetX + gridW * cellSize, y, z }, { 80, 80, 120, 50 });
+        DrawLine3D({ offsetX, y, z }, { offsetX + gridW * cellSize, y, z }, { 70, 65, 60, 100 });
     }
 }
 void DrawLayerConnectors(int width, int height, int depth, float cellSize)
 {
     float offsetX = -width  * cellSize * 0.5f;//1
     float offsetZ = -height * cellSize * 0.5f;//1
-    Color verticalColor = Color{ 60, 60, 100, 50 };
+    Color verticalColor = Color{ 70, 65, 60, 100 };
 
     for (int layer = 0; layer <= depth - 1; layer++)
     {

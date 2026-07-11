@@ -7,7 +7,7 @@ Color GetPipeDisplayColor(const Pipe& pipe, bool isSelected,bool isSource) {
     if (isSelected) {
         // 用时间做简单的闪烁
         float t = (float)GetTime();
-        float brightness = 0.6f + 0.4f * sinf(t * 3.0f);
+        float brightness = 0.9f + 0.1f * sinf(t * 3.0f);
         return Color{ 50, (unsigned char)(255 * brightness),50,  255 };
     }
     if (isSource) {
