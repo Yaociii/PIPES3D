@@ -3,6 +3,9 @@
 #include "resource.h"
 #include "../core/pipe.h"
 
+//caps_lock状态量
+static bool PressedCaps_lock = false;
+
 // 内部工具函数：射线拾取，返回命中的最近方块索引（固定表面选中模式）
 // 未命中返回{-1,-1,-1}
 Vector3 GetSelected(Ray ray, const LevelData& level)
@@ -17,8 +20,8 @@ Vector3 GetSelected(Ray ray, const LevelData& level)
 
     //循环检测
     for (int i = 0; i < level.width; i++) { //x
-        for (int j = 0; j < level.depth; j++) { //y
-            for (int k = 0; k < level.height; k++) { //z
+        for (int j = 0; j < level.depth; j++) { //z
+            for (int k = 0; k < level.height; k++) { //y
                 float x = i * CELL_SIZE - halfTotalx;
                 float z = j * CELL_SIZE - halfTotalz;
                 float y = k * CELL_SIZE - halfTotaly;
@@ -31,7 +34,7 @@ Vector3 GetSelected(Ray ray, const LevelData& level)
                 if (collision.hit && collision.distance < minDistance)
                 {
                     minDistance = collision.distance;
-                    targetIndex = {(float)i,(float)j,(float)k};
+                    targetIndex = {(float)i,(float)k,(float)j};
                 }
             }
         }
@@ -58,12 +61,19 @@ void SelectionUpdate(Vector3& selectedIndex, Camera3D rayCam, const LevelData& l
 
     Vector3 nextIndex = selectedIndex;
     
-    if (InputIsKeyPressed(KEY_KP_7)) nextIndex.y += 1;
-    if (InputIsKeyPressed(KEY_KP_9)) nextIndex.y -= 1;
-    if (InputIsKeyPressed(KEY_KP_8)) nextIndex.z -= 1;
-    if (InputIsKeyPressed(KEY_KP_5)) nextIndex.z +=1;
-    if (InputIsKeyPressed(KEY_KP_4)) nextIndex.x -= 1;
-    if (InputIsKeyPressed(KEY_KP_6)) nextIndex.x += 1;
+    //点击caps lock键,再按qweasd实现上下左右选中模块的移动
+    if (InputIsKeyPressed(KEY_CAPS_LOCK)) {
+        if (PressedCaps_lock)
+            PressedCaps_lock = false;
+        PressedCaps_lock = true;
+    }
+
+    if (InputIsKeyPressed(KEY_KP_9)||PressedCaps_lock&&InputIsKeyPressed(KEY_E))nextIndex.y -= 1;
+    if (InputIsKeyPressed(KEY_KP_7)||PressedCaps_lock&&InputIsKeyPressed(KEY_Q)) nextIndex.y += 1;
+    if (InputIsKeyPressed(KEY_KP_6)||PressedCaps_lock&&InputIsKeyPressed(KEY_D)) nextIndex.x += 1;
+    if (InputIsKeyPressed(KEY_KP_5)||PressedCaps_lock&&InputIsKeyPressed(KEY_S)) nextIndex.z +=1;
+    if (InputIsKeyPressed(KEY_KP_4)||PressedCaps_lock&&InputIsKeyPressed(KEY_A)) nextIndex.x -= 1;
+    if (InputIsKeyPressed(KEY_KP_8)||PressedCaps_lock && InputIsKeyPressed(KEY_W)) nextIndex.z -= 1;
 
     // 边界校验，合法才更新
     if (nextIndex.x >= 0 && nextIndex.y < level.height &&nextIndex.x < level.width && nextIndex.y >=0 &&nextIndex.z >=0 && nextIndex.z < level.depth)
