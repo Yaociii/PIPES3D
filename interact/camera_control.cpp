@@ -5,7 +5,7 @@
 #include "../core/pipe.h"
 #include "../interact/camera_control.h"
 
-static RenderConfig g_config;
+
 
 // 俯仰角限制：最大±85°，防止相机翻转
 const float MAX_ALTITUDE = 85.0f * DEG2RAD;
