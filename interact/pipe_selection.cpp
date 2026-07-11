@@ -13,14 +13,14 @@ Vector3 GetSelected(Ray ray, const LevelData& level)
     float halfSize = CELL_SIZE/ 2.0f;
     float minDistance = 100000.0f; // 只保留最近的命中（表面选中）
     float halfTotalx = (level.width - 1) * CELL_SIZE* 0.5f;
-    float halfTotaly = (level.height- 1) * CELL_SIZE * 0.5f;
-    float halfTotalz = (level.depth - 1) * CELL_SIZE * 0.5f;
+    float halfTotaly = (level.depth- 1) * CELL_SIZE * 0.5f;
+    float halfTotalz = (level.height - 1) * CELL_SIZE * 0.5f;
 
 
     //循环检测
     for (int i = 0; i < level.width; i++) { //x
-        for (int j = 0; j < level.depth; j++) { //z
-            for (int k = 0; k < level.height; k++) { //y
+        for (int j = 0; j < level.height; j++) { //z
+            for (int k = 0; k < level.depth; k++) { //y
                 float x = i * CELL_SIZE - halfTotalx;
                 float z = j * CELL_SIZE - halfTotalz;
                 float y = k * CELL_SIZE - halfTotaly;
@@ -33,7 +33,7 @@ Vector3 GetSelected(Ray ray, const LevelData& level)
                 if (collision.hit && collision.distance < minDistance)
                 {
                     minDistance = collision.distance;
-                    targetIndex = {(float)i,(float)k,(float)j};
+                    targetIndex = {(float)i,(float)j,(float)k};
                 }
             }
         }
@@ -64,7 +64,9 @@ void SelectionUpdate(Vector3& selectedIndex, Camera3D rayCam, const LevelData& l
     if (InputIsKeyPressed(KEY_CAPS_LOCK)) {
         if (PressedCaps_lock)
             PressedCaps_lock = false;
-        PressedCaps_lock = true;
+        else {
+            PressedCaps_lock = true;
+        }
     }
 
     if (InputIsKeyPressed(KEY_KP_9)||PressedCaps_lock&&InputIsKeyPressed(KEY_E))nextIndex.y -= 1;
@@ -75,7 +77,7 @@ void SelectionUpdate(Vector3& selectedIndex, Camera3D rayCam, const LevelData& l
     if (InputIsKeyPressed(KEY_KP_8)||PressedCaps_lock && InputIsKeyPressed(KEY_W)) nextIndex.z -= 1;
 
     // 边界校验，合法才更新
-    if (nextIndex.x >= 0 && nextIndex.y < level.height &&nextIndex.x < level.width && nextIndex.y >=0 &&nextIndex.z >=0 && nextIndex.z < level.depth)
+    if (nextIndex.x >= 0 && nextIndex.y < level.depth &&nextIndex.x < level.width && nextIndex.y >=0 &&nextIndex.z >=0 && nextIndex.z < level.height)
     {
         selectedIndex = nextIndex;
     }
@@ -83,9 +85,6 @@ void SelectionUpdate(Vector3& selectedIndex, Camera3D rayCam, const LevelData& l
 
 bool HandlePipeRotation(Vector3 selectedIndex, std::vector<int>& rotationHistory)
 {
-    
-    if (!InputIsKeyDown(KEY_LEFT_SHIFT)) return false; // 按住Shift+方向键才触发旋转
-
     bool rotated = false;
     // 0=Y轴顺时针，1=Y轴逆时针，2=X轴顺时针，3=X轴逆时针
     if (InputIsKeyPressed(KEY_LEFT)) {

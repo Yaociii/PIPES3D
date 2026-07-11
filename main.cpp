@@ -186,9 +186,9 @@ int main()
                 SaveInitialState(level, rt);
 
                 boardCenter = {
-                    (level.width - 1) * 0.5f * CELL_SIZE,
-                    (level.depth - 1) * 0.5f * CELL_SIZE,
-                    (level.height - 1) * 0.5f * CELL_SIZE
+                    (level.width - 1) * 0.5f * CELL_SIZE, //x
+                    (level.depth - 1) * 0.5f * CELL_SIZE, //y
+                    (level.height - 1) * 0.5f * CELL_SIZE //z
                 };
                 CameraInit(orbitCam, level);
 
