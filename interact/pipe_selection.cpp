@@ -3,28 +3,25 @@
 #include "resource.h"
 #include "../core/pipe.h"
 
-// 全局网格与渲染配置
-#define BLOCKSIZE 2.0f
-
 // 内部工具函数：射线拾取，返回命中的最近方块索引（固定表面选中模式）
-// 未命中返回-1
+// 未命中返回{-1,-1,-1}
 Vector3 GetSelected(Ray ray, const LevelData& level)
 {
     Vector3 targetIndex = {-1,-1,-1};
-    float halfSize = BLOCKSIZE/ 2.0f;
+    float halfSize = CELL_SIZE/ 2.0f;
     float minDistance = 100000.0f; // 只保留最近的命中（表面选中）
-    float halfTotalx = (level.width - 1) * BLOCKSIZE * 0.5f;
-    float halfTotaly = (level.depth - 1) * BLOCKSIZE * 0.5f;
-    float halfTotalz = (level.height - 1) * BLOCKSIZE * 0.5f;
+    float halfTotalx = (level.width - 1) * CELL_SIZE* 0.5f;
+    float halfTotaly = (level.height- 1) * CELL_SIZE * 0.5f;
+    float halfTotalz = (level.depth - 1) * CELL_SIZE * 0.5f;
 
 
     //循环检测
     for (int i = 0; i < level.width; i++) { //x
-        for (int j = 0; j < level.height; j++) { //y
-            for (int k = 0; k < level.depth; k++) { //z
-                float x = i * BLOCKSIZE - halfTotalx;
-                float z = j * BLOCKSIZE - halfTotalz;
-                float y = k * BLOCKSIZE - halfTotaly;
+        for (int j = 0; j < level.depth; j++) { //y
+            for (int k = 0; k < level.height; k++) { //z
+                float x = i * CELL_SIZE - halfTotalx;
+                float z = j * CELL_SIZE - halfTotalz;
+                float y = k * CELL_SIZE - halfTotaly;
                 BoundingBox box = {
                     {x - halfSize,y - halfSize,z - halfSize},
                     {x + halfSize,y + halfSize,z + halfSize}

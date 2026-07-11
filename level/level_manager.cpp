@@ -16,7 +16,7 @@ static PipeType StringToPipeType(const std::string& s) {
     return PipeType::EMPTY;
 }
 
-// 从已打开的 JSON 流解析 LevelData
+// 辅助：从已打开的 JSON 流解析 LevelData，LoadLevelByIndex会用
 static LevelData ParseLevelFromStream(std::istream& stream) {
     json j = json::parse(stream);
 

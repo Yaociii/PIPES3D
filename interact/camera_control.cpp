@@ -1,8 +1,9 @@
-#include "camera_control.h"
 #include "input_handler.h"
 #include "../level/level_manager.h"
 #include "raylib.h"
 #include "../render/renderer.h"
+#include "../core/pipe.h"
+#include "../interact/camera_control.h"
 
 static RenderConfig g_config;
 
@@ -14,7 +15,7 @@ void CameraInit(OrbitCamera& cam,const LevelData& level)
 {
     cam.target = Vector3{ 0, 0, 0 };
     // 根据网格大小自动计算初始距离，保证完整显示
-    cam.distance = g_config.cellSize * g_config.cellSize * 1.8f;
+    cam.distance = CELL_SIZE* CELL_SIZE * 1.8f;
     // 初始视角：45度水平 + 35度俯视
     cam.azimuth = 45.0f * DEG2RAD;
     cam.altitude = 35.0f * DEG2RAD;
@@ -22,8 +23,8 @@ void CameraInit(OrbitCamera& cam,const LevelData& level)
     cam.rotateSpeed = 0.003f;
     cam.zoomSpeed = 0.1f;
     cam.panSpeed = 0.08f;
-    cam.minDistance = g_config.cellSize * 2;
-    cam.maxDistance = g_config.cellSize * g_config.cellSize * 5;
+    cam.minDistance = CELL_SIZE * 2;
+    cam.maxDistance = CELL_SIZE * CELL_SIZE * 5;
 
 }
 
