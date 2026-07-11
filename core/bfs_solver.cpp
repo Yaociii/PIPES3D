@@ -46,6 +46,7 @@ bool SolveBFS(LevelData& level) {
 
 
 			//连通性处理
+			
 			//避免冗余
 			if (level.cells[np.layer][np.row][np.col].isConnected)
 				continue;

@@ -19,9 +19,6 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\我的学习\raylib_demo\raylib_demo\menu.cpp" />
-    <ClCompile Include="..\我的学习\raylib_demo\raylib_demo\popup.cpp" />
-    <ClCompile Include="..\我的学习\raylib_demo\raylib_demo\select.cpp" />
     <ClCompile Include="core\bfs_solver.cpp" />
     <ClCompile Include="interact\camera_control.cpp" />
     <ClCompile Include="interact\input_handler.cpp" />
@@ -34,12 +31,14 @@
     <ClCompile Include="render\pipe_model.cpp" />
     <ClCompile Include="render\renderer.cpp" />
     <ClCompile Include="render\water_effect.cpp" />
+    <ClCompile Include="ui\ui_button.cpp" />
+    <ClCompile Include="ui\ui_game.cpp" />
+    <ClCompile Include="ui\ui_main.cpp" />
+    <ClCompile Include="ui\ui_scene_init.cpp" />
+    <ClCompile Include="ui\ui_scene_render.cpp" />
+    <ClCompile Include="ui\ui_window.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\我的学习\raylib_demo\raylib_demo\menu.h" />
-    <ClInclude Include="..\我的学习\raylib_demo\raylib_demo\popup.h" />
-    <ClInclude Include="..\我的学习\raylib_demo\raylib_demo\select.h" />
-    <ClInclude Include="..\我的学习\raylib_demo\raylib_demo\ui.h" />
     <ClInclude Include="core\bfs_solver.h" />
     <ClInclude Include="core\pipe.h" />
     <ClInclude Include="core\restart_manager.h" />
