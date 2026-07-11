@@ -29,10 +29,9 @@ int main()
     //运行时状态
     GameRuntime rt;
 
-    //加载初始关卡
+    //预加载初始关卡
     LevelData level = LoadLevelByIndex(0);
     AttachLevelToRuntime(level, rt);
-    SaveInitialState(level, rt);
 
     //初始化相机
     OrbitCamera orbitCam;
@@ -118,6 +117,8 @@ int main()
                 rt.boardChanged = false;
                 rt.connectivityUpdated = true;
 
+
+                //通关自动进度保存
                 if (rt.levelCompleted) {
                     rt.state = GameState::LEVEL_COMPLETE;
                     SaveProgress(rt.currentLevel + 1);
@@ -190,7 +191,11 @@ int main()
             if (backClicked) rt.state = GameState::MAIN_MENU;
             else if (sel != -1) {
                 rt.state = GameState::PLAYING;
+                //依据选关初始化
                 level = LoadLevelByIndex(sel);
+                AttachLevelToRuntime(level, rt);
+                CameraInit(orbitCam, level);
+                SelectionInit(selectedIndex);
             }
                 
             break;
@@ -224,60 +229,60 @@ int main()
                 DrawText("[←→↑↓]旋转  [R]重置  [ESC]暂停",
                     10, SCREEN_H - 30, 14, GRAY);
 
-            // ---- P5 弹窗（待接入） ----
-            // if (rt.state == PAUSED) {
-            //     PopupAction pa = UIDrawPausePopup();
-            //     HandlePauseAction(pa, rt, level, orbitCam);
-            // }
-            // if (rt.state == LEVEL_COMPLETE) {
-            //     PopupAction ca = UIDrawCompletePopup(rt.elapsedTime, rt.moveCount);
-            //     HandleCompleteAction(ca, rt, level, orbitCam);
-            // }
-
-            // 临时占位弹窗：
+            
             if (rt.state == GameState::PAUSED) {
-                DrawRectangle(0, 0, SCREEN_W, SCREEN_H, { 0, 0, 0, 180 });
-                DrawText("暂停中", SCREEN_W / 2 - MeasureText("暂停中", 32) / 2,
-                    SCREEN_H / 2 - 20, 32, WHITE);
-                DrawText("按 ESC 继续", SCREEN_W / 2 - MeasureText("按 ESC 继续", 16) / 2,
-                    SCREEN_H / 2 + 25, 16, GRAY);
-                if (IsKeyPressed(KEY_ESCAPE))
+                PopupAction pa = UIDrawPausePopup();
+                switch (pa) {
+                case PopupAction::RESUME: {
                     rt.state = GameState::PLAYING;
-            }
-
-            if (rt.state == GameState::LEVEL_COMPLETE) {
-                DrawRectangle(0, 0, SCREEN_W, SCREEN_H, { 0, 0, 0, 180 });
-                DrawText("通关成功！", SCREEN_W / 2 - MeasureText("通关成功！", 32) / 2,
-                    SCREEN_H / 2 - 30, 32, GREEN);
-                DrawText(TextFormat("用时: %.1fs  步数: %d", rt.elapsedTime, rt.moveCount),
-                    SCREEN_W / 2 - MeasureText(TextFormat("用时: %.1fs  步数: %d", rt.elapsedTime, rt.moveCount), 16) / 2,
-                    SCREEN_H / 2 + 15, 16, WHITE);
-                DrawText("按 ENTER 下一关  按 R 重玩  按 ESC 返回",
-                    SCREEN_W / 2 - MeasureText("按 ENTER 下一关  按 R 重玩  按 ESC 返回", 14) / 2,
-                    SCREEN_H / 2 + 45, 14, GRAY);
-
-                if (IsKeyPressed(KEY_ENTER)) {
-                    int next = rt.currentLevel + 1;
-                    level = LoadLevelByIndex(next);
-                    AttachLevelToRuntime(level, rt);
-                    SaveInitialState(level, rt);
-
-                    boardCenter = {
-                        (level.width - 1) * 0.5f * CELL_SIZE,
-                        (level.depth - 1) * 0.5f * CELL_SIZE,
-                        (level.height - 1) * 0.5f * CELL_SIZE
-                    };
-                    CameraInit(orbitCam,level);
-
-                    rt.state = GameState::PLAYING;
+                    break;
                 }
-                if (IsKeyPressed(KEY_R)) {
+                case PopupAction::RESTART: {
+                    rt.state = GameState::PLAYING;
                     ResetLevel(rt, level);
-                    rt.state = GameState::PLAYING;
+                    SelectionInit(selectedIndex);
+                    break;
                 }
-                if (IsKeyPressed(KEY_ESCAPE))
-                    rt.state = GameState::LEVEL_SELECT;
+                case PopupAction::BACK_TO_MENU: {
+                    rt.state = GameState::MAIN_MENU;
+                    break;
+                }
+                                              //case PopupAction::BACK_TO_LEVEL_SELECT:
+                case PopupAction::NONE:break;
+
+                }
             }
+             
+            if (rt.state == GameState::LEVEL_COMPLETE) {
+                PopupAction ca = UIDrawCompletePopup(rt.elapsedTime, rt.moveCount);
+                switch (ca) {
+                case PopupAction::NONE:break;
+                case PopupAction::REPLAY: {
+                    rt.state = GameState::PLAYING;
+                    ResetLevel(rt, level);
+                    SelectionInit(selectedIndex);
+                    break;
+                }
+                case PopupAction::NEXT_LEVEL: {
+                    rt.currentLevel++;                           
+                    level = LoadLevelByIndex(rt.currentLevel);   
+                    AttachLevelToRuntime(level, rt);             
+                    CameraInit(orbitCam, level);                
+                    SelectionInit(selectedIndex);
+                    rt.state = GameState::PLAYING;
+                    break;
+                }
+                case PopupAction::BACK_TO_MENU: {
+                    rt.state = GameState::MAIN_MENU;
+                    break;
+                }
+                //case PopupAction::BACK_TO_LEVEL_SELECT:
+               }
+            }
+
+           
+            
+            
             break;
         }
         }
