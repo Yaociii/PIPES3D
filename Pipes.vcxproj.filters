@@ -128,6 +128,9 @@
     <ClInclude Include="level\level_manager.h">
       <Filter>头文件\level</Filter>
     </ClInclude>
+    <ClInclude Include="json.hpp">
+      <Filter>头文件\render</Filter>
+    </ClInclude>
     <ClInclude Include="..\我的学习\raylib_demo\raylib_demo\menu.h">
       <Filter>头文件\ui</Filter>
     </ClInclude>
@@ -139,9 +142,6 @@
     </ClInclude>
     <ClInclude Include="..\我的学习\raylib_demo\raylib_demo\ui.h">
       <Filter>头文件\ui</Filter>
-    </ClInclude>
-    <ClInclude Include="json.hpp">
-      <Filter>头文件\render</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
