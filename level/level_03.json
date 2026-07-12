@@ -2,94 +2,200 @@
     "name": "Level 03",
     "width": 5,
     "height": 5,
-    "depth": 2,
-    "source": { "layer": 1, "row": 1, "col": 2 },
+    "depth": 1,
+    "source": {
+        "layer": 0,
+        "row": 2,
+        "col": 2
+    },
     "terminals": [
-        { "layer": 0, "row": 4, "col": 4 },
-        { "layer": 1, "row": 0, "col": 0 },
-        { "layer": 1, "row": 1, "col": 0 },
-        { "layer": 1, "row": 2, "col": 0 },
-        { "layer": 1, "row": 2, "col": 4 },
-        { "layer": 1, "row": 3, "col": 4 },
-        { "layer": 1, "row": 1, "col": 4 },
-        { "layer": 1, "row": 4, "col": 2 },
-        { "layer": 0, "row": 3, "col": 0 },
-        { "layer": 0, "row": 4, "col": 0 },
-        { "layer": 0, "row": 1, "col": 4 }
+        {
+            "layer": 0,
+            "row": 0,
+            "col": 0
+        },
+        {
+            "layer": 0,
+            "row": 0,
+            "col": 4
+        },
+        {
+            "layer": 0,
+            "row": 4,
+            "col": 2
+        },
+        {
+            "layer": 0,
+            "row": 4,
+            "col": 3
+        },
+        {
+            "layer": 0,
+            "row": 4,
+            "col": 4
+        }
     ],
     "cells": [
         [
             [
-                { "type": "L_BEND",   "rotations": [2] },
-                { "type": "STRAIGHT", "rotations": [0, 2] },
-                { "type": "T_JUNC",   "rotations": [0, 2] },
-                { "type": "STRAIGHT", "rotations": [] },
-                { "type": "L_BEND",   "rotations": [0, 2, 0] }
+                {
+                    "type": "TERMINAL",
+                    "rotations": [
+                        1
+                    ]
+                },
+                {
+                    "type": "EMPTY",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "EMPTY",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "TERMINAL",
+                    "rotations": [
+                        1
+                    ]
+                }
             ],
             [
-                { "type": "T_JUNC",   "rotations": [0] },
-                { "type": "L_BEND",   "rotations": [2] },
-                { "type": "T_JUNC",   "rotations": [2] },
-                { "type": "L_BEND",   "rotations": [2, 0] },
-                { "type": "TERMINAL", "rotations": [1] }
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "T_JUNC",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        2
+                    ]
+                }
             ],
             [
-                { "type": "L_BEND",   "rotations": [3] },
-                { "type": "L_BEND",   "rotations": [3, 1] },
-                { "type": "T_JUNC",   "rotations": [] },
-                { "type": "T_JUNC",   "rotations": [] },
-                { "type": "L_BEND",   "rotations": [1] }
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "T_JUNC",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "EMPTY",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "STRAIGHT",
+                    "rotations": [
+                        0
+                    ]
+                }
             ],
             [
-                { "type": "TERMINAL", "rotations": [] },
-                { "type": "T_JUNC",   "rotations": [] },
-                { "type": "T_JUNC",   "rotations": [2, 1] },
-                { "type": "L_BEND",   "rotations": [2] },
-                { "type": "L_BEND",   "rotations": [3, 1] }
+                {
+                    "type": "STRAIGHT",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "EMPTY",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "EMPTY",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "T_JUNC",
+                    "rotations": [
+                        0
+                    ]
+                }
             ],
             [
-                { "type": "TERMINAL", "rotations": [0] },
-                { "type": "STRAIGHT", "rotations": [] },
-                { "type": "T_JUNC",   "rotations": [] },
-                { "type": "T_JUNC",   "rotations": [0] },
-                { "type": "TERMINAL", "rotations": [0, 0] }
-            ]
-        ],
-        [
-            [
-                { "type": "TERMINAL", "rotations": [] },
-                { "type": "STRAIGHT", "rotations": [0] },
-                { "type": "T_JUNC",   "rotations": [] },
-                { "type": "STRAIGHT", "rotations": [] },
-                { "type": "L_BEND",   "rotations": [2, 0] }
-            ],
-            [
-                { "type": "TERMINAL", "rotations": [] },
-                { "type": "T_JUNC",   "rotations": [2, 2] },
-                { "type": "STRAIGHT", "rotations": [] },
-                { "type": "L_BEND",   "rotations": [0, 2, 0] },
-                { "type": "TERMINAL", "rotations": [0, 0] }
-            ],
-            [
-                { "type": "TERMINAL", "rotations": [1] },
-                { "type": "L_BEND",   "rotations": [0, 2, 0] },
-                { "type": "L_BEND",   "rotations": [3] },
-                { "type": "CROSS",    "rotations": [2] },
-                { "type": "TERMINAL", "rotations": [0, 3] }
-            ],
-            [
-                { "type": "L_BEND",   "rotations": [2] },
-                { "type": "STRAIGHT", "rotations": [0] },
-                { "type": "T_JUNC",   "rotations": [] },
-                { "type": "STRAIGHT", "rotations": [0] },
-                { "type": "TERMINAL", "rotations": [0, 2] }
-            ],
-            [
-                { "type": "L_BEND",   "rotations": [0, 2] },
-                { "type": "STRAIGHT", "rotations": [] },
-                { "type": "TERMINAL", "rotations": [0, 3] },
-                { "type": "L_BEND",   "rotations": [3] },
-                { "type": "L_BEND",   "rotations": [3, 1] }
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        2
+                    ]
+                },
+                {
+                    "type": "STRAIGHT",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "TERMINAL",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "TERMINAL",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "TERMINAL",
+                    "rotations": [
+                        0
+                    ]
+                }
             ]
         ]
     ]
