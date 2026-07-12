@@ -4,8 +4,9 @@
 // 音频资源
 static Music bgmMenu = { 0 };
 static Music bgmGame = { 0 };
+static Music bgmComplete = { 0 };
 static Sound sfxClick = { 0 };
-static Sound sfxSelect = { 0 };
+static Sound sfxPageTurn = { 0 };
 static Sound sfxRotate = { 0 };
 static Sound sfxComplete = { 0 };
 static Sound sfxReset = { 0 };
@@ -18,23 +19,26 @@ void AudioInit()
 {
     InitAudioDevice();
 
-    bgmMenu = LoadMusicStream("resources/audio/bgm_menu.mp3");
-    bgmGame = LoadMusicStream("resources/audio/bgm_game.mp3");
-    sfxClick = LoadSound("resources/audio/sfx_click.wav");
-    sfxSelect = LoadSound("resources/audio/sfx_select.wav");
-    sfxRotate = LoadSound("resources/audio/sfx_rotate.wav");
-    sfxComplete = LoadSound("resources/audio/sfx_complete.wav");
-    sfxReset = LoadSound("resources/audio/sfx_reset.wav");
+    bgmMenu = LoadMusicStream("audio/res/BGM_Menu.mp3");
+    bgmGame = LoadMusicStream("audio/res/BGM_Playing.mp3");
+    bgmComplete = LoadMusicStream("audio/res/BGM_Complete.mp3");
+    sfxClick = LoadSound("audio/res/Click.wav");
+    sfxPageTurn = LoadSound("audio/res/Page_Turn.wav");
+    sfxRotate = LoadSound("audio/res/Click.wav");
+    sfxComplete = LoadSound("audio/res/Congratulation_funny.wav");
+    sfxReset = LoadSound("audio/res/Reload.wav");
 
     // 应用当前音量
     SetMusicVolume(bgmMenu, musicVolume);
     SetMusicVolume(bgmGame, musicVolume);
+    SetMusicVolume(bgmComplete, musicVolume);
 }
 
 void AudioUpdate()
 {
     UpdateMusicStream(bgmMenu);
     UpdateMusicStream(bgmGame);
+    UpdateMusicStream(bgmComplete);
 }
 
 // ===== 音量控制 =====
@@ -44,6 +48,7 @@ void AudioSetMusicVolume(float vol)
     musicVolume = vol;
     SetMusicVolume(bgmMenu, vol);
     SetMusicVolume(bgmGame, vol);
+    SetMusicVolume(bgmComplete, vol);
 }
 
 void AudioSetSFXVolume(float vol)
@@ -51,10 +56,30 @@ void AudioSetSFXVolume(float vol)
     sfxVolume = vol;
 }
 
-// ===== 背景音乐（不变） =====
-void AudioPlayBGM_Menu() { StopMusicStream(bgmGame); PlayMusicStream(bgmMenu); }
-void AudioPlayBGM_Game() { StopMusicStream(bgmMenu); PlayMusicStream(bgmGame); }
-void AudioStopBGM() { StopMusicStream(bgmMenu); StopMusicStream(bgmGame); }
+// 背景音乐 
+void AudioPlayBGM_Menu() { 
+    StopMusicStream(bgmGame);
+    StopMusicStream(bgmComplete);
+    SeekMusicStream(bgmMenu, 0.0f);
+    PlayMusicStream(bgmMenu); 
+}
+void AudioPlayBGM_Game() { 
+    StopMusicStream(bgmMenu);
+    StopMusicStream(bgmComplete);
+    SeekMusicStream(bgmGame, 0.0f);
+    PlayMusicStream(bgmGame); 
+}
+void AudioPlayBGM_Complete() {
+    StopMusicStream(bgmMenu);
+    StopMusicStream(bgmGame);
+    SeekMusicStream(bgmComplete, 0.0f);
+    PlayMusicStream(bgmComplete);
+}
+void AudioStopBGM() { 
+    StopMusicStream(bgmMenu);
+    StopMusicStream(bgmGame);
+    StopMusicStream(bgmComplete);
+}
 
 // ===== 音效（播放前应用当前音量）=====
 
@@ -64,10 +89,10 @@ void AudioPlaySFX_Click()
     PlaySound(sfxClick);
 }
 
-void AudioPlaySFX_Select()
+void AudioPlaySFX_PageTurn()
 {
-    SetSoundVolume(sfxSelect, sfxVolume);
-    PlaySound(sfxSelect);
+    SetSoundVolume(sfxPageTurn, sfxVolume);
+    PlaySound(sfxPageTurn);
 }
 
 void AudioPlaySFX_Rotate()
@@ -93,8 +118,9 @@ void AudioClose()
 {
     UnloadMusicStream(bgmMenu);
     UnloadMusicStream(bgmGame);
+    UnloadMusicStream(bgmComplete);
     UnloadSound(sfxClick);
-    UnloadSound(sfxSelect);
+    UnloadSound(sfxPageTurn);
     UnloadSound(sfxRotate);
     UnloadSound(sfxComplete);
     UnloadSound(sfxReset);

@@ -1,6 +1,7 @@
 #pragma once
 #include <cstdio>
 #include <string>
+#include"raylib.h"
 
 //颜色
 const Color BG = { 248, 245, 242, 255 };
@@ -16,10 +17,11 @@ const float BTN_ROUND_RATE = 0.12;
 const int ROUND_SEGMENTS = 12;
 
 // 字体大小
-const int LARGE = 100;
-const int BIG = 50;
-const int MIDDLE = 40;
-const int SMALL = 25;
+//const int LARGE = 100;
+//const int BIG = 50;
+//const int MIDDLE = 40;
+//const int SMALL = 25;
+
 //按键结构体//包括边框文字大小
 struct MenuButton
 {

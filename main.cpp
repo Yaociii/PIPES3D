@@ -9,29 +9,42 @@
 #include "level/level_manager.h"         
 #include "ui/menu.h"
 #include "ui/select.h"
-//#include "ui/hud.h"
+#include "ui/hud.h"
 #include "ui/popup.h"
+#include"audio/audio_manager.h"
 
 const int   SCREEN_W = 1024;
 const int   SCREEN_H = 768;
 
 
-// ============================================================
-// main
-// ============================================================
 int main()
 {
-    // ----- 窗口初始化 -----
+    // 窗口初始化
     InitWindow(SCREEN_W, SCREEN_H, "Pipes 3D");
     SetTargetFPS(60);
-   // DisableCursor();   // 鼠标移动旋转视角时隐藏光标
+
+    //音频初始化
+    AudioInit();
+   
+    //初始化字体
+    extern int LARGE;
+    extern int BIG;
+    extern int MIDDLE;
+    extern int SMALL;
+    LARGE = (int)(0.13 * GetScreenHeight());
+    BIG = (int)(0.065 * GetScreenHeight());
+    MIDDLE = (int)(0.052 * GetScreenHeight());
+    SMALL = (int)(0.0325 * GetScreenHeight());
 
     //运行时状态
     GameRuntime rt;
-
+    AudioSetMusicVolume(rt.config.musicVolume);
+    AudioSetSFXVolume(rt.config.sfxVolume); 
+   
     //预加载初始关卡
     LevelData level = LoadLevelByIndex(0);
     AttachLevelToRuntime(level, rt);
+    AudioPlayBGM_Menu();
 
     //初始化相机
     OrbitCamera orbitCam;
@@ -50,8 +63,19 @@ int main()
     // 主循环
     while (!WindowShouldClose())
     {
+        //播放背景音乐
+        AudioUpdate();
+
         //全屏
-        if (IsKeyPressed(KEY_F11)) ToggleFullscreen();
+        if (IsKeyPressed(KEY_F11)) {
+            //调整窗口
+            ToggleFullscreen();
+            //字体适应
+            LARGE = (int)(0.13 * GetScreenHeight());
+            BIG = (int)(0.065 * GetScreenHeight());
+            MIDDLE = (int)(0.052 * GetScreenHeight());
+            SMALL = (int)(0.0325 * GetScreenHeight());
+        }
 
         float dt = GetFrameTime();
 
@@ -94,6 +118,7 @@ int main()
                     if (rotated) {
                         rt.moveCount++;
                         rt.boardChanged = true;
+                        AudioPlaySFX_Rotate();
                     }
                 }
 
@@ -109,7 +134,7 @@ int main()
                     rt.completeDelayTimer = 2.0f;
                     int maxUnlocked = LoadProgress();
                     if(rt.currentLevel+1>maxUnlocked) SaveProgress(rt.currentLevel + 1);
-                    // AudioPlaySFX_Complete();
+                    AudioPlaySFX_Complete();
                 }
                 
 
@@ -120,16 +145,21 @@ int main()
                 if (IsKeyPressed(KEY_R)) {
                     ResetLevel(rt, level);
                     SelectionInit(selectedIndex);
+                    AudioPlaySFX_Reset();
                 }
 
                 // 暂停
-                if (IsKeyPressed(KEY_P))
+                if (IsKeyPressed(KEY_P)) {
                     rt.state = GameState::PAUSED;
+                    AudioPlaySFX_PageTurn();
+                }
             }
+
             if (rt.completeDelayTimer > 0.0f) {
                 rt.completeDelayTimer -= dt;
                 if (rt.completeDelayTimer <= 0.0f) {
                     rt.state = GameState::LEVEL_COMPLETE;
+                    AudioPlayBGM_Complete();
                 }
             }
 
@@ -151,6 +181,7 @@ int main()
             // ----------------------------------------------------
         {
             int action = UIDrawMainMenu();
+            if(action)  AudioPlaySFX_PageTurn();
             switch (action) {
             case 1:rt.state = GameState::LEVEL_SELECT; break;
             case 2:rt.state=GameState::RULE;break;
@@ -168,7 +199,10 @@ int main()
             int maxUnlocked = LoadProgress();
             bool backClicked = false;
             int sel = UIDrawLevelSelect(maxUnlocked, backClicked);
-            if (backClicked) rt.state = GameState::MAIN_MENU;
+            if (backClicked) {
+                rt.state = GameState::MAIN_MENU;
+                AudioPlaySFX_PageTurn();
+            }
             else if (sel != -1) {
                 rt.state = GameState::PLAYING;
                 //依据选关初始化
@@ -177,6 +211,9 @@ int main()
                 AttachLevelToRuntime(level, rt);
                 CameraInit(orbitCam, level);
                 SelectionInit(selectedIndex);
+                //音效及音乐切换
+                AudioPlayBGM_Game();
+                AudioPlaySFX_PageTurn();
             }
                 
             break;
@@ -187,6 +224,7 @@ int main()
             DrawRule(isClicked);
             if (isClicked) {
                 rt.state = GameState::MAIN_MENU;
+                AudioPlaySFX_PageTurn();
             }
             break;
         }
@@ -194,18 +232,17 @@ int main()
         case GameState::PLAYING:
         case GameState::PAUSED:
         case GameState::LEVEL_COMPLETE:
-            // ----------------------------------------------------
         {
-            // ---- P2 3D 场景渲染 ----
+            //P2 3D 场景渲染 
             BeginMode3D(rc);
             RenderBoard(level, rt);
             EndMode3D();
 
-            //通关后暂停
+            //通关后暂停2s
             if (rt.completeDelayTimer > 0.0f) {
                 int screenW = GetScreenWidth();
                 int screenH = GetScreenHeight();
-                const char* text = "Congrtualations!";
+                const char* text = "Congratulations!";
                 int tw = MeasureText(text, screenH/8);
                 // 渐入效果：前 0.5 秒文字从透明到不透明
                 float alpha = 2.0f - (rt.completeDelayTimer / 1.0f);
@@ -214,28 +251,37 @@ int main()
                     Fade(GREEN, alpha));
             }
 
-            // ---- P5 HUD（待接入） ----
-            // UIDrawHUD(rt, level);
-            //
+            //P5 HUD
+             DrawHUD(rt.elapsedTime,rt.moveCount, rt.currentLevel+1);
+            
            
             if (rt.state == GameState::PAUSED) {
                 PopupAction pa = UIDrawPausePopup();
                 switch (pa) {
                 case PopupAction::RESUME: {
                     rt.state = GameState::PLAYING;
+                    AudioPlaySFX_PageTurn();
                     break;
                 }
                 case PopupAction::RESTART: {
                     rt.state = GameState::PLAYING;
+                    AudioPlaySFX_Reset();
                     ResetLevel(rt, level);
                     SelectionInit(selectedIndex);
                     break;
                 }
                 case PopupAction::BACK_TO_MENU: {
                     rt.state = GameState::MAIN_MENU;
+                    AudioPlaySFX_PageTurn();
+                    AudioPlayBGM_Menu();
                     break;
                 }
-                                              //case PopupAction::BACK_TO_LEVEL_SELECT:
+                case PopupAction::BACK_TO_SELECT: {
+                    rt.state = GameState::LEVEL_SELECT;
+                    AudioPlaySFX_PageTurn();
+                    AudioPlayBGM_Menu();
+                    break;
+                }
                 case PopupAction::NONE:break;
 
                 }
@@ -249,6 +295,8 @@ int main()
                     rt.state = GameState::PLAYING;
                     ResetLevel(rt, level);
                     SelectionInit(selectedIndex);
+                    AudioPlayBGM_Game();
+                    AudioPlaySFX_Reset();
                     break;
                 }
                 case PopupAction::NEXT_LEVEL: {
@@ -258,13 +306,22 @@ int main()
                     CameraInit(orbitCam, level);                
                     SelectionInit(selectedIndex);
                     rt.state = GameState::PLAYING;
+                    AudioPlayBGM_Game();
+                    AudioPlaySFX_PageTurn();
                     break;
                 }
                 case PopupAction::BACK_TO_MENU: {
                     rt.state = GameState::MAIN_MENU;
+                    AudioPlayBGM_Menu();
+                    AudioPlaySFX_PageTurn();
                     break;
                 }
-                //case PopupAction::BACK_TO_LEVEL_SELECT:
+                case PopupAction::BACK_TO_SELECT: {
+                    rt.state = GameState::LEVEL_SELECT;
+                    AudioPlayBGM_Menu();
+                    AudioPlaySFX_PageTurn();
+                    break;
+                }
                }
             }
 
@@ -279,6 +336,7 @@ int main()
         EndDrawing();
     }
 
+    AudioClose();
     CloseWindow();
     return 0;
 }

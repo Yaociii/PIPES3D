@@ -1,4 +1,10 @@
 #include "popup.h"
+
+extern int LARGE;
+extern int BIG;
+extern int MIDDLE;
+extern int SMALL;
+
 //返回的是弹窗状态
 PopupAction UIDrawPausePopup()
 {
@@ -12,7 +18,7 @@ PopupAction UIDrawPausePopup()
 
     MenuButton btResume={ {panel.x + panel.width / 9, panel.y + panel.height / 4, panel.width / 3, panel.height / 4}, "RESUME",SMALL};
     MenuButton btRestart={ {panel.x + panel.width *5/ 9, panel.y + panel.height/4, panel.width / 3, panel.height / 4}, "RESTART", SMALL };
-    MenuButton btBack={ {panel.x + panel.width / 9, panel.y +panel.height*3/4, panel.width/3, panel.height / 4}, "BACK TO SELECT", SMALL };
+    MenuButton btBack={ {panel.x + panel.width / 9, panel.y +panel.height*3/4, panel.width/3, panel.height / 4}, "BACK TO MENu", SMALL };
     MenuButton btReturn = { {panel.x + panel.width *5/9 , panel.y+panel.height*3/4 , panel.width /3, panel.height / 4}, "BACK TO SELECT", SMALL };
     bool isResume = CheckCollisionPointRec(GetMousePosition(), btResume.rect);
     bool isRestart = CheckCollisionPointRec(GetMousePosition(), btRestart.rect);
@@ -69,9 +75,9 @@ PopupAction UIDrawCompletePopup(float passTime, int moveCount)//计时
     char timeBuf[128], moveBuf[128];
     sprintf_s(timeBuf, "Time Used: %.2f Seconds", passTime);
     sprintf_s(moveBuf, "Total Moves: %d", moveCount);
-
-    DrawText(timeBuf, panel.x, panel.y + panel.height / 5, SMALL, TEXT);
-    DrawText(moveBuf, panel.x, panel.y + panel.height / 5+2*SMALL, SMALL, TEXT);
+    
+    DrawText(timeBuf, panel.x+panel.width/2-MeasureText(timeBuf,MIDDLE)/2, panel.y + panel.height / 5, MIDDLE, TEXT);
+    DrawText(moveBuf, panel.x+panel.width/2- MeasureText(moveBuf, MIDDLE) / 2, panel.y + panel.height / 5+1.5*MIDDLE, MIDDLE, TEXT);
 
     // 按钮
     MenuButton btNext{ {panel.x +panel.width/9, panel.y +panel.height*2/5, panel.width/3, panel.height/5}, "NEXT LEVEL", SMALL};

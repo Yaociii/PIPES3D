@@ -1,11 +1,15 @@
 #include"hud.h"
+extern int LARGE;
+extern int BIG;
+extern int MIDDLE;
+extern int SMALL ;
 
-
-void DrawHUD(float passTime, int step, int level,int start_time)
+void DrawHUD(float passTime, int step, int level)
 {
+	static float startTime = INFINITY;
+	startTime = std::min(passTime, startTime);
 	float sw = GetScreenWidth();
 	float sh = GetScreenHeight();
-	ClearBackground({ 248, 245, 242, 255 });
 	Rectangle hud1 = { 0, 0, sw,sh / 10 };
 	DrawRectangleRounded(hud1, BTN_ROUND_RATE, ROUND_SEGMENTS, Color{0, 0, 0, 45});
 	char levelbuf[32];
@@ -31,14 +35,14 @@ void DrawHUD(float passTime, int step, int level,int start_time)
 	DrawText("P:  PAUSE", sw * 6 / 20,hud2.y+ (hud2.height - SMALL) / 2, SMALL, BLACK);
 	DrawText("R:  RESTART", sw * 10 / 20, hud2.y+(hud2.height - SMALL) / 2, SMALL, BLACK);
 	DrawText("F11:  FULL_SCREEN", sw * 14 / 20, hud2.y + (hud2.height - SMALL) / 2, SMALL, BLACK);
-	int gapTime = GetTime() - start_time;
+	int gapTime = passTime - startTime;
 
 	if (gapTime <= 2)
 	{
 		Rectangle popup = {};
-		std::string text1 = "switch to English input ! ! !";
+		std::string text1 = "Please Switch to English input ";
 		int textLen = MeasureText(text1.c_str(), BIG);
-		DrawText(text1.c_str(), sw / 2 -textLen/2, sh / 2 - BIG / 2, BIG, TEXT);
+		DrawText(text1.c_str(), sw / 2 -textLen/2, 7*sh / 8 - BIG / 2, BIG, TEXT);
 	}
 
 }

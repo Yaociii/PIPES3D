@@ -10,11 +10,12 @@ void AudioUpdate();
 // 背景音乐控制
 void AudioPlayBGM_Menu();      // 主菜单/选关背景音乐
 void AudioPlayBGM_Game();      // 游戏进行中背景音乐
+void AudioPlayBGM_Complete();   // 通关界面背景音乐
 void AudioStopBGM();
 
 // 音效控制（一次性播放）
 void AudioPlaySFX_Click();     // UI 按钮点击
-void AudioPlaySFX_Select();    // 选中管道
+void AudioPlaySFX_PageTurn();    // 选中管道
 void AudioPlaySFX_Rotate();    // 管道旋转
 void AudioPlaySFX_Complete();  // 通关
 void AudioPlaySFX_Reset();     // 重置关卡

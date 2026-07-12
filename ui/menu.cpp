@@ -1,6 +1,11 @@
 #include "menu.h"
 #include "ui.h"
 
+int LARGE = (int)(0.13 * GetScreenHeight());
+int BIG = (int)(0.065 * GetScreenHeight());
+int MIDDLE = (int)(0.052 * GetScreenHeight());
+int SMALL = (int)(0.0325 * GetScreenHeight());
+
 int UIDrawMainMenu()
 {
     int sw = GetScreenWidth();
@@ -16,7 +21,7 @@ int UIDrawMainMenu()
     // 分割线
     DrawLine(sw / 4, LARGE * 2.1, sw * 3 / 4, LARGE * 2.1, LINE);
     //小标题
-    std::string subTitle = "3D Brain Puzzle Game";
+    std::string subTitle = "3D Puzzle Game";
     int subWidth = MeasureText(subTitle.c_str(), MIDDLE);
     DrawText(subTitle.c_str(), sw / 2 - subWidth / 2, LARGE * 2.3, MIDDLE, TEXT);
     int recH =LARGE*2.3+ (sh - LARGE * 2.3) / 7;

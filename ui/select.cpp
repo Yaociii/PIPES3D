@@ -155,6 +155,12 @@ int UIDrawLevelSelect(int maxUnlocked, bool& backClicked)
 #include "menu.h"
 #include <cstdio>
 
+
+extern int LARGE;
+extern int BIG;
+extern int MIDDLE;
+extern int SMALL;
+
 // ¹ö¶¯ËÙ¶È£»
 static float scrollV = 0.0;
 
