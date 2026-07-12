@@ -5,29 +5,29 @@ PopupAction UIDrawPausePopup()
     //将后面的背景半透明化
     DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(),MASK);
 
-    // 弹窗面板
- 
     Rectangle panel = { GetScreenWidth() / 8, GetScreenHeight() / 6,GetScreenWidth() * 3 / 4 , GetScreenHeight() * 2 / 3 };
-    DrawRectangleRounded(panel, BTN_ROUND_RATE, ROUND_SEGMENTS, BT_OTHERCOLOR);
+    DrawRectangleRounded(panel, BTN_ROUND_RATE, ROUND_SEGMENTS, BG);
 
     // 按钮定义
-    MenuButton btResume{ {panel.x + panel.width / 4, panel.y + panel.height / 7, panel.width / 4, panel.height / 3}, "RESUME",BIG };
-    MenuButton btRestart{ {panel.x + panel.width / 4, panel.y + panel.height * 3 / 7, panel.width / 4, panel.height / 3}, "RESTART", BIG };
-    MenuButton btBack{ {panel.x + panel.width / 4, panel.y + 480, panel.width *5/ 7, panel.height / 3}, "BACK TO SELECT", BIG };
 
+    MenuButton btResume={ {panel.x + panel.width / 9, panel.y + panel.height / 4, panel.width / 3, panel.height / 4}, "RESUME",SMALL};
+    MenuButton btRestart={ {panel.x + panel.width *5/ 9, panel.y + panel.height/4, panel.width / 3, panel.height / 4}, "RESTART", SMALL };
+    MenuButton btBack={ {panel.x + panel.width / 9, panel.y +panel.height*3/4, panel.width/3, panel.height / 4}, "BACK TO SELECT", SMALL };
+    MenuButton btReturn = { {panel.x + panel.width *5/9 , panel.y+panel.height*3/4 , panel.width /3, panel.height / 4}, "BACK TO SELECT", SMALL };
     bool isResume = CheckCollisionPointRec(GetMousePosition(), btResume.rect);
     bool isRestart = CheckCollisionPointRec(GetMousePosition(), btRestart.rect);
     bool isBack = CheckCollisionPointRec(GetMousePosition(), btBack.rect);
+    bool isReturn = CheckCollisionPointRec (GetMousePosition(), btReturn.rect);
 
     // 标题
     std::string text = "PAUSED";
-    int textWidth = MeasureText(text.c_str(), LARGE);
-    DrawText(text.c_str(),( panel.x -textWidth)/2, panel.y + LARGE, LARGE, TEXT);
+    int textWidth = MeasureText(text.c_str(), BIG);
+    DrawText(text.c_str(),panel.x+(panel.width - textWidth) / 2, panel.y + BIG, BIG, TEXT);
 
     DrawMenuButton(btResume, isResume);
     DrawMenuButton(btRestart, isRestart);
     DrawMenuButton(btBack, isBack);
-
+    DrawMenuButton(btReturn, isReturn);
     PopupAction state = PopupAction::NONE;
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
     {
@@ -53,38 +53,38 @@ PopupAction UIDrawCompletePopup(float passTime, int moveCount)//计时
 {
     int sw = GetScreenWidth();
     int sh = GetScreenHeight();
-
-    ///背景阴影化
     DrawRectangle(0, 0, sw, sh, MASK);
     //弹窗
-    Rectangle panel = { GetScreenWidth() / 8, GetScreenHeight() / 6,GetScreenWidth() * 3 / 4 , GetScreenHeight() * 2 / 3 };
+    Rectangle panel = { sw / 8, sh/ 6,sw * 3 / 4 , sh * 2 / 3 };
     DrawRectangleRounded(panel, BTN_ROUND_RATE, ROUND_SEGMENTS, BG);
     std::string text = "LEVEL COMPLETE!";
-    int textWidth = MeasureText(text.c_str(), LARGE);
-    DrawText(text.c_str(), (panel.x - textWidth) / 2, panel.y + LARGE, LARGE, TEXT);
+    int textWidth = MeasureText(text.c_str(), BIG);
+    DrawText(text.c_str(), panel.x +(panel.width- textWidth) / 2, panel.y + BIG, BIG, TEXT);
 
     // 显示用时步数
     char timeBuf[128], moveBuf[128];
     sprintf_s(timeBuf, "Time Used: %.2f Seconds", passTime);
     sprintf_s(moveBuf, "Total Moves: %d", moveCount);
 
-
-    DrawText(timeBuf, panel.x + textWidth, panel.y + 180, BIG, TEXT);
-    DrawText(moveBuf, panel.x + 150, panel.y + 250, BIG, TEXT);
+    DrawText(timeBuf, panel.x, panel.y + panel.height / 5, SMALL, TEXT);
+    DrawText(moveBuf, panel.x, panel.y + panel.height / 5+2*SMALL, SMALL, TEXT);
 
     // 按钮
-    MenuButton btNext{ {panel.x + 100, panel.y + 350, 700, 140}, "NEXT LEVEL", BIG };
-    MenuButton btReplay{ {panel.x + 100, panel.y + 510, 700, 140}, "REPLAY THIS LEVEL",BIG };
-    MenuButton btBack{ {panel.x + 100, panel.y + 670, 700, 140}, "BACK TO LEVEL SELECT", BIG };
+    MenuButton btNext{ {panel.x +panel.width/9, panel.y +panel.height*2/5, panel.width/3, panel.height/5}, "NEXT LEVEL", SMALL};
+    MenuButton btReplay{ {panel.x + panel.width*5 / 9, panel.y + panel.height * 2 / 5, panel.width /3,panel.height/5}, "REPLAY",SMALL };
+    MenuButton btBack{ {panel.x + panel.width /9, panel.y + panel.height * 7 / 10, panel.width/3,panel.height / 5}, "BACK TO MENU", SMALL };
+    MenuButton btReturn = { {panel.x + panel.width * 5/9, panel.y + panel.height * 7 / 10, panel.width/3,panel.height / 5}, "BACK TO SELECT", SMALL};
+
+
 
     bool isNext = CheckCollisionPointRec(GetMousePosition(), btNext.rect);
     bool isReplay = CheckCollisionPointRec(GetMousePosition(), btReplay.rect);
     bool isBack = CheckCollisionPointRec(GetMousePosition(), btBack.rect);
-
+    bool isReturn = CheckCollisionPointRec(GetMousePosition(), btReturn.rect);
     DrawMenuButton(btNext, isNext);
     DrawMenuButton(btReplay, isReplay);
     DrawMenuButton(btBack, isBack);
-
+    DrawMenuButton(btReturn, isReturn);
     PopupAction ret = PopupAction::NONE;
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
     {
@@ -100,6 +100,11 @@ PopupAction UIDrawCompletePopup(float passTime, int moveCount)//计时
         {
             ret = PopupAction::BACK_TO_MENU;
         }
+        if (isReturn)
+        {
+            ret = PopupAction::BACK_TO_SELECT;
+        }
     }
+
     return ret;
 }
