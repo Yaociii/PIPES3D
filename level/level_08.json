@@ -38,6 +38,11 @@
             "layer": 0,
             "row": 1,
             "col": 1
+        },
+        {
+            "layer": 0,
+            "row": 2,
+            "col": 1
         }
     ],
     "cells": [
