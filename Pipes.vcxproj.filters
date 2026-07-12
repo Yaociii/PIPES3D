@@ -78,6 +78,9 @@
     <ClCompile Include="render\water_effect.cpp">
       <Filter>源文件\render</Filter>
     </ClCompile>
+    <ClCompile Include="main.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
     <ClCompile Include="..\我的学习\raylib_demo\raylib_demo\menu.cpp">
       <Filter>源文件\ui</Filter>
     </ClCompile>
@@ -86,9 +89,6 @@
     </ClCompile>
     <ClCompile Include="..\我的学习\raylib_demo\raylib_demo\select.cpp">
       <Filter>源文件\ui</Filter>
-    </ClCompile>
-    <ClCompile Include="main.cpp">
-      <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

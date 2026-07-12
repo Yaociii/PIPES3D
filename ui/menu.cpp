@@ -27,11 +27,11 @@ int UIDrawMainMenu()
     MenuButton btQuit = { {recW, recH + (sh - LARGE * 2.3) * 4 / 7, recW,(sh - LARGE * 2.3) / 7}, "EXIT GAME", BIG };
 
     bool isStart = CheckCollisionPointRec(GetMousePosition(), btStart.rect);
-    bool isSelect = CheckCollisionPointRec(GetMousePosition(), btSelect.rect);
+    bool isRule = CheckCollisionPointRec(GetMousePosition(), btSelect.rect);
     bool isQuit = CheckCollisionPointRec(GetMousePosition(), btQuit.rect);
 
     DrawMenuButton(btStart, isStart);
-    DrawMenuButton(btSelect, isSelect);
+    DrawMenuButton(btSelect, isRule);
     DrawMenuButton(btQuit, isQuit);
 
     // ÌבÊ¾
@@ -46,7 +46,7 @@ int UIDrawMainMenu()
         {
             action = 1;
         }
-        if (isSelect)
+        if (isRule)
         {
             action = 2;
         }

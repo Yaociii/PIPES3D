@@ -19,6 +19,9 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\我的学习\raylib_demo\raylib_demo\menu.cpp" />
+    <ClCompile Include="..\我的学习\raylib_demo\raylib_demo\popup.cpp" />
+    <ClCompile Include="..\我的学习\raylib_demo\raylib_demo\select.cpp" />
     <ClCompile Include="core\bfs_solver.cpp" />
     <ClCompile Include="interact\camera_control.cpp" />
     <ClCompile Include="interact\input_handler.cpp" />
@@ -31,11 +34,12 @@
     <ClCompile Include="render\pipe_model.cpp" />
     <ClCompile Include="render\renderer.cpp" />
     <ClCompile Include="render\water_effect.cpp" />
-    <ClCompile Include="ui\menu.cpp" />
-    <ClCompile Include="ui\popup.cpp" />
-    <ClCompile Include="ui\select.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\我的学习\raylib_demo\raylib_demo\menu.h" />
+    <ClInclude Include="..\我的学习\raylib_demo\raylib_demo\popup.h" />
+    <ClInclude Include="..\我的学习\raylib_demo\raylib_demo\select.h" />
+    <ClInclude Include="..\我的学习\raylib_demo\raylib_demo\ui.h" />
     <ClInclude Include="core\bfs_solver.h" />
     <ClInclude Include="core\pipe.h" />
     <ClInclude Include="core\restart_manager.h" />
@@ -49,10 +53,6 @@
     <ClInclude Include="render\pipe_model.h" />
     <ClInclude Include="render\renderer.h" />
     <ClInclude Include="render\water_effect.h" />
-    <ClInclude Include="ui\menu.h" />
-    <ClInclude Include="ui\popup.h" />
-    <ClInclude Include="ui\select.h" />
-    <ClInclude Include="ui\ui.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="interact\Pipes.rc" />
