@@ -14,7 +14,8 @@ void DrawBoardBase(int width, int height, int depth, float cellSize) {
     }
     //层间垂直连接线
     DrawLayerConnectors(width, height, depth, cellSize);
-
+    //新增，画坐标轴
+    DrawAxes(width, height, depth, cellSize*1.5, 0.05f);  // 长度3，粗细0.05
 }
 
 
@@ -62,4 +63,64 @@ void DrawLayerConnectors(int width, int height, int depth, float cellSize)
             }
         }
     }
+}
+// 新增，绘制坐标轴（X红色，Y绿色，Z蓝色）
+void DrawAxes(int width, int height, int depth,float length, float thickness) {
+
+    float offsetX = -width * length* 0.5f;//1
+    float offsetZ = -height * length * 0.5f;//1
+
+    Vector3 origin = { offsetX, 0 ,offsetZ };
+
+    // X轴 → 红色
+    DrawCylinderEx(
+        origin,
+        { length+ offsetX, 0, offsetZ },
+        thickness, thickness, 4,
+        RED
+    );
+    // X轴箭头（小锥体）
+    DrawCylinderEx(
+        { length+offsetX, 0,  offsetZ },
+        { length+0.4f+ offsetX , 0, offsetZ },
+        0.1f,                       
+        0.0f,                       
+        10,                          
+        RED
+    );
+   
+    // Y轴 → 绿色
+    DrawCylinderEx(
+        origin,
+        { 0+ offsetX, length, offsetZ },
+        thickness, thickness, 4,
+        GREEN
+    );
+    DrawCylinderEx(
+        { 0+ offsetX,length, offsetZ },
+        { 0+ offsetX,length+0.4f , offsetZ },
+        0.1f,
+        0.0f,
+        10,
+        RED
+    );;
+
+    // Z轴 → 蓝色
+    DrawCylinderEx(
+        origin,
+        { 0+ offsetX, 0, length+ offsetZ },
+        thickness, thickness, 4,
+        BLUE
+    );
+    DrawCylinderEx(
+        { 0+ offsetX,0,length+ offsetZ },
+        { 0+ offsetX,0,length+0.4f+ offsetZ },
+        0.1f,
+        0.0f,
+        10,
+        RED
+    );;
+
+    // 原点小球
+    DrawSphere(origin, 0.15f, BLACK);
 }
