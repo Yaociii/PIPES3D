@@ -152,7 +152,7 @@ int main()
             int action = UIDrawMainMenu();
             switch (action) {
             case 1:rt.state = GameState::LEVEL_SELECT; break;
-                //待实现：规则页  case 2:rt.state=GameState::Rule;break;
+            case 2:rt.state=GameState::RULE;break;
             case 3:CloseWindow(); break;
             default:break;
             }
@@ -180,6 +180,14 @@ int main()
             break;
         }
 
+        case GameState::RULE: {
+            bool isClicked = false;
+            DrawRule(isClicked);
+            if (isClicked) {
+                rt.state = GameState::MAIN_MENU;
+            }
+            break;
+        }
         // ----------------------------------------------------
         case GameState::PLAYING:
         case GameState::PAUSED:

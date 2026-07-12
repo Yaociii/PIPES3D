@@ -29,7 +29,8 @@ enum class GameState {
 	LEVEL_SELECT,
 	PLAYING,
 	PAUSED,
-	LEVEL_COMPLETE
+	LEVEL_COMPLETE,
+    RULE
 	//预留 SETTINGS
 };
 
