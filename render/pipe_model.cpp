@@ -33,7 +33,11 @@ void DrawPipeModel(PipeType type, const std::vector<int>& rotationHistory,
 
     // 绘制每个方向上的管道段
     if (type == PipeType::EMPTY) {
-        // EMPTY 不画任何东西
+        //选中
+        if (selected) DrawCube(worldPos, cellSize, cellSize, cellSize,
+            Color{
+            0, 0, 0, 50
+            });
         return;
     }
 
@@ -47,17 +51,22 @@ void DrawPipeModel(PipeType type, const std::vector<int>& rotationHistory,
         };
         DrawCylinderEx(start, end, radius, radius, 6, color);
         //颜色混杂解决方案3  描边
-        DrawCylinderWiresEx(start, end, radius, radius, 6, Color { 30, 30, 40, 200 });
+        DrawCylinderWiresEx(start, end, radius, radius, 6, Color{ 30, 30, 40, 200 });
 
     }
 
     //2. 画中心球体（连接节点
-    if (isSource){
+    if (isSource) {
         color = RED;
-        }
+    }
     DrawSphere(worldPos, ballR, color);
     //颜色混杂解决方案3  描边
-    DrawSphereWires(worldPos, ballR, 12, 4, Color { 30, 30, 40, 200 });
+    DrawSphereWires(worldPos, ballR, 12, 4, Color{ 30, 30, 40, 200 });
 
- 
+
+    //4. 选中（始终在最后绘制，覆盖在上面）
+    if (selected) DrawCube(worldPos, cellSize, cellSize, cellSize,
+        Color{
+        0, 0, 0, 50
+        });
 }
