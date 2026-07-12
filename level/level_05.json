@@ -1,67 +1,389 @@
 {
-
     "name": "Level 05",
-    "width": 3,
-    "height": 3,
-    "depth": 3,
-    "source": { "layer": 2, "row": 0, "col": 0 },
+    "width": 5,
+    "height": 5,
+    "depth": 2,
+    "source": {
+        "layer": 1,
+        "row": 2,
+        "col": 1
+    },
     "terminals": [
-        { "layer": 0, "row": 0, "col": 2 },
-        { "layer": 0, "row": 2, "col": 0 },
-        { "layer": 1, "row": 1, "col": 1 },
-        { "layer": 2, "row": 1, "col": 1 }
+        {
+            "layer": 0,
+            "row": 0,
+            "col": 0
+        },
+        {
+            "layer": 0,
+            "row": 1,
+            "col": 3
+        },
+        {
+            "layer": 0,
+            "row": 2,
+            "col": 3
+        },
+        {
+            "layer": 0,
+            "row": 3,
+            "col": 4
+        },
+        {
+            "layer": 0,
+            "row": 4,
+            "col": 0
+        },
+        {
+            "layer": 0,
+            "row": 4,
+            "col": 4
+        },
+        {
+            "layer": 1,
+            "row": 0,
+            "col": 4
+        },
+        {
+            "layer": 1,
+            "row": 2,
+            "col": 3
+        },
+        {
+            "layer": 1,
+            "row": 3,
+            "col": 0
+        },
+        {
+            "layer": 1,
+            "row": 4,
+            "col": 3
+        }
     ],
     "cells": [
         [
             [
-                { "type": "L_BEND"  , "rotations": [ 3 ] },
-                { "type": "L_BEND"  , "rotations": [ 2, 2 ] },
-                { "type": "TERMINAL", "rotations": [ 1 ] }
+                {
+                    "type": "TERMINAL",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "EMPTY",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        1
+                    ]
+                }
             ],
             [
-                { "type": "L_BEND"  , "rotations": [ 2 ] },
-                { "type": "L_BEND"  , "rotations": [ 0, 3 ] },
-                { "type": "L_BEND"  , "rotations": [ 0, 3, 0 ] }
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        3
+                    ]
+                },
+                {
+                    "type": "T_JUNC",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "EMPTY",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "TERMINAL",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        0
+                    ]
+                }
             ],
             [
-                { "type": "TERMINAL", "rotations": [ 0, 2 ] },
-                { "type": "L_BEND"  , "rotations": [ 3 ] },
-                { "type": "L_BEND"  , "rotations": [ 3, 0 ] }
+                {
+                    "type": "EMPTY",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "T_JUNC",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "TERMINAL",
+                    "rotations": [
+                        1
+                    ]
+                },
+                {
+                    "type": "EMPTY",
+                    "rotations": [
+                        0
+                    ]
+                }
+            ],
+            [
+                {
+                    "type": "EMPTY",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        1
+                    ]
+                },
+                {
+                    "type": "T_JUNC",
+                    "rotations": [
+                        1
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "TERMINAL",
+                    "rotations": [
+                        0
+                    ]
+                }
+            ],
+            [
+                {
+                    "type": "TERMINAL",
+                    "rotations": [
+                        3
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "EMPTY",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "TERMINAL",
+                    "rotations": [
+                        0
+                    ]
+                }
             ]
         ],
         [
             [
-                { "type": "L_BEND"  , "rotations": [ 3 ] },
-                { "type": "STRAIGHT", "rotations": [ ] },
-                { "type": "L_BEND"  , "rotations": [ 3, 0 ] }
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        1
+                    ]
+                },
+                {
+                    "type": "TERMINAL",
+                    "rotations": [
+                        0
+                    ]
+                }
             ],
             [
-                { "type": "T_JUNC"  , "rotations": [ 2, 0 ] },
-                { "type": "TERMINAL", "rotations": [ ] },
-                { "type": "L_BEND"  , "rotations": [ 2 ] }
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        3
+                    ]
+                },
+                {
+                    "type": "T_JUNC",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "T_JUNC",
+                    "rotations": [
+                        3
+                    ]
+                },
+                {
+                    "type": "STRAIGHT",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "T_JUNC",
+                    "rotations": [
+                        3
+                    ]
+                }
             ],
             [
-                { "type": "STRAIGHT", "rotations": [ ] },
-                { "type": "STRAIGHT", "rotations": [ ] },
-                { "type": "STRAIGHT", "rotations": [ ] }
-            ]
-        ],
-        [
-            [
-                { "type": "L_BEND"  , "rotations": [ 2 ] },
-                { "type": "STRAIGHT", "rotations": [ 0 ] },
-                { "type": "L_BEND"  , "rotations": [ 2, 2 ] }
+                {
+                    "type": "EMPTY",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "STRAIGHT",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "EMPTY",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "TERMINAL",
+                    "rotations": [
+                        1
+                    ]
+                },
+                {
+                    "type": "T_JUNC",
+                    "rotations": [
+                        0
+                    ]
+                }
             ],
             [
-                { "type": "L_BEND"  , "rotations": [ 1, 2 ] },
-                { "type": "TERMINAL", "rotations": [ ] },
-                { "type": "T_JUNC"  , "rotations": [ 0, 2, 2 ] }
+                {
+                    "type": "TERMINAL",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "EMPTY",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "EMPTY",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "T_JUNC",
+                    "rotations": [
+                        0
+                    ]
+                }
             ],
             [
-                { "type": "L_BEND"  , "rotations": [ 3, 0 ] },
-                { "type": "L_BEND"  , "rotations": [ ] },
-                { "type": "L_BEND"  , "rotations": [ 1, 2 ] }
+                {
+                    "type": "EMPTY",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "EMPTY",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "EMPTY",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "TERMINAL",
+                    "rotations": [
+                        0
+                    ]
+                },
+                {
+                    "type": "L_BEND",
+                    "rotations": [
+                        0
+                    ]
+                }
             ]
         ]
     ]
-    }
+}
