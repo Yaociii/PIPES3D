@@ -81,14 +81,17 @@
     <ClCompile Include="main.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="ui\hud.cpp">
+      <Filter>源文件\ui</Filter>
+    </ClCompile>
     <ClCompile Include="ui\menu.cpp">
-      <Filter>源文件</Filter>
+      <Filter>源文件\ui</Filter>
     </ClCompile>
     <ClCompile Include="ui\popup.cpp">
-      <Filter>源文件</Filter>
+      <Filter>源文件\ui</Filter>
     </ClCompile>
     <ClCompile Include="ui\select.cpp">
-      <Filter>源文件</Filter>
+      <Filter>源文件\ui</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -131,17 +134,20 @@
     <ClInclude Include="json.hpp">
       <Filter>头文件\render</Filter>
     </ClInclude>
+    <ClInclude Include="ui\hud.h">
+      <Filter>头文件\ui</Filter>
+    </ClInclude>
     <ClInclude Include="ui\menu.h">
-      <Filter>头文件</Filter>
+      <Filter>头文件\ui</Filter>
     </ClInclude>
     <ClInclude Include="ui\popup.h">
-      <Filter>头文件</Filter>
+      <Filter>头文件\ui</Filter>
     </ClInclude>
     <ClInclude Include="ui\select.h">
-      <Filter>头文件</Filter>
+      <Filter>头文件\ui</Filter>
     </ClInclude>
     <ClInclude Include="ui\ui.h">
-      <Filter>头文件</Filter>
+      <Filter>头文件\ui</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
