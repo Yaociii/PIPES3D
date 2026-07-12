@@ -107,7 +107,8 @@ int main()
                 if (rt.levelCompleted && rt.completeDelayTimer <= 0.0f) {
                     // 首次检测到通关：启动延迟，保存进度，播音效
                     rt.completeDelayTimer = 2.0f;
-                    SaveProgress(rt.currentLevel + 1);
+                    int maxUnlocked = LoadProgress();
+                    if(rt.currentLevel+1>maxUnlocked) SaveProgress(rt.currentLevel + 1);
                     // AudioPlaySFX_Complete();
                 }
                 
@@ -172,6 +173,7 @@ int main()
                 rt.state = GameState::PLAYING;
                 //依据选关初始化
                 level = LoadLevelByIndex(sel);
+                rt.currentLevel = sel;
                 AttachLevelToRuntime(level, rt);
                 CameraInit(orbitCam, level);
                 SelectionInit(selectedIndex);
