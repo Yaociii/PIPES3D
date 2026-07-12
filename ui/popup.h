@@ -8,6 +8,7 @@ enum class PopupAction{
     RESUME,         // 继续游戏
     RESTART,        // 重置本关
     NEXT_LEVEL,     // 下一关
+    BACK_TO_SELECT,//返回选关
     REPLAY,         // 重玩本关
     BACK_TO_MENU    // 返回选关
 };

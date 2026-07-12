@@ -43,6 +43,10 @@ PopupAction UIDrawPausePopup()
         {
             state = PopupAction::BACK_TO_MENU;
         }
+        if (isReturn)
+        {
+            state = PopupAction::BACK_TO_SELECT;
+        }
     }
     return state;
 }
