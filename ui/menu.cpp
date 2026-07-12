@@ -57,3 +57,23 @@ int UIDrawMainMenu()
     }
     return action;
 }
+
+
+
+void DrawRule(Texture2D tex, bool& isClicked)
+{
+    float sw = GetScreenWidth();
+    float sh = GetScreenHeight();
+    ClearBackground(BG);
+    std::string Title = "RULE";
+    int textWidth = MeasureText(Title.c_str(), LARGE);
+    DrawText(Title.c_str(), sw / 2 - textWidth / 2, sw / 20, LARGE, TEXT);
+    MenuButton returnBt = { {sw / 20,sh / 15, sw / 5,sh / 15}, "Return", BIG };
+    bool isReturn = CheckCollisionPointRec(GetMousePosition(), returnBt.rect);
+    DrawMenuButton(returnBt, isReturn);
+    DrawTexturePro(tex, { 0,0,(float)tex.width,(float)tex.height }, { sw / 24,sh / 6,sw * 11 / 12,sh * 10 / 12 }, { 0,0 }, 0, WHITE);
+    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && isReturn)
+    {
+        isClicked = true;
+    }
+}
