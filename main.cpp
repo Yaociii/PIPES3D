@@ -62,100 +62,79 @@ int main()
         Camera3D rc = CameraGetRaylib(orbitCam);
 
     
-        // 状态机：输入 + 逻辑更新
+        // 状态机：游戏中依照输入更新渲染
         switch (rt.state)
-        {
-            
-        case GameState::MAIN_MENU:
-            
-        {
-            break;
-        }
-
-       
-        case GameState::LEVEL_SELECT:
-            
-        {
-            // [P5 待接入] UIDrawLevelSelect() 内部处理输入
-            break;
-        }
-
-      
+        {   
         case GameState::PLAYING:
         {
-            // P3 输入处理 
-            //P3 选中更新（鼠标拾取 + 方向键移动光标
-            SelectionUpdate(selectedIndex, rc, level);
-            // 将 P3 的 Vector3 选中状态同步到 GameRuntime
-            if (selectedIndex.x >= 0) {
-                rt.selectedCol = (int)selectedIndex.x;
-                rt.selectedRow = (int)selectedIndex.z;
-                rt.selectedLayer = (int)selectedIndex.y;
-                rt.activeLayer = (int)selectedIndex.y;
-            }
-            else {
-                rt.selectedCol = -1;
-                rt.selectedRow = -1;
-                rt.selectedLayer = -1;
-            }
-            // P3 管道旋转
-            if (rt.selectedLayer >= 0) {
-                Pipe& pipe = level.cells[rt.selectedLayer]
-                    [rt.selectedRow]
-                    [rt.selectedCol];
-                bool rotated = HandlePipeRotation(selectedIndex,
-                    pipe.rotationHistory);
-                if (rotated) {
-                    rt.moveCount++;
-                    rt.boardChanged = true;
+
+            if (rt.completeDelayTimer <= 0.0f) {
+                // P3 输入处理 
+                //P3 选中更新（鼠标拾取 + 方向键移动光标
+                SelectionUpdate(selectedIndex, rc, level);
+                // 将 P3 的 Vector3 选中状态同步到 GameRuntime
+                if (selectedIndex.x >= 0) {
+                    rt.selectedCol = (int)selectedIndex.x;
+                    rt.selectedRow = (int)selectedIndex.z;
+                    rt.selectedLayer = (int)selectedIndex.y;
+                    rt.activeLayer = (int)selectedIndex.y;
                 }
-            }
+                else {
+                    rt.selectedCol = -1;
+                    rt.selectedRow = -1;
+                    rt.selectedLayer = -1;
+                }
+                // P3 管道旋转
+                if (rt.selectedLayer >= 0) {
+                    Pipe& pipe = level.cells[rt.selectedLayer]
+                        [rt.selectedRow]
+                        [rt.selectedCol];
+                    bool rotated = HandlePipeRotation(selectedIndex,
+                        pipe.rotationHistory);
+                    if (rotated) {
+                        rt.moveCount++;
+                        rt.boardChanged = true;
+                    }
+                }
 
-            // P1 BFS 连通检测
-            if (rt.boardChanged) {
-                rt.levelCompleted = SolveBFS(level);
-                rt.boardChanged = false;
-                rt.connectivityUpdated = true;
-
-
-                //通关自动进度保存
-                if (rt.levelCompleted) {
-                    rt.state = GameState::LEVEL_COMPLETE;
+                // P1 BFS 连通检测
+                if (rt.boardChanged) {
+                    rt.levelCompleted = SolveBFS(level);
+                    rt.boardChanged = false;
+                    rt.connectivityUpdated = true;
+                }
+                // 通关延迟处理（在 boardChanged 检查之后、计时之前）
+                if (rt.levelCompleted && rt.completeDelayTimer <= 0.0f) {
+                    // 首次检测到通关：启动延迟，保存进度，播音效
+                    rt.completeDelayTimer = 2.0f;
                     SaveProgress(rt.currentLevel + 1);
+                    // AudioPlaySFX_Complete();
+                }
+                
+
+                // 计时
+                rt.elapsedTime += dt;
+
+                //关卡重置
+                if (IsKeyPressed(KEY_R)) {
+                    ResetLevel(rt, level);
+                    SelectionInit(selectedIndex);
+                }
+
+                // 暂停
+                if (IsKeyPressed(KEY_P))
+                    rt.state = GameState::PAUSED;
+            }
+            if (rt.completeDelayTimer > 0.0f) {
+                rt.completeDelayTimer -= dt;
+                if (rt.completeDelayTimer <= 0.0f) {
+                    rt.state = GameState::LEVEL_COMPLETE;
                 }
             }
 
-            // 计时
-            rt.elapsedTime += dt;
-
-            //关卡重置
-            if (IsKeyPressed(KEY_R)) {
-                ResetLevel(rt, level);
-                SelectionInit(selectedIndex);
-            }
-
-            // 暂停
-            if (IsKeyPressed(KEY_P))
-                rt.state = GameState::PAUSED;
-
             break;
         }
-
-        // ----------------------------------------------------
-        case GameState::PAUSED:
-            // ----------------------------------------------------
-        {
-            // [P5 待接入] 渲染阶段调用 UIDrawPausePopup()
-            break;
-        }
-
-        // ----------------------------------------------------
-        case GameState::LEVEL_COMPLETE:
-            // ----------------------------------------------------
-        {
-            // [P5 待接入] 渲染阶段调用 UIDrawCompletePopup()
-            break;
-        }
+        default: break;
         }
 
         // ========================================================
@@ -211,6 +190,19 @@ int main()
             BeginMode3D(rc);
             RenderBoard(level, rt);
             EndMode3D();
+
+            //通关后暂停
+            if (rt.completeDelayTimer > 0.0f) {
+                int screenW = GetScreenWidth();
+                int screenH = GetScreenHeight();
+                const char* text = "Congrtualations!";
+                int tw = MeasureText(text, screenH/8);
+                // 渐入效果：前 0.5 秒文字从透明到不透明
+                float alpha = 2.0f - (rt.completeDelayTimer / 1.0f);
+                if (alpha > 1.0f) alpha = 1.0f;
+                DrawText(text, screenW / 2 - tw / 2, 7*screenH / 16, screenH / 8,
+                    Fade(GREEN, alpha));
+            }
 
             // ---- P5 HUD（待接入） ----
             // UIDrawHUD(rt, level);

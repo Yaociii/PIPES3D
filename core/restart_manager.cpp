@@ -28,4 +28,5 @@ void ResetLevel(GameRuntime& rt, LevelData& level) {
 	rt.selectedLayer = -1;
 	rt.selectedRow = -1;
 	rt.selectedCol = -1;
+	rt.completeDelayTimer = 0.0f;   
 }

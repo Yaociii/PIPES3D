@@ -78,16 +78,16 @@
     <ClCompile Include="render\water_effect.cpp">
       <Filter>源文件\render</Filter>
     </ClCompile>
-    <ClCompile Include="..\我的学习\raylib_demo\raylib_demo\menu.cpp">
-      <Filter>源文件\ui</Filter>
-    </ClCompile>
-    <ClCompile Include="..\我的学习\raylib_demo\raylib_demo\popup.cpp">
-      <Filter>源文件\ui</Filter>
-    </ClCompile>
-    <ClCompile Include="..\我的学习\raylib_demo\raylib_demo\select.cpp">
-      <Filter>源文件\ui</Filter>
-    </ClCompile>
     <ClCompile Include="main.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\menu.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\popup.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\select.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>
@@ -131,17 +131,17 @@
     <ClInclude Include="json.hpp">
       <Filter>头文件\render</Filter>
     </ClInclude>
-    <ClInclude Include="..\我的学习\raylib_demo\raylib_demo\menu.h">
-      <Filter>头文件\ui</Filter>
+    <ClInclude Include="ui\menu.h">
+      <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="..\我的学习\raylib_demo\raylib_demo\popup.h">
-      <Filter>头文件\ui</Filter>
+    <ClInclude Include="ui\popup.h">
+      <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="..\我的学习\raylib_demo\raylib_demo\select.h">
-      <Filter>头文件\ui</Filter>
+    <ClInclude Include="ui\select.h">
+      <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="..\我的学习\raylib_demo\raylib_demo\ui.h">
-      <Filter>头文件\ui</Filter>
+    <ClInclude Include="ui\ui.h">
+      <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -165,6 +165,21 @@
       <Filter>资源文件</Filter>
     </None>
     <None Include="level\level_05.json">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="level\level_06.json">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="level\level_07.json">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="level\level_08.json">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="level\level_09.json">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="level\level_10.json">
       <Filter>资源文件</Filter>
     </None>
   </ItemGroup>

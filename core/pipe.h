@@ -104,6 +104,8 @@ struct GameRuntime {
     int currentLevel = 0;          // 当前关卡索引
     int moveCount = 0;          // 操作步数
     float elapsedTime = 0.0f;       // 当前关卡用时（秒）
+    float completeDelayTimer = 0.0f;   // 通关延迟计时（秒），>0 表示已通关等待弹窗中
+
 
     // 当前选中管道（-1表示未选中）
     int selectedLayer = -1;

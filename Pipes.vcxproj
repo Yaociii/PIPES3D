@@ -64,6 +64,11 @@
     <None Include="level\level_03.json" />
     <None Include="level\level_04.json" />
     <None Include="level\level_05.json" />
+    <None Include="level\level_06.json" />
+    <None Include="level\level_07.json" />
+    <None Include="level\level_08.json" />
+    <None Include="level\level_09.json" />
+    <None Include="level\level_10.json" />
     <None Include="Pipes.slnx" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
