@@ -19,6 +19,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="audio\audio_manager.cpp" />
     <ClCompile Include="core\bfs_solver.cpp" />
     <ClCompile Include="interact\camera_control.cpp" />
     <ClCompile Include="interact\input_handler.cpp" />
@@ -36,6 +37,7 @@
     <ClCompile Include="ui\select.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="audio\audio_manager.h" />
     <ClInclude Include="core\bfs_solver.h" />
     <ClInclude Include="core\pipe.h" />
     <ClInclude Include="core\restart_manager.h" />

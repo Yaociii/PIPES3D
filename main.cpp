@@ -217,21 +217,7 @@ int main()
             // ---- P5 HUD（待接入） ----
             // UIDrawHUD(rt, level);
             //
-            // 临时占位 HUD：
-            DrawText(TextFormat("关卡: %d  步数: %d  时间: %.1fs",
-                rt.currentLevel + 1, rt.moveCount, rt.elapsedTime),
-                10, 10, 16, WHITE);
-
-            // 选中状态提示
-            if (rt.selectedLayer >= 0)
-                DrawText(TextFormat("选中: (%d,%d,%d)  [←→↑↓]旋转",
-                    rt.selectedLayer, rt.selectedCol, rt.selectedRow),
-                    10, 30, 14, YELLOW);
-            else
-                DrawText("[←→↑↓]旋转  [R]重置  [ESC]暂停",
-                    10, SCREEN_H - 30, 14, GRAY);
-
-            
+           
             if (rt.state == GameState::PAUSED) {
                 PopupAction pa = UIDrawPausePopup();
                 switch (pa) {
@@ -289,7 +275,7 @@ int main()
         }
         }
 
-        DrawFPS(SCREEN_W - 90, 10);
+       
         EndDrawing();
     }
 

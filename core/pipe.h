@@ -89,11 +89,11 @@ struct LevelData {
 
 // ---------- 全局游戏状态 ----------
 
-//游戏配置（预留）
+//游戏配置
 struct GameConfig {
     float musicVolume = 0.8f;
     float sfxVolume = 1.0f;
-    // 扩展预留: bool showGrid, bool showHints, ...
+    // 扩展预留: bool showGrid, bool showHints
 };
 
 
