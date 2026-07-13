@@ -30,8 +30,8 @@ enum class GameState {
 	PLAYING,
 	PAUSED,
 	LEVEL_COMPLETE,
-    RULE
-	//预留 SETTINGS
+    RULE,
+    SETTINGS
 };
 
 //内联辅助函数 取反方向
@@ -91,9 +91,9 @@ struct LevelData {
 
 //游戏配置
 struct GameConfig {
-    float musicVolume = 0.8f;
-    float sfxVolume = 1.0f;
-    // 扩展预留: bool showGrid, bool showHints
+    float musicVolume = 0.8f;  //背景音量
+    float sfxVolume = 1.0f;  //游戏音效
+    bool  fullscreen = false;  //全屏与否
 };
 
 

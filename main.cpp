@@ -11,6 +11,7 @@
 #include "ui/select.h"
 #include "ui/hud.h"
 #include "ui/popup.h"
+#include"ui/settings.h"
 #include"audio/audio_manager.h"
 
 const int   SCREEN_W = 1024;
@@ -38,8 +39,15 @@ int main()
 
     //运行时状态
     GameRuntime rt;
+
+
+    //导入游戏配置
+    LoadConfig(rt.config);
     AudioSetMusicVolume(rt.config.musicVolume);
-    AudioSetSFXVolume(rt.config.sfxVolume); 
+    AudioSetSFXVolume(rt.config.sfxVolume);
+    if (rt.config.fullscreen) {
+        ToggleFullscreen(); 
+    }
    
     //预加载初始关卡
     LevelData level = LoadLevelByIndex(0);
@@ -70,6 +78,9 @@ int main()
         if (IsKeyPressed(KEY_F11)) {
             //调整窗口
             ToggleFullscreen();
+            rt.config.fullscreen = !rt.config.fullscreen;
+            SaveConfig(rt.config); 
+
             //字体适应
             LARGE = (int)(0.13 * GetScreenHeight());
             BIG = (int)(0.065 * GetScreenHeight());
@@ -188,7 +199,8 @@ int main()
             switch (action) {
             case 1:rt.state = GameState::LEVEL_SELECT; break;
             case 2:rt.state=GameState::RULE;break;
-            case 3:CloseWindow(); break;
+            case 3: { AudioClose(); SaveConfig(rt.config); CloseWindow(); break;}
+            case 4:rt.state = GameState::SETTINGS; break;
             default:break;
             }
 
@@ -231,7 +243,18 @@ int main()
             }
             break;
         }
-        // ----------------------------------------------------
+       
+        case GameState::SETTINGS:
+        {
+            bool back = UIDrawSettings(rt.config);
+            if (back) {
+                rt.state = GameState::MAIN_MENU;
+                SaveConfig(rt.config);
+                AudioPlaySFX_PageTurn();
+            }
+            break;
+        }
+
         case GameState::PLAYING:
         case GameState::PAUSED:
         case GameState::LEVEL_COMPLETE:
@@ -340,6 +363,7 @@ int main()
     }
 
     AudioClose();
+    SaveConfig(rt.config);
     CloseWindow();
     return 0;
 }

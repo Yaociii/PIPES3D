@@ -8,7 +8,7 @@ const Color BG = { 248, 245, 242, 255 };
 const Color TIYTTLE = { 55, 55, 55, 255 };
 const Color TEXT = { 135, 135, 135, 255 };
 const Color BT = { 232, 228, 224, 255 };
-const Color BT_OTHERCOLOR = { 215, 209, 203, 255 };
+ const Color BT_OTHERCOLOR = { 215, 209, 203, 255 };
 const Color LINE= { 170, 165, 160, 100 };
 const Color MASK= { 0, 0, 0, 160 };
 

@@ -21,6 +21,7 @@
   <ItemGroup>
     <ClCompile Include="audio\audio_manager.cpp" />
     <ClCompile Include="core\bfs_solver.cpp" />
+    <ClCompile Include="ui\settings.cpp" />
     <ClCompile Include="interact\camera_control.cpp" />
     <ClCompile Include="interact\input_handler.cpp" />
     <ClCompile Include="interact\pipe_selection.cpp" />
@@ -42,6 +43,7 @@
     <ClInclude Include="core\bfs_solver.h" />
     <ClInclude Include="core\pipe.h" />
     <ClInclude Include="core\restart_manager.h" />
+    <ClInclude Include="ui\settings.h" />
     <ClInclude Include="interact\camera_control.h" />
     <ClInclude Include="interact\input_handler.h" />
     <ClInclude Include="interact\pipe_selection.h" />
@@ -206,10 +208,13 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>libs/raylib/includes;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>libs\raylib\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>raylib.lib;winmm.lib;opengl32.lib;gdi32.lib;kernel32.lib;user32.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
