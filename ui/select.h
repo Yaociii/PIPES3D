@@ -17,11 +17,11 @@ int UIDrawLevelSelect(int maxUnlocked, bool& backClicked);
 #pragma once
 #ifndef SELECT_H
 #define SELECT_H
-
+#include<vector>
 #include "raylib.h"
 struct MenuButton;
 
-bool DrawLevelBt(MenuButton bt, int number, int maxUnlocked, Vector2 mousePosition, float scrollSet, float sw, float sh,Texture2D* text);
-int UIDrawLevelSelect(int maxUnlocked, bool& backClicked,Texture2D *text);
+bool DrawLevelBt(MenuButton bt, int number, int maxUnlocked, Vector2 mousePosition, float scrollSet, float sw, float sh, const std::vector<Texture2D>& tex);
+int UIDrawLevelSelect(int maxUnlocked, bool& backClicked);
 
 #endif

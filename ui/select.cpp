@@ -10,7 +10,7 @@ const float SCROLL_WIDTH = 0.014;
 // 总关卡数量10关
 const int TOTAL_LEVEL = 10;
 
-bool DrawLevelBt(MenuButton bt, int number, int maxUnlocked, Vector2 mousePosition, float scrollSet, float sw, float sh,Texture2D* text)
+bool DrawLevelBt(MenuButton bt, int number, int maxUnlocked, Vector2 mousePosition, float scrollSet, float sw, float sh,const std::vector<Texture2D>& tex)
 {
     //scollset用于就是来和布局上的矩形相减从而得到屏幕当中的位置；
     Rectangle realRect = {bt.rect.x,bt.rect.y - scrollSet,bt.rect.width, bt.rect.height};
@@ -35,15 +35,28 @@ bool DrawLevelBt(MenuButton bt, int number, int maxUnlocked, Vector2 mousePositi
     {
         float btW = sw / 6;
         float btH = sh / 5;
-        DrawTexturePro(text[number], { 0,0,(float)text[number].width,(float)text[number].height }, { realRect.x, realRect.y - btH, btW, btH }, { 0,0 }, 0, WHITE);
+        DrawTexturePro(tex[number], { 0,0,(float)tex[number].width,(float)tex[number].height }, { realRect.x, realRect.y - btH, btW, btH }, { 0,0 }, 0, WHITE);
     }
     return isChooseBt && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 }
 
 
-int UIDrawLevelSelect(int maxUnlocked, bool& backClicked,Texture2D *text)
+int UIDrawLevelSelect(int maxUnlocked, bool& backClicked)
 {
     backClicked = false;
+
+    //加载图片
+    static bool isLoaded = false;
+    static std::vector<Texture2D> texPool(TOTAL_LEVEL, Texture2D{});
+    if (!isLoaded) {
+        char buffer[128];
+        for (int i = 0; i < TOTAL_LEVEL; i++)
+        {
+            sprintf_s(buffer, "ui/res/Level%d.png", i+1);
+            texPool[i] = LoadTexture(buffer);
+        }
+        isLoaded = true;
+    }
 
     // 获取实时屏幕宽高，全程用sw/sh做比例适配窗口缩放
     float sw = GetScreenWidth();
@@ -105,7 +118,7 @@ int UIDrawLevelSelect(int maxUnlocked, bool& backClicked,Texture2D *text)
         sprintf_s(text, "level %d", i + 1);
         MenuButton selectBt = { {x, y, btWidth, btHeight}, text, MIDDLE };
 
-        if (DrawLevelBt(selectBt, i, maxUnlocked, mousePos, scrollV, sw, sh))
+        if (DrawLevelBt(selectBt, i, maxUnlocked, mousePos, scrollV, sw, sh,texPool))
         {
             selectNumber = i;
         }
@@ -131,6 +144,15 @@ int UIDrawLevelSelect(int maxUnlocked, bool& backClicked,Texture2D *text)
     {
         backClicked = true;
         scrollV = 0;
+    }
+    if (selectNumber != -1 || backClicked ) {
+        for (auto& tex : texPool) {
+            if (tex.id != 0) {
+                UnloadTexture(tex);
+                tex = Texture2D{};
+            }
+            isLoaded = false;
+        }
     }
     return selectNumber;
 }
