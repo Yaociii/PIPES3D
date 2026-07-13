@@ -28,15 +28,8 @@ int main()
     AudioInit();
    
     //初始化字体
-    extern int LARGE;
-    extern int BIG;
-    extern int MIDDLE;
-    extern int SMALL;
-    LARGE = (int)(0.13 * GetScreenHeight());
-    BIG = (int)(0.065 * GetScreenHeight());
-    MIDDLE = (int)(0.052 * GetScreenHeight());
-    SMALL = (int)(0.0325 * GetScreenHeight());
-
+    UpdateFontSizes();
+    
     //运行时状态
     GameRuntime rt;
 
@@ -82,10 +75,7 @@ int main()
             SaveConfig(rt.config); 
 
             //字体适应
-            LARGE = (int)(0.13 * GetScreenHeight());
-            BIG = (int)(0.065 * GetScreenHeight());
-            MIDDLE = (int)(0.052 * GetScreenHeight());
-            SMALL = (int)(0.0325 * GetScreenHeight());
+            UpdateFontSizes();
         }
 
         float dt = GetFrameTime();
@@ -247,6 +237,7 @@ int main()
         case GameState::SETTINGS:
         {
             bool back = UIDrawSettings(rt.config);
+            UpdateFontSizes();
             if (back) {
                 rt.state = GameState::MAIN_MENU;
                 SaveConfig(rt.config);

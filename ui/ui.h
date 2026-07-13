@@ -21,6 +21,8 @@ inline int LARGE;
 inline int BIG;
 inline int MIDDLE;
 inline int SMALL;
+//实时更新字体大小
+void UpdateFontSizes();
 
 //按键结构体//包括边框文字大小
 struct MenuButton

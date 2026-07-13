@@ -8,8 +8,8 @@
 //滑块结构
 struct Slider {
     Rectangle track;
-    float     value;
-    bool      dragging;
+    float value;
+    bool dragging;
 };
 
 static void DrawSlider(const Slider& sld, const char* label,float labelX, float labelY, int fontSize)
@@ -26,7 +26,7 @@ static void DrawSlider(const Slider& sld, const char* label,float labelX, float 
         { sld.track.x, sld.track.y, fillW, sld.track.height },
         0.5f, 8, SKYBLUE);
 
-    // 手柄
+    // 当前位置
     float handleR = sld.track.height * 1.1f;
     float handleX = sld.track.x + fillW;
     float handleY = sld.track.y + sld.track.height * 0.5f;
@@ -46,10 +46,10 @@ static void SliderUpdate(Slider& sld)
 
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
         CheckCollisionPointRec(mouse, sld.track))
-        sld.dragging = true;
+       sld.dragging = true;
 
     if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
-        sld.dragging = false;
+       sld.dragging = false;
 
     if (sld.dragging)
     {
@@ -90,20 +90,24 @@ bool UIDrawSettings(GameConfig& config)
     bool isReturn = CheckCollisionPointRec(mouse, btReturn.rect);
     DrawMenuButton(btReturn, isReturn);
 
-    // ---- 滑块 ----
+    // 滑块
     float sliderW = sw * 0.45f;
     float sliderH = sh * 0.04f;
     float sliderX = sw * 0.25f;
     float musicY = sh * 0.35f;
     float sfxY = sh * 0.55f;
+    
+    //通过static保存拖拽状态
+    static Slider musicSlider = { {sliderX, musicY, sliderW, sliderH}, config.musicVolume,false};
+    static Slider sfxSlider = { {sliderX, sfxY,sliderW, sliderH}, config.sfxVolume,false};
 
-    static Slider musicSlider = { {sliderX, musicY, sliderW, sliderH}, config.musicVolume, false };
-    static Slider sfxSlider = { {sliderX, sfxY,   sliderW, sliderH}, config.sfxVolume,   false };
-
-    // 同步外部值（首次进入时 static 已用 config 初始值，后续 config 可能被其他方式修改）
+    //实时更新大小与位置
+    musicSlider.track = { sliderX, musicY, sliderW, sliderH };
     musicSlider.value = config.musicVolume;
+    sfxSlider.track = { sliderX, sfxY,sliderW, sliderH };
     sfxSlider.value = config.sfxVolume;
 
+    //更新渲染
     SliderUpdate(musicSlider);
     SliderUpdate(sfxSlider);
 
@@ -122,10 +126,8 @@ bool UIDrawSettings(GameConfig& config)
     float cbSize = sliderH * 1.8f;
     Rectangle cbRect = { sliderX, cbY, cbSize, cbSize };
     bool cbHover = CheckCollisionPointRec(mouse, cbRect);
-
-    static bool fullscreenChecked = config.fullscreen;
-    if (cbHover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
-    {
+    bool fullscreenChecked = config.fullscreen;
+    if (cbHover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)){
         fullscreenChecked = !fullscreenChecked;
         config.fullscreen = fullscreenChecked;
         ToggleFullscreen();
@@ -136,8 +138,7 @@ bool UIDrawSettings(GameConfig& config)
     Color cbFill = fullscreenChecked ? SKYBLUE : BLANK;
     DrawRectangleRounded(cbRect, 0.15f, 6, cbFill);
     DrawRectangleRoundedLines(cbRect, 0.15f, 6, cbBorder);
-    if (fullscreenChecked)
-    {
+    if (fullscreenChecked){
         float cx = cbRect.x + cbRect.width * 0.2f;
         float cy = cbRect.y + cbRect.height * 0.55f;
         DrawLineEx({ cx, cy }, { cbRect.x + cbRect.width * 0.45f, cbRect.y + cbRect.height * 0.75f }, 3, WHITE);

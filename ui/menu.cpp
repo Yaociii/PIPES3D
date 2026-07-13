@@ -1,6 +1,14 @@
 #include "menu.h"
 #include "ui.h"
 
+void UpdateFontSizes() {
+    LARGE = (int)(0.13 * GetScreenHeight());
+    BIG = (int)(0.065 * GetScreenHeight());
+    MIDDLE = (int)(0.052 * GetScreenHeight());
+    SMALL = (int)(0.0325 * GetScreenHeight());
+}
+
+
 int UIDrawMainMenu()
 {
     int sw = GetScreenWidth();
@@ -68,7 +76,7 @@ int UIDrawMainMenu()
 
 
 
-void DrawRule(Texture2D tex, bool& isClicked)
+void DrawRule(bool& isClicked)
 {
     static bool isLoaded = false;
     static Texture2D tex = { 0 };
