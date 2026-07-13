@@ -1,11 +1,6 @@
 #include "menu.h"
 #include "ui.h"
 
-int LARGE = (int)(0.13 * GetScreenHeight());
-int BIG = (int)(0.065 * GetScreenHeight());
-int MIDDLE = (int)(0.052 * GetScreenHeight());
-int SMALL = (int)(0.0325 * GetScreenHeight());
-
 int UIDrawMainMenu()
 {
     int sw = GetScreenWidth();
@@ -67,12 +62,17 @@ int UIDrawMainMenu()
 
 void DrawRule(bool &isClicked)
 {
-    Texture2D tex = LoadTexture("ui/res/rule.png");
-        float sw = GetScreenWidth();
-        float sh = GetScreenHeight();
-        ClearBackground(BG);
-        std::string Title = "RULE";
-        int textWidth = MeasureText(Title.c_str(), LARGE);
+    static bool isLoaded = false;
+    static Texture2D tex = { 0 };
+    if (!isLoaded) {
+        tex = LoadTexture("ui/res/rule.png");
+        isLoaded = true;
+    }
+    float sw = GetScreenWidth();
+    float sh = GetScreenHeight();
+    ClearBackground(BG);
+    std::string Title = "RULE";
+    int textWidth = MeasureText(Title.c_str(), LARGE);
         DrawText(Title.c_str(), sw / 2 - textWidth / 2, sw/20, LARGE, TEXT);
         MenuButton returnBt = { {sw / 20,sh / 15, sw /5,sh/ 15}, "Return", BIG };
         bool isReturn = CheckCollisionPointRec(GetMousePosition(), returnBt.rect);
@@ -82,6 +82,7 @@ void DrawRule(bool &isClicked)
         {
             isClicked = true;
             UnloadTexture(tex);
+            isLoaded = false;
         }
       
 }

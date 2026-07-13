@@ -1,10 +1,5 @@
 #include "popup.h"
 
-extern int LARGE;
-extern int BIG;
-extern int MIDDLE;
-extern int SMALL;
-
 //·µ»ØµÄÊÇµ¯´°×´Ì¬
 PopupAction UIDrawPausePopup()
 {
@@ -18,7 +13,7 @@ PopupAction UIDrawPausePopup()
 
     MenuButton btResume={ {panel.x + panel.width / 9, panel.y + panel.height / 4, panel.width / 3, panel.height / 4}, "RESUME",SMALL};
     MenuButton btRestart={ {panel.x + panel.width *5/ 9, panel.y + panel.height/4, panel.width / 3, panel.height / 4}, "RESTART", SMALL };
-    MenuButton btBack={ {panel.x + panel.width / 9, panel.y +panel.height*3/4, panel.width/3, panel.height / 4}, "BACK TO MENu", SMALL };
+    MenuButton btBack={ {panel.x + panel.width / 9, panel.y +panel.height*3/4, panel.width/3, panel.height / 4}, "BACK TO MENU", SMALL };
     MenuButton btReturn = { {panel.x + panel.width *5/9 , panel.y+panel.height*3/4 , panel.width /3, panel.height / 4}, "BACK TO SELECT", SMALL };
     bool isResume = CheckCollisionPointRec(GetMousePosition(), btResume.rect);
     bool isRestart = CheckCollisionPointRec(GetMousePosition(), btRestart.rect);

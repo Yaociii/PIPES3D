@@ -1,8 +1,4 @@
 #include"hud.h"
-extern int LARGE;
-extern int BIG;
-extern int MIDDLE;
-extern int SMALL ;
 
 void DrawHUD(float passTime, int step, int level)
 {

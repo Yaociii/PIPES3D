@@ -17,10 +17,10 @@ const float BTN_ROUND_RATE = 0.12;
 const int ROUND_SEGMENTS = 12;
 
 // 字体大小
-//const int LARGE = 100;
-//const int BIG = 50;
-//const int MIDDLE = 40;
-//const int SMALL = 25;
+inline int LARGE;
+inline int BIG;
+inline int MIDDLE;
+inline int SMALL;
 
 //按键结构体//包括边框文字大小
 struct MenuButton
