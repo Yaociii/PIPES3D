@@ -65,7 +65,7 @@ void DrawRule(bool &isClicked)
     static bool isLoaded = false;
     static Texture2D tex = { 0 };
     if (!isLoaded) {
-        tex = LoadTexture("ui/res/rule.png");
+        tex = LoadTexture("ui/res/rule2.png");
         isLoaded = true;
     }
     float sw = GetScreenWidth();
@@ -77,7 +77,7 @@ void DrawRule(bool &isClicked)
         MenuButton returnBt = { {sw / 20,sh / 15, sw /5,sh/ 15}, "Return", BIG };
         bool isReturn = CheckCollisionPointRec(GetMousePosition(), returnBt.rect);
         DrawMenuButton(returnBt, isReturn);
-        DrawTexturePro(tex,{0,0,(float)tex.width,(float)tex.height}, { sw/24,sh / 6,sw*11/12,sh*10/12 },{0,0},0, WHITE);
+        DrawTexturePro(tex,{0,0,(float)tex.width,(float)tex.height}, { sw/12,sh / 6,sw*11/12,sh*10/12 },{0,0},0, WHITE);
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)&&isReturn)
         {
             isClicked = true;
