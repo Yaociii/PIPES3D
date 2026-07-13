@@ -10,7 +10,7 @@ const float SCROLL_WIDTH = 0.014;
 // 总关卡数量10关
 const int TOTAL_LEVEL = 10;
 
-bool DrawLevelBt(MenuButton bt, int number, int maxUnlocked, Vector2 mousePosition, float scrollSet, float sw, float sh)
+bool DrawLevelBt(MenuButton bt, int number, int maxUnlocked, Vector2 mousePosition, float scrollSet, float sw, float sh,Texture2D* text)
 {
     //scollset用于就是来和布局上的矩形相减从而得到屏幕当中的位置；
     Rectangle realRect = {bt.rect.x,bt.rect.y - scrollSet,bt.rect.width, bt.rect.height};
@@ -31,11 +31,17 @@ bool DrawLevelBt(MenuButton bt, int number, int maxUnlocked, Vector2 mousePositi
         DrawText(text.c_str(), textx, texty, bt.Size, BLACK);
         return false;
     }
+    else
+    {
+        float btW = sw / 6;
+        float btH = sh / 5;
+        DrawTexturePro(text[number], { 0,0,(float)text[number].width,(float)text[number].height }, { realRect.x, realRect.y - btH, btW, btH }, { 0,0 }, 0, WHITE);
+    }
     return isChooseBt && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 }
 
 
-int UIDrawLevelSelect(int maxUnlocked, bool& backClicked)
+int UIDrawLevelSelect(int maxUnlocked, bool& backClicked,Texture2D *text)
 {
     backClicked = false;
 

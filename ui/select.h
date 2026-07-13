@@ -21,7 +21,7 @@ int UIDrawLevelSelect(int maxUnlocked, bool& backClicked);
 #include "raylib.h"
 struct MenuButton;
 
-bool DrawLevelBt(MenuButton bt, int number, int maxUnlocked, Vector2 mousePosition, float scrollSet, float sw, float sh);
-int UIDrawLevelSelect(int maxUnlocked, bool& backClicked);
+bool DrawLevelBt(MenuButton bt, int number, int maxUnlocked, Vector2 mousePosition, float scrollSet, float sw, float sh,Texture2D* text);
+int UIDrawLevelSelect(int maxUnlocked, bool& backClicked,Texture2D *text);
 
 #endif
