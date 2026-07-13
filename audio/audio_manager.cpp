@@ -5,7 +5,7 @@
 static Music bgmMenu = { 0 };
 static Music bgmGame = { 0 };
 static Music bgmComplete = { 0 };
-static Sound sfxClick = { 0 };
+static Sound sfxSelect = { 0 };
 static Sound sfxPageTurn = { 0 };
 static Sound sfxRotate = { 0 };
 static Sound sfxComplete = { 0 };
@@ -22,9 +22,9 @@ void AudioInit()
     bgmMenu = LoadMusicStream("audio/res/BGM_Menu.mp3");
     bgmGame = LoadMusicStream("audio/res/BGM_Playing.mp3");
     bgmComplete = LoadMusicStream("audio/res/BGM_Complete.mp3");
-    sfxClick = LoadSound("audio/res/Click.wav");
+    sfxSelect = LoadSound("audio/res/Select.wav");
     sfxPageTurn = LoadSound("audio/res/Page_Turn.wav");
-    sfxRotate = LoadSound("audio/res/Click.wav");
+    sfxRotate = LoadSound("audio/res/Rotate.wav");
     sfxComplete = LoadSound("audio/res/Congratulation_funny.wav");
     sfxReset = LoadSound("audio/res/Reload.wav");
 
@@ -83,10 +83,10 @@ void AudioStopBGM() {
 
 // ===== 音效（播放前应用当前音量）=====
 
-void AudioPlaySFX_Click()
+void AudioPlaySFX_Select()
 {
-    SetSoundVolume(sfxClick, sfxVolume);
-    PlaySound(sfxClick);
+    SetSoundVolume(sfxSelect, sfxVolume);
+    PlaySound(sfxSelect);
 }
 
 void AudioPlaySFX_PageTurn()
@@ -119,7 +119,7 @@ void AudioClose()
     UnloadMusicStream(bgmMenu);
     UnloadMusicStream(bgmGame);
     UnloadMusicStream(bgmComplete);
-    UnloadSound(sfxClick);
+    UnloadSound(sfxSelect);
     UnloadSound(sfxPageTurn);
     UnloadSound(sfxRotate);
     UnloadSound(sfxComplete);

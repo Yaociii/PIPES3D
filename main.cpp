@@ -57,7 +57,7 @@ int main()
 
     //初始化选择状态
     // ----- P3 选中状态（Vector3 格式）-----
-    Vector3 selectedIndex;
+    Vector3 selectedIndex,lastindex;
     SelectionInit(selectedIndex);
 
     // 主循环
@@ -108,6 +108,9 @@ int main()
                     rt.selectedRow = -1;
                     rt.selectedLayer = -1;
                 }
+                if(selectedIndex!=lastindex)  AudioPlaySFX_Select();
+                lastindex = selectedIndex;
+
                 // P3 管道旋转
                 if (rt.selectedLayer >= 0) {
                     Pipe& pipe = level.cells[rt.selectedLayer]
