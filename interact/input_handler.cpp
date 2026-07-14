@@ -1,9 +1,5 @@
 #include "input_handler.h"
 
-void InputUpdate()
-{
-    // 封装Raylib原生输入，后续扩展事件分发无需改业务代码
-}
 
 bool InputIsKeyDown(int key)
 {

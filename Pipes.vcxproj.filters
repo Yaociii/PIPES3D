@@ -108,6 +108,9 @@
     <ClCompile Include="audio\audio_manager.cpp">
       <Filter>源文件\audio</Filter>
     </ClCompile>
+    <ClCompile Include="ime_guard.cpp">
+      <Filter>源文件\interact</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core\bfs_solver.h">
@@ -172,6 +175,9 @@
     </ClInclude>
     <ClInclude Include="audio\audio_manager.h">
       <Filter>头文件\audio</Filter>
+    </ClInclude>
+    <ClInclude Include="ime_guard.h">
+      <Filter>头文件\interact</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
