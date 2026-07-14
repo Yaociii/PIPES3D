@@ -13,7 +13,7 @@
 #include "ui/popup.h"
 #include"ui/settings.h"
 #include"audio/audio_manager.h"
-#include"ime_guard.h"
+#include"interact/ime_guard.h"
 const int   SCREEN_W = 1024;
 const int   SCREEN_H = 768;
 const int TOTAL_LEVEL = 12;

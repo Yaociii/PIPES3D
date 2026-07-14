@@ -21,7 +21,7 @@
   <ItemGroup>
     <ClCompile Include="audio\audio_manager.cpp" />
     <ClCompile Include="core\bfs_solver.cpp" />
-    <ClCompile Include="ime_guard.cpp" />
+    <ClCompile Include="interact\ime_guard.cpp" />
     <ClCompile Include="ui\settings.cpp" />
     <ClCompile Include="interact\camera_control.cpp" />
     <ClCompile Include="interact\input_handler.cpp" />
@@ -45,7 +45,7 @@
     <ClInclude Include="core\bfs_solver.h" />
     <ClInclude Include="core\pipe.h" />
     <ClInclude Include="core\restart_manager.h" />
-    <ClInclude Include="ime_guard.h" />
+    <ClInclude Include="interact\ime_guard.h" />
     <ClInclude Include="ui\settings.h" />
     <ClInclude Include="interact\camera_control.h" />
     <ClInclude Include="interact\input_handler.h" />
