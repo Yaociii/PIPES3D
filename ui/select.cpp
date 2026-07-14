@@ -105,6 +105,7 @@ int UIDrawLevelSelect(int maxUnlocked, bool& backClicked)
     }
 
     //BeginScissorMode:（查询到的函数）可以使标题不被遮住；
+
     Rectangle viewClip = {startX ,startY-0.25*sh ,sw - startX-0.02*sw ,1.25*sh-startY };//可以看见的区域
     BeginScissorMode(viewClip.x, viewClip.y, viewClip.width, viewClip.height);
     // 循环绘制10个关卡按钮
@@ -138,6 +139,7 @@ int UIDrawLevelSelect(int maxUnlocked, bool& backClicked)
     }
     Rectangle sliderRect = { scroll.x, sliderY, scrollW, sliderH };
     DrawRectangleRounded(sliderRect, 0.4, 6, GRAY);
+
 
     // 返回按钮点击判定，切换页面重置滚动位置
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && isBack)
