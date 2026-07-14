@@ -33,11 +33,8 @@ void DrawPipeModel(PipeType type, const std::vector<int>& rotationHistory,
 
     // 绘制每个方向上的管道段
     if (type == PipeType::EMPTY) {
-        //选中
-        if (selected) DrawCube(worldPos, cellSize, cellSize, cellSize,
-            Color{
-            0, 0, 0, 50
-            });
+        //选中时的阴影标记
+        if (selected) DrawCube(worldPos, cellSize, cellSize, cellSize,Color{0, 0, 0, 50});
         return;
     }
 
@@ -64,7 +61,7 @@ void DrawPipeModel(PipeType type, const std::vector<int>& rotationHistory,
     DrawSphereWires(worldPos, ballR, 12, 4, Color{ 30, 30, 40, 200 });
 
 
-    //4. 选中（始终在最后绘制，覆盖在上面）
+    //4. 选中时的阴影
     if (selected) DrawCube(worldPos, cellSize, cellSize, cellSize,
         Color{
         0, 0, 0, 50
