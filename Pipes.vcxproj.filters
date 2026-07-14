@@ -43,6 +43,12 @@
     <Filter Include="头文件\ui">
       <UniqueIdentifier>{ceaa2ebe-31d4-4f76-902f-b2e0dd7a5252}</UniqueIdentifier>
     </Filter>
+    <Filter Include="头文件\audio">
+      <UniqueIdentifier>{69a631c5-e37f-44aa-b92a-e9e23e4e8fc5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\audio">
+      <UniqueIdentifier>{04ddf0fe-4fd0-4611-af30-657c77f81804}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="core\bfs_solver.cpp">
@@ -92,6 +98,12 @@
     </ClCompile>
     <ClCompile Include="ui\select.cpp">
       <Filter>源文件\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\settings.cpp">
+      <Filter>源文件\ui</Filter>
+    </ClCompile>
+    <ClCompile Include="audio\audio_manager.cpp">
+      <Filter>源文件\audio</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -148,6 +160,12 @@
     </ClInclude>
     <ClInclude Include="ui\ui.h">
       <Filter>头文件\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="ui\settings.h">
+      <Filter>头文件\ui</Filter>
+    </ClInclude>
+    <ClInclude Include="audio\audio_manager.h">
+      <Filter>头文件\audio</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

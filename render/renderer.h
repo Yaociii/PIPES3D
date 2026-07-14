@@ -1,4 +1,3 @@
-// render/renderer.h
 #pragma once
 
 #include "raylib.h"
@@ -14,5 +13,5 @@ struct RenderConfig {
 // 设置全局渲染配置（在 main.cpp 初始化阶段调用一次）
 void SetRenderConfig(const RenderConfig& config);
 
-// ★ 唯一对外渲染入口：由 main.cpp 在 BeginMode3D 内部调用
+// 唯一对外渲染入口：由 main.cpp 在 BeginMode3D 内部调用
 void RenderBoard(const LevelData& level, const GameRuntime& rt);
