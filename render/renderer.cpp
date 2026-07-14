@@ -27,7 +27,7 @@ void RenderBoard(const LevelData& level, const GameRuntime& rt) {
             for (int col = 0; col < width; col++) {
                 const Pipe& pipe = level.cells[layer][row][col];
 
-                // 计算世界坐标
+                // 计算坐标
                 float offsetX = -width  * cellSize * 0.5f;//1
                 float offsetZ = -height  * cellSize * 0.5f;//1
                 float y = layer * cellSize ;

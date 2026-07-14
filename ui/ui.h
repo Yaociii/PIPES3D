@@ -12,7 +12,7 @@ const Color BT = { 232, 228, 224, 255 };
 const Color LINE= { 170, 165, 160, 100 };
 const Color MASK= { 0, 0, 0, 160 };
 
-// 圆角参数（用于绘制矩形）
+// 圆角参数（用于绘制矩形边框）
 const float BTN_ROUND_RATE = 0.12;
 const int ROUND_SEGMENTS = 12;
 
@@ -31,7 +31,7 @@ struct MenuButton
     std::string text;
     int Size;//大小
 };
-
+//绘制BUTTON并居中文字
 inline void DrawMenuButton(MenuButton& bt, bool isChoose)
 {
     Color color= isChoose ? BT_OTHERCOLOR :BT;

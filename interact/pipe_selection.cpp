@@ -13,20 +13,19 @@ Vector3 GetSelected(Ray ray, const LevelData& level)
     float halfSize = CELL_SIZE / 2.0f;
     float minDistance = 100000.0f;
 
-    // 世界空间整体半偏移
-    float halfTotalX = (level.width - 1) * CELL_SIZE * 0.5f;
-    float halfTotalY = (level.depth - 1) * CELL_SIZE * 0.5f;
-    float halfTotalZ = (level.height - 1) * CELL_SIZE * 0.5f;
+    
+    float halfTotalX = (level.width-1) * CELL_SIZE * 0.5f;
+    float halfTotalZ = (level.height-1) * CELL_SIZE * 0.5f;
 
     // i=X(width)  k=Y(depth)  j=Z(height)
     for (int i = 0; i < level.width; i++)    // X
         for (int k = 0; k < level.depth; k++)    // Y
             for (int j = 0; j < level.height; j++)    // Z
             {
+                //每个方块世界坐标
                 float worldX = i * CELL_SIZE - halfTotalX;
-                float worldY = k * CELL_SIZE - halfTotalY;
+                float worldY = k * CELL_SIZE + 1.0f; 
                 float worldZ = j * CELL_SIZE - halfTotalZ;
-
                 BoundingBox box = {
                     {worldX - halfSize, worldY - halfSize, worldZ - halfSize},
                     {worldX + halfSize, worldY + halfSize, worldZ + halfSize}
@@ -79,7 +78,6 @@ void SelectionUpdate(Vector3& selectedIndex, Camera3D rayCam, const LevelData& l
     if (InputIsKeyPressed(KEY_KP_8)) nextIndex.z -= 1;
     if (InputIsKeyPressed(KEY_KP_5)) nextIndex.z += 1;
 
-    // ========== 新增：CapsLock开启后 QWE ASD 移动 ==========
     if (swapMode)
     {
         if (InputIsKeyPressed(KEY_Q)) nextIndex.y += 1;

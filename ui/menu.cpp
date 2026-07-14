@@ -15,12 +15,10 @@ int UIDrawMainMenu()
     int sh = GetScreenHeight();
     // 背景填充
     DrawRectangle(0, 0, sw, sh, BG);
-
     // 标题
     std::string title = "PIPES 3D";
     int titleWidth = MeasureText(title.c_str(), LARGE);
     DrawText(title.c_str(), sw / 2 - titleWidth / 2, LARGE, LARGE, TEXT);
-
     // 分割线
     DrawLine(sw / 4, LARGE * 2.1, sw * 3 / 4, LARGE * 2.1, LINE);
     //小标题
@@ -34,19 +32,16 @@ int UIDrawMainMenu()
     MenuButton btSelect = { {recW,recH + (sh - LARGE * 2.3) * 2 / 7, recW,(sh - LARGE * 2.3) / 7}, "Rule", BIG };
     MenuButton btQuit = { {recW, recH + (sh - LARGE * 2.3) * 4 / 7, recW,(sh - LARGE * 2.3) / 7}, "EXIT GAME", BIG };
     MenuButton btSet = { {0, 0, recW,(sh - LARGE * 2.3) / 7}, "SETTING", BIG };
-
     bool isStart = CheckCollisionPointRec(GetMousePosition(), btStart.rect);
     bool isRule = CheckCollisionPointRec(GetMousePosition(), btSelect.rect);
     bool isQuit = CheckCollisionPointRec(GetMousePosition(), btQuit.rect);
     bool isSet = CheckCollisionPointRec(GetMousePosition(), btSet.rect);
-
     DrawMenuButton(btStart, isStart);
     DrawMenuButton(btSelect, isRule);
     DrawMenuButton(btQuit, isQuit);
     DrawMenuButton(btSet, isSet);
 
-
-    // 提示
+    // 提示词
     std::string tip = "Click button to continue";
     int tipWidth = MeasureText(tip.c_str(), SMALL);
     DrawText(tip.c_str(), sw / 2 - tipWidth / 2, sh - SMALL * 2, SMALL, TEXT);
@@ -75,17 +70,20 @@ int UIDrawMainMenu()
 }
 
 
-
+//绘制rule界面；
 void DrawRule(bool& isClicked)
 {
     static bool isLoaded = false;
     static Texture2D tex = { 0 };
+    //加载rule图片
     if (!isLoaded) {
         tex = LoadTexture("ui/res/rule.png");
         isLoaded = true;
     }
     float sw = GetScreenWidth();
     float sh = GetScreenHeight();
+
+    //rule界面的渲染
     ClearBackground(BG);
     std::string Title = "RULE";
     int textWidth = MeasureText(Title.c_str(), LARGE);
@@ -99,7 +97,6 @@ void DrawRule(bool& isClicked)
             isClicked = true;
             UnloadTexture(tex);
             isLoaded = false;
-        }
-      
+        }     
 }
         
