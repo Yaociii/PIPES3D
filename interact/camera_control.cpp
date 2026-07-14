@@ -74,7 +74,7 @@ Camera3D CameraGetRaylib(const OrbitCamera& cam)
 {
     Camera3D rayCam = { 0 };
     rayCam.target = cam.target;
-    rayCam.fovy = 45.0f;
+    rayCam.fovy = 60.0f;
     rayCam.up = Vector3{ 0, 1, 0 };
     rayCam.projection = CAMERA_PERSPECTIVE;
 
