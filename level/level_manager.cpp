@@ -1,10 +1,16 @@
 #include "level_manager.h"
+#include "random_level_generator.h"
 #include "../json.hpp"
 #include <cstdio>
 #include <fstream>
+#include <random>
 #include <string>
 
 using json = nlohmann::json;
+
+// ===== 第12关随机关卡全局状态（由 UI 层控制） =====
+bool     g_levelIsReplay   = false;
+uint32_t g_levelSavedSeed  = 0;
 
 // 辅助：字符串 → PipeType
 static PipeType StringToPipeType(const std::string& s) {
@@ -59,6 +65,22 @@ static LevelData ParseLevelFromStream(std::istream& stream) {
 }
 
 LevelData LoadLevelByIndex(int index) {
+    // —— 第12关（index == 11）：随机关卡 ——
+    if (index == 11) {
+        uint32_t seed;
+        if (g_levelIsReplay) {
+            // 重开/replay：复用上一次的种子，关卡不变
+            seed = g_levelSavedSeed;
+            g_levelIsReplay = false;  // 复位，下次默认新种子
+        } else {
+            // 从选关菜单进入：生成全新种子
+            std::random_device rd;
+            seed = rd();
+            g_levelSavedSeed = seed;  // 保存，供后续重开使用
+        }
+        return GenerateRandomLevel(seed);
+    }
+
     char filename[64];
     std::snprintf(filename, sizeof(filename), "level/level_%02d.json", index + 1);
 

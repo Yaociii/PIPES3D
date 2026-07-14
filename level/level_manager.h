@@ -1,5 +1,11 @@
 #pragma once
 #include "../core/pipe.h"
+#include <cstdint>
+
+// ===== 第12关随机关卡状态标识 =====
+// 由 UI 层在重开/replay 前设为 true，LoadLevelByIndex(11) 读取后重置
+extern bool     g_levelIsReplay;     // true=复用上一次的种子，false=新种子
+extern uint32_t g_levelSavedSeed;    // 上一次第12关使用的种子（用于重开同一关）
 
 /**
  * 根据索引从 JSON 文件加载关卡数据

@@ -29,6 +29,7 @@
     <ClCompile Include="core\pipe.cpp" />
     <ClCompile Include="core\restart_manager.cpp" />
     <ClCompile Include="level\level_manager.cpp" />
+    <ClCompile Include="level\random_level_generator.cpp" />
     <ClCompile Include="render\board_visual.cpp" />
     <ClCompile Include="render\pipe_model.cpp" />
     <ClCompile Include="render\renderer.cpp" />
@@ -50,6 +51,7 @@
     <ClInclude Include="interact\resource.h" />
     <ClInclude Include="json.hpp" />
     <ClInclude Include="level\level_manager.h" />
+    <ClInclude Include="level\random_level_generator.h" />
     <ClInclude Include="render\board_visual.h" />
     <ClInclude Include="render\pipe_model.h" />
     <ClInclude Include="render\renderer.h" />

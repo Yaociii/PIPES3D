@@ -63,6 +63,9 @@
     <ClCompile Include="level\level_manager.cpp">
       <Filter>源文件\level</Filter>
     </ClCompile>
+    <ClCompile Include="level\random_level_generator.cpp">
+      <Filter>源文件\level</Filter>
+    </ClCompile>
     <ClCompile Include="interact\camera_control.cpp">
       <Filter>源文件\interact</Filter>
     </ClCompile>
@@ -141,6 +144,9 @@
       <Filter>头文件\render</Filter>
     </ClInclude>
     <ClInclude Include="level\level_manager.h">
+      <Filter>头文件\level</Filter>
+    </ClInclude>
+    <ClInclude Include="level\random_level_generator.h">
       <Filter>头文件\level</Filter>
     </ClInclude>
     <ClInclude Include="json.hpp">
