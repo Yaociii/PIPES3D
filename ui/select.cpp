@@ -7,8 +7,8 @@
 static float scrollV = 0.0;
 
 const float SCROLL_WIDTH = 0.014;
-// 总关卡数量10关
-const int TOTAL_LEVEL = 10;
+// 总关卡数量12关
+const int TOTAL_LEVEL = 12;
 
 bool DrawLevelBt(MenuButton bt, int number, int maxUnlocked, Vector2 mousePosition, float scrollSet, float sw, float sh,const std::vector<Texture2D>& tex)
 {

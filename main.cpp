@@ -16,7 +16,7 @@
 
 const int   SCREEN_W = 1024;
 const int   SCREEN_H = 768;
-
+const int TOTAL_LEVEL = 12;
 
 int main()
 {
@@ -317,7 +317,8 @@ int main()
                     break;
                 }
                 case PopupAction::NEXT_LEVEL: {
-                    rt.currentLevel++;                           
+                    if (rt.currentLevel + 1 == TOTAL_LEVEL);
+                    else  rt.currentLevel++;                           
                     level = LoadLevelByIndex(rt.currentLevel);   
                     AttachLevelToRuntime(level, rt);             
                     CameraInit(orbitCam, level);                
