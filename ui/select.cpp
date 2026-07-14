@@ -35,7 +35,20 @@ bool DrawLevelBt(MenuButton bt, int number, int maxUnlocked, Vector2 mousePositi
     {
         float btW = sw / 6;
         float btH = sh / 5;
-        DrawTexturePro(tex[number], { 0,0,(float)tex[number].width,(float)tex[number].height }, { realRect.x, realRect.y - btH, btW, btH }, { 0,0 }, 0, WHITE);
+        
+        if (number == TOTAL_LEVEL - 1)
+        {
+            std::string text2 = "? ? ?";
+            int text2Width = MeasureText(text2.c_str(), bt.Size);
+            float textx = realRect.x + (btW - text2Width) / 2;
+            float texty = realRect.y - btH + (btH - bt.Size) / 2;
+            DrawRectangleRounded({ realRect.x, realRect.y - btH, btW, btH }, BTN_ROUND_RATE, ROUND_SEGMENTS, BT_OTHERCOLOR);
+            DrawText(text2.c_str(), textx, texty, bt.Size, BLACK);
+        }
+        else
+        {
+            DrawTexturePro(tex[number], { 0,0,(float)tex[number].width,(float)tex[number].height }, { realRect.x, realRect.y - btH, btW, btH }, { 0,0 }, 0, WHITE);
+        }
     }
     return isChooseBt && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 }
