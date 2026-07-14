@@ -9,7 +9,7 @@
 using json = nlohmann::json;
 
 // ===== 第12关随机关卡全局状态（由 UI 层控制） =====
-bool     g_levelIsReplay   = false;
+inline bool     g_levelIsReplay   = false;
 uint32_t g_levelSavedSeed  = 0;
 
 // 辅助：字符串 → PipeType
