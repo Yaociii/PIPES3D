@@ -1,11 +1,9 @@
-// render/water_effect.cpp
 #include "water_effect.h"
 
 Color GetPipeDisplayColor(const Pipe& pipe, bool isSelected,bool isSource) {
-    // 终端管未连通 → 绿色闪烁
-    
+
+    // 终端管未连通，用时间做简单绿色闪烁
     if (isSelected) {
-        // 用时间做简单的闪烁
         float t = (float)GetTime();
         float brightness = 0.9f + 0.1f * sinf(t * 3.0f);
         return Color{ 50, (unsigned char)(255 * brightness),50,  255 };
@@ -25,7 +23,7 @@ Color GetPipeDisplayColor(const Pipe& pipe, bool isSelected,bool isSource) {
         return SKYBLUE;
     }
    
-   //颜色混杂解决方案2
+   //颜色混杂解决方案2：微小色差
     switch (pipe.type) {
     case PipeType::STRAIGHT: return Color{ 100, 160, 130, 255 };  // 
     case PipeType::L_BEND:   return Color{ 90, 148, 120, 255 };  // 

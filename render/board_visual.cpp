@@ -1,4 +1,3 @@
-// render/board_visual.cpp
 #include "board_visual.h"
 
 void DrawBoardBase(int width, int height, int depth, float cellSize) {
