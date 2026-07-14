@@ -2,9 +2,6 @@
 
 void DrawHUD(float passTime, int step, int level)
 {
-	static float startTime = INFINITY;
-	startTime = std::min(passTime, startTime);
-
 	float sw = GetScreenWidth();
 	float sh = GetScreenHeight();
 	//背景：绘制页面的上框并且颜色透明化
@@ -34,14 +31,5 @@ void DrawHUD(float passTime, int step, int level)
 	DrawText("P:  PAUSE", sw * 6 / 20,hud2.y+ (hud2.height - SMALL) / 2, SMALL, BLACK);
 	DrawText("R:  RESTART", sw * 10 / 20, hud2.y+(hud2.height - SMALL) / 2, SMALL, BLACK);
 	DrawText("F11:  FULL_SCREEN", sw * 14 / 20, hud2.y + (hud2.height - SMALL) / 2, SMALL, BLACK);
-	//提示词：打开游戏计算时间并且提示2秒的要用英文键盘从而才能对WASD以及PR操作；
-	int gapTime = passTime - startTime;
-	if (gapTime <= 2)
-	{
-		Rectangle popup = {};
-		std::string text1 = "Please Switch to English input ";
-		int textLen = MeasureText(text1.c_str(), BIG);
-		DrawText(text1.c_str(), sw / 2 -textLen/2, 7*sh / 8 - BIG / 2, BIG, TEXT);
-	}
 
 }
