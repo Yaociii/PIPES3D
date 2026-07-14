@@ -10,7 +10,6 @@
  * 最终返回可直接使用的 LevelData。
  *
  * @param seed  随机种子，相同种子可复现同一关卡
- * @return      生成成功返回完整 LevelData；
- *              失败（极端情况）返回 name 为空的 LevelData
+ * @return      返回生成的 LevelData
  */
 LevelData GenerateRandomLevel(uint32_t seed);
