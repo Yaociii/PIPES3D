@@ -1,20 +1,20 @@
 #pragma once
-#pragma once
 #include "raylib.h"
 #include "ui.h"
-// µ¯´°½çÃæ
-enum class PopupAction{
+
+enum class PopupAction {
     NONE = 0,
-    RESUME,         // ¼ÌĞø
-    RESTART,        // ÖØÖÃ
-    NEXT_LEVEL,     // ÏÂÒ»¹Ø
-    BACK_TO_SELECT,//·µ»ØÑ¡¹Ø
-    REPLAY,         // ÖØÍæ±¾¹Ø
-    BACK_TO_MENU    // ·µ»ØÑ¡¹Ø½çÃæ
+    RESUME,
+    RESTART,
+    OPEN_RULE,
+    NEXT_LEVEL,
+    BACK_TO_SELECT,
+    REPLAY,
+    BACK_TO_MENU
 };
 
-// ÔİÍ£µ¯´°£¬·µ»ØÏàÓ¦½çÃæ
+// æš‚åœå¼¹çª—ï¼ˆæ–°å¢éšæ—¶æ‰“å¼€è§„åˆ™å›¾é‰´å…¥å£ï¼‰
 PopupAction UIDrawPausePopup();
 
-// Í¨¹Øµ¯´°£¬·µ»ØÏàÓ¦½çÃæ
-PopupAction UIDrawCompletePopup(float passTime, int moveCount);
+// é€šå…³ç»“ç®—å¼¹çª—ï¼ˆæ”¯æŒæ˜¾ç¤ºæç¤ºæ¬¡æ•°ä¸æ— å°½å…³ã€Œå†æ¥ä¸€å±€ã€ï¼‰
+PopupAction UIDrawCompletePopup(float passTime, int moveCount, int hintCount, bool isEndless);

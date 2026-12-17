@@ -1,75 +1,95 @@
 {
-    "name": "Level 01",
-    "width": 3,
-    "height": 3,
-    "depth": 1,
-    "source": {
-        "layer": 0,
-        "row": 2,
-        "col": 0
-    },
-    "terminals": [
+  "cells": [
+    [
+      [
         {
-            "layer": 0,
-            "row": 0,
-            "col": 0
+          "network": 0,
+          "rotations": [
+            0
+          ],
+          "solution": 16,
+          "type": "TERMINAL"
         },
         {
-            "layer": 0,
-            "row": 2,
-            "col": 2
+          "rotations": [],
+          "type": "EMPTY"
+        },
+        {
+          "rotations": [],
+          "type": "EMPTY"
         }
-    ],
-    "cells": [
-        [
-            [
-                {
-                    "type": "TERMINAL",
-                    "rotations": [
-                        0
-                    ]
-                },
-                {
-                    "type": "EMPTY",
-                    "rotations": []
-                },
-                {
-                    "type": "EMPTY",
-                    "rotations": []
-                }
-            ],
-            [
-                {
-                    "type": "STRAIGHT",
-                    "rotations": []
-                },
-                {
-                    "type": "EMPTY",
-                    "rotations": []
-                },
-                {
-                    "type": "EMPTY",
-                    "rotations": []
-                }
-            ],
-            [
-                {
-                    "type": "L_BEND",
-                    "rotations": [
-                        0
-                    ]
-                },
-                {
-                    "type": "STRAIGHT",
-                    "rotations": []
-                },
-                {
-                    "type": "TERMINAL",
-                    "rotations": [
-                        0
-                    ]
-                }
-            ]
-        ]
+      ],
+      [
+        {
+          "network": 0,
+          "rotations": [],
+          "solution": 48,
+          "type": "STRAIGHT"
+        },
+        {
+          "rotations": [],
+          "type": "EMPTY"
+        },
+        {
+          "rotations": [],
+          "type": "EMPTY"
+        }
+      ],
+      [
+        {
+          "network": 0,
+          "rotations": [
+            0
+          ],
+          "solution": 33,
+          "type": "L_BEND"
+        },
+        {
+          "network": 0,
+          "rotations": [],
+          "solution": 3,
+          "type": "STRAIGHT"
+        },
+        {
+          "network": 0,
+          "rotations": [
+            0
+          ],
+          "solution": 2,
+          "type": "TERMINAL"
+        }
+      ]
     ]
+  ],
+  "depth": 1,
+  "height": 3,
+  "name": "Level 01",
+  "source": {
+    "col": 0,
+    "layer": 0,
+    "row": 2
+  },
+  "sources": [
+    {
+      "col": 0,
+      "layer": 0,
+      "network": 0,
+      "row": 2
+    }
+  ],
+  "terminals": [
+    {
+      "col": 0,
+      "layer": 0,
+      "network": 0,
+      "row": 0
+    },
+    {
+      "col": 2,
+      "layer": 0,
+      "network": 0,
+      "row": 2
+    }
+  ],
+  "width": 3
 }

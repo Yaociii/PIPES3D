@@ -1,4 +1,5 @@
 #include "random_level_generator.h"
+#include "../core/bfs_solver.h"
 #include <vector>
 #include <random>
 #include <algorithm>
@@ -7,19 +8,10 @@
 
 namespace {
 
-// —— 位运算工具 ——
 int popcnt(uint8_t x) {
-    return (int)std::bitset<8>(x).count();
+    return static_cast<int>(std::bitset<8>(x).count());
 }
 
-int ctz_portable(uint8_t x) {
-    if (x == 0) return 0;
-    int n = 0;
-    while (!(x & 1)) { x >>= 1; n++; }
-    return n;
-}
-
-// —— 方向定义 ——
 enum Dir {
     RIGHT = 0, LEFT = 1,
     UP = 2,    DOWN = 3,
@@ -28,33 +20,28 @@ enum Dir {
 
 const int OPPOSITE[6] = { LEFT, RIGHT, DOWN, UP, BACK, FRONT };
 
-// 方向偏移量：(dcol, drow, dlayer)，对应 GridPos 的 (col, row, layer)
+// (dcol, drow, dlayer)
 const int DIR_DELTA[6][3] = {
-    { 1,  0,  0},   // RIGHT  → +x (col)
-    {-1,  0,  0},   // LEFT   → -x (col)
-    { 0,  0,  1},   // UP     → +y (layer)
-    { 0,  0, -1},   // DOWN   → -y (layer)
-    { 0,  1,  0},   // FRONT  → +z (row)
-    { 0, -1,  0},   // BACK   → -z (row)
+    {  1,  0,  0 },   // RIGHT
+    { -1,  0,  0 },   // LEFT
+    {  0,  0,  1 },   // UP
+    {  0,  0, -1 },   // DOWN
+    {  0,  1,  0 },   // FRONT
+    {  0, -1,  0 },   // BACK
 };
 
-// —— 管道类型枚举 ——
 enum GenPipeType {
     PT_EMPTY, PT_STRAIGHT, PT_L_BEND, PT_T_JUNC, PT_CROSS, PT_TERMINAL
 };
 
-// —— 管道合法性检查 ——
-
-// 统计掩码中有几组对边
 int countOppositePairs(uint8_t mask) {
     int pairs = 0;
     for (int d = 0; d < 3; d++) {
-        if ((mask >> (2*d)) & 1 && (mask >> (2*d+1)) & 1) pairs++;
+        if (((mask >> (2 * d)) & 1) && ((mask >> (2 * d + 1)) & 1)) pairs++;
     }
     return pairs;
 }
 
-// 判断一组接口方向是否对应合法管道类型
 bool isValidPipeSet(uint8_t mask) {
     int cnt = popcnt(mask);
     if (cnt > 4) return false;
@@ -66,18 +53,19 @@ bool isValidPipeSet(uint8_t mask) {
 }
 
 bool canAddDir(uint8_t mask, int dir) {
-    return isValidPipeSet(mask | (uint8_t)(1 << dir));
+    return isValidPipeSet(static_cast<uint8_t>(mask | (1u << dir)));
 }
 
-// —— 并查集：Kruskal 环检测 ——
-class UnionFind {
+class MultiColorUF {
 public:
     std::vector<int> parent;
-    std::vector<int> rank_;
+    std::vector<int> size;
+    std::vector<int> color; // -1 = unclaimed, 0..K-1 = network id
 
     void init(int n) {
         parent.resize(n);
-        rank_.assign(n, 0);
+        size.assign(n, 1);
+        color.assign(n, -1);
         for (int i = 0; i < n; i++) parent[i] = i;
     }
 
@@ -89,61 +77,123 @@ public:
         return x;
     }
 
+    int getColor(int x) {
+        return color[find(x)];
+    }
+
+    int getSize(int x) {
+        return size[find(x)];
+    }
+
+    bool canUnite(int x, int y) {
+        int rx = find(x), ry = find(y);
+        if (rx == ry) return false;
+        if (color[rx] >= 0 && color[ry] >= 0 && color[rx] != color[ry]) {
+            return false;
+        }
+        return true;
+    }
+
     bool unite(int x, int y) {
         int rx = find(x), ry = find(y);
         if (rx == ry) return false;
-        if (rank_[rx] < rank_[ry]) std::swap(rx, ry);
+        if (color[rx] >= 0 && color[ry] >= 0 && color[rx] != color[ry]) {
+            return false;
+        }
+        int mergedColor = (color[rx] >= 0) ? color[rx] : color[ry];
+        if (size[rx] < size[ry]) std::swap(rx, ry);
         parent[ry] = rx;
-        if (rank_[rx] == rank_[ry]) rank_[rx]++;
+        size[rx] += size[ry];
+        color[rx] = mergedColor;
         return true;
     }
 };
 
-// ============================================================
-//  TreeGenerator：核心生成器（Kruskal + 剪枝 + 旋转）
-// ============================================================
-class TreeGenerator {
+class ForestGenerator {
 public:
-    int W, H, D;
-    std::vector<uint8_t> edges;      // 每个格子的接口掩码
-    std::vector<int>    rotations;   // 每个格子的旋转操作 0~3（0=出厂状态）
-    std::mt19937        rng;
+    int W = 3, H = 3, D = 1;
+    int numSources = 1;
+    std::vector<uint8_t> edges;
+    std::vector<int> cellNetwork;
+    std::mt19937 rng;
 
-    int idx(int l, int r, int c) const { return l*H*W + r*W + c; }
+    int idx(int l, int r, int c) const { return l * H * W + r * W + c; }
+
+    void decode(int id, int& l, int& r, int& c) const {
+        l = id / (H * W);
+        r = (id % (H * W)) / W;
+        c = id % W;
+    }
 
     bool inBounds(int l, int r, int c) const {
-        return l>=0 && l<D && r>=0 && r<H && c>=0 && c<W;
+        return l >= 0 && l < D && r >= 0 && r < H && c >= 0 && c < W;
+    }
+
+    int degree(int id) const {
+        return popcnt(edges[id]);
     }
 
     int degree(int l, int r, int c) const {
-        return popcnt(edges[idx(l,r,c)]);
+        return popcnt(edges[idx(l, r, c)]);
     }
 
     GenPipeType getPipeType(int l, int r, int c) const {
         int cnt = degree(l, r, c);
         if (cnt == 0) return PT_EMPTY;
         if (cnt == 1) return PT_TERMINAL;
-        if (cnt == 2) return countOppositePairs(edges[idx(l,r,c)]) >= 1
-                           ? PT_STRAIGHT : PT_L_BEND;
+        if (cnt == 2) return countOppositePairs(edges[idx(l, r, c)]) >= 1
+            ? PT_STRAIGHT : PT_L_BEND;
         if (cnt == 3) return PT_T_JUNC;
         if (cnt == 4) return PT_CROSS;
         return PT_EMPTY;
     }
 
-    // —— Kruskal 生成树 ——
-    bool generate(int w, int h, int d, unsigned seed) {
+    // 挑选彼此间距尽量大的 numSources 个种子点，确保多源在 3D 空间均匀交织
+    std::vector<int> pickSeeds() {
+        int total = W * H * D;
+        std::vector<int> seeds;
+        seeds.push_back(static_cast<int>(rng() % total));
+
+        while ((int)seeds.size() < numSources) {
+            int bestId = -1;
+            int bestMinDist = -1;
+            for (int id = 0; id < total; ++id) {
+                int l, r, c;
+                decode(id, l, r, c);
+                int minD = 999999;
+                for (int s : seeds) {
+                    int sl, sr, sc;
+                    decode(s, sl, sr, sc);
+                    int dist = std::abs(l - sl) * 2 + std::abs(r - sr) + std::abs(c - sc);
+                    if (dist < minD) minD = dist;
+                }
+                if (minD > bestMinDist || (minD == bestMinDist && (rng() % 3 == 0))) {
+                    bestMinDist = minD;
+                    bestId = id;
+                }
+            }
+            if (bestId < 0) break;
+            seeds.push_back(bestId);
+        }
+        return seeds;
+    }
+
+    // 多色随机 Kruskal / 平衡生长：构造 numSources 棵顶点完全不相交的合法管道生成树
+    bool generate(int w, int h, int d, int nSources, unsigned seed) {
         W = w; H = h; D = d;
+        numSources = std::max(1, std::min(3, nSources));
         int total = W * H * D;
         edges.assign(total, 0);
+        cellNetwork.assign(total, -1);
         rng.seed(seed);
 
         struct Edge { int a, da, b, db; };
         std::vector<Edge> allEdges;
+        allEdges.reserve(total * 3);
 
         for (int l = 0; l < D; l++) {
             for (int r = 0; r < H; r++) {
                 for (int c = 0; c < W; c++) {
-                    // 只收三个正向方向，避免重复
                     int dirs[3] = { RIGHT, UP, FRONT };
                     for (int di = 0; di < 3; di++) {
                         int dir = dirs[di];
@@ -152,103 +202,197 @@ public:
                         int nc = c + DIR_DELTA[dir][0];
                         if (!inBounds(nl, nr, nc)) continue;
                         allEdges.push_back({
-                            idx(l,r,c), dir,
-                            idx(nl,nr,nc), OPPOSITE[dir]
+                            idx(l, r, c), dir,
+                            idx(nl, nr, nc), OPPOSITE[dir]
                         });
                     }
                 }
             }
         }
 
-        std::shuffle(allEdges.begin(), allEdges.end(), rng);
-
-        UnionFind uf;
+        MultiColorUF uf;
         uf.init(total);
-        int edgesAdded = 0;
 
-        for (const auto& e : allEdges) {
-            if (!canAddDir(edges[e.a], e.da)) continue;
-            if (!canAddDir(edges[e.b], e.db)) continue;
-            if (uf.find(e.a) == uf.find(e.b)) continue;
-
-            uf.unite(e.a, e.b);
-            edges[e.a] |= (1 << e.da);
-            edges[e.b] |= (1 << e.db);
-            edgesAdded++;
-
-            if (edgesAdded >= total - 1) break;
+        if (numSources == 1) {
+            uf.color[0] = 0;
+            std::shuffle(allEdges.begin(), allEdges.end(), rng);
+            int edgesAdded = 0;
+            for (const auto& e : allEdges) {
+                if (!canAddDir(edges[e.a], e.da)) continue;
+                if (!canAddDir(edges[e.b], e.db)) continue;
+                if (!uf.unite(e.a, e.b)) continue;
+                edges[e.a] |= static_cast<uint8_t>(1u << e.da);
+                edges[e.b] |= static_cast<uint8_t>(1u << e.db);
+                edgesAdded++;
+                if (edgesAdded >= total - 1) break;
+            }
+            if (edgesAdded != total - 1) return false;
+            for (int i = 0; i < total; ++i) {
+                if (edges[i] == 0) return false;
+                cellNetwork[i] = 0;
+            }
+            return true;
         }
 
-        for (int i = 0; i < total; i++)
-            if (edges[i] == 0) return false;
-        return edgesAdded == total - 1;
+        // 多源模式：先固定 K 个染色根，轮流用随机 Prim-like 步进让各色树交替缠绕生长，
+        // 避免某一种颜色吃掉 90% 空间
+        std::vector<int> seeds = pickSeeds();
+        for (int k = 0; k < numSources; ++k) {
+            uf.color[seeds[k]] = k;
+        }
+
+        // 构造邻接表用于快速前沿拓展
+        std::vector<std::vector<std::pair<int, int>>> adj(total);
+        for (const auto& e : allEdges) {
+            adj[e.a].push_back({ e.b, e.da });
+            adj[e.b].push_back({ e.a, e.db });
+        }
+
+        std::vector<std::vector<int>> treeNodes(numSources);
+        for (int k = 0; k < numSources; ++k) {
+            treeNodes[k].push_back(seeds[k]);
+        }
+
+        bool progress = true;
+        int targetPerTree = (total + numSources - 1) / numSources;
+        (void)targetPerTree;
+
+        while (progress) {
+            progress = false;
+            // 先随机打乱同规模时的先后顺序，再按节点数做严格弱序 stable_sort（避免随机比较器 UB）
+            std::vector<int> order(numSources);
+            for (int k = 0; k < numSources; ++k) order[k] = k;
+            std::shuffle(order.begin(), order.end(), rng);
+            std::stable_sort(order.begin(), order.end(), [&](int a, int b) {
+                return treeNodes[a].size() < treeNodes[b].size();
+            });
+
+            for (int k : order) {
+                // 收集当前树 k 的所有合法向外拓展候选边（指向尚未归属的格子）
+                struct Cand { int u, dir, v; };
+                std::vector<Cand> cands;
+                for (int u : treeNodes[k]) {
+                    for (auto [v, dir] : adj[u]) {
+                        if (uf.getColor(v) != -1) continue;
+                        if (!canAddDir(edges[u], dir)) continue;
+                        if (!canAddDir(edges[v], OPPOSITE[dir])) continue;
+                        cands.push_back({ u, dir, v });
+                    }
+                }
+                if (cands.empty()) continue;
+
+                // 优先选一些有“立体穿插感”的边（适度鼓励换层或拐弯）
+                const Cand& chosen = cands[rng() % cands.size()];
+                uf.unite(chosen.u, chosen.v);
+                edges[chosen.u] |= static_cast<uint8_t>(1u << chosen.dir);
+                edges[chosen.v] |= static_cast<uint8_t>(1u << OPPOSITE[chosen.dir]);
+                treeNodes[k].push_back(chosen.v);
+                progress = true;
+            }
+        }
+
+        // 检查每棵树的规模是否均衡且充足
+        int minTreeSize = std::max(5, total / (numSources * 2));
+        for (int k = 0; k < numSources; ++k) {
+            if ((int)treeNodes[k].size() < minTreeSize) return false;
+            int deg2Count = 0;
+            int leafCount = 0;
+            for (int u : treeNodes[k]) {
+                int dg = degree(u);
+                if (dg >= 2) deg2Count++;
+                if (dg == 1) leafCount++;
+            }
+            if (deg2Count < 1 || leafCount < 2) return false;
+        }
+
+        for (int i = 0; i < total; ++i) {
+            if (edges[i] == 0) {
+                cellNetwork[i] = -1;
+            } else {
+                cellNetwork[i] = uf.getColor(i);
+            }
+        }
+        return true;
     }
 
-    bool generateWithRetry(int w, int h, int d, unsigned seed, int maxRetry = 200) {
-        for (int i = 0; i < maxRetry; i++)
-            if (generate(w, h, d, seed + i)) return true;
+    bool generateWithRetry(int w, int h, int d, int nSources, unsigned seed, int maxRetry = 300) {
+        for (int i = 0; i < maxRetry; i++) {
+            if (generate(w, h, d, nSources, seed + i * 7919u)) return true;
+        }
         return false;
     }
 
-    // —— EMPTY 剪枝 ——
     int pruneLeaves(float emptyRatio) {
         int total = W * H * D;
-        int nTarget = (int)std::round(emptyRatio * total);
+        int curNonEmpty = 0;
+        for (int i = 0; i < total; ++i) if (edges[i] > 0) curNonEmpty++;
 
-        int minKeep = std::max(5, (int)(total * 0.3));
-        int maxRemovable = total - minKeep;
-        if (nTarget > maxRemovable) nTarget = maxRemovable;
+        int nTarget = static_cast<int>(std::round(emptyRatio * total));
+        int alreadyEmpty = total - curNonEmpty;
+        int toRemove = std::max(0, nTarget - alreadyEmpty);
 
+        int minPerNet = std::max(5, (total / std::max(1, numSources)) / 3);
         int removed = 0;
-        while (removed < nTarget) {
-            std::vector<int> leaves;
-            for (int i = 0; i < total; i++)
-                if (edges[i] > 0 && popcnt(edges[i]) == 1)
-                    leaves.push_back(i);
 
-            if ((int)leaves.size() <= 1) break;
+        while (removed < toRemove) {
+            // 统计每个网络当前剩余格数和度数>=2的格数
+            std::vector<int> netNodes(numSources, 0);
+            std::vector<int> netLeaves(numSources, 0);
+            for (int i = 0; i < total; ++i) {
+                if (edges[i] == 0 || cellNetwork[i] < 0) continue;
+                netNodes[cellNetwork[i]]++;
+                if (popcnt(edges[i]) == 1) netLeaves[cellNetwork[i]]++;
+            }
 
-            int target = leaves[rng() % leaves.size()];
+            std::vector<int> candidates;
+            for (int i = 0; i < total; ++i) {
+                if (edges[i] == 0 || popcnt(edges[i]) != 1) continue;
+                int net = cellNetwork[i];
+                if (net < 0) continue;
+                if (netNodes[net] <= minPerNet) continue;
+                candidates.push_back(i);
+            }
+            if (candidates.empty()) break;
+
+            int target = candidates[rng() % candidates.size()];
             uint8_t mask = edges[target];
-            for (int d = 0; d < 6; d++) {
-                if (mask & (1 << d)) {
-                    int tl = target / (H * W);
-                    int tr = (target % (H * W)) / W;
-                    int tc = target % W;
-                    int pl = tl + DIR_DELTA[d][2];
-                    int pr = tr + DIR_DELTA[d][1];
-                    int pc = tc + DIR_DELTA[d][0];
-                    int pi = idx(pl, pr, pc);
+            int dFound = -1;
+            for (int d = 0; d < 6; ++d) {
+                if (mask & (1u << d)) { dFound = d; break; }
+            }
+            if (dFound < 0) break;
 
-                    edges[target] = 0;
-                    edges[pi] &= ~(1 << OPPOSITE[d]);
-                    removed++;
-                    break;
+            int tl, tr, tc;
+            decode(target, tl, tr, tc);
+            int pi = idx(tl + DIR_DELTA[dFound][2], tr + DIR_DELTA[dFound][1], tc + DIR_DELTA[dFound][0]);
+
+            // 预试删除，确保删完后该网络仍至少有 1 个度>=2节点和 2 个叶子
+            uint8_t oldParent = edges[pi];
+            int oldNet = cellNetwork[target];
+            edges[target] = 0;
+            cellNetwork[target] = -1;
+            edges[pi] &= static_cast<uint8_t>(~(1u << OPPOSITE[dFound]));
+
+            int deg2 = 0, leaves = 0;
+            for (int i = 0; i < total; ++i) {
+                if (cellNetwork[i] == oldNet && edges[i] > 0) {
+                    int dg = popcnt(edges[i]);
+                    if (dg >= 2) deg2++;
+                    if (dg == 1) leaves++;
                 }
             }
+            if (deg2 < 1 || leaves < 2) {
+                // 回滚
+                edges[target] = mask;
+                cellNetwork[target] = oldNet;
+                edges[pi] = oldParent;
+                break;
+            }
+            removed++;
         }
         return removed;
     }
 
-    // —— 打乱旋转：约 1/3 非空格子获得随机旋转 ——
-    void shuffleRotations() {
-        int total = W * H * D;
-        rotations.assign(total, 0);
-
-        std::vector<int> nonEmpty;
-        for (int i = 0; i < total; i++)
-            if (edges[i] > 0) nonEmpty.push_back(i);
-
-        std::shuffle(nonEmpty.begin(), nonEmpty.end(), rng);
-        int shuffleCount = (int)((nonEmpty.size() + 2) / 3);
-
-        for (int i = 0; i < shuffleCount; i++) {
-            rotations[nonEmpty[i]] = (int)(rng() % 4);
-        }
-    }
-
-    // —— 转换为 LevelData（代替原来的 outputJSON） ——
-    // 将内部 GenPipeType 映射为 pipe.h 的 PipeType
     static PipeType toPipesgameType(GenPipeType pt) {
         switch (pt) {
             case PT_STRAIGHT: return PipeType::STRAIGHT;
@@ -260,105 +404,170 @@ public:
         }
     }
 
-    LevelData toLevelData(
-        const GridPos& source,
-        const std::vector<GridPos>& terminals) const
-    {
+    LevelData buildLevelData(const std::string& name) {
         LevelData data;
-        data.name   = "Random Level";
-        data.width  = W;
+        data.name = name;
+        data.width = W;
         data.height = H;
-        data.depth  = D;
-        data.source = source;
-        data.terminals = terminals;
+        data.depth = D;
+        data.sourceCount = numSources;
 
-        data.cells.resize(D);
-        for (int l = 0; l < D; l++) {
-            data.cells[l].resize(H);
-            for (int r = 0; r < H; r++) {
-                data.cells[l][r].resize(W);
-                for (int c = 0; c < W; c++) {
-                    Pipe& p = data.cells[l][r][c];
-                    p.type = toPipesgameType(getPipeType(l, r, c));
+        int total = W * H * D;
 
-                    int rot = rotations[idx(l, r, c)];
-                    if (rot != 0) {
-                        // 0 表示出厂状态，不推入历史；
-                        // 非 0（1,2,3）表示该方向旋转一次
-                        p.rotationHistory.push_back(rot);
+        // 1. 为每个网络选一个水源（优先选度数 >= 2，最好在网络中部的节点）
+        for (int net = 0; net < numSources; ++net) {
+            std::vector<int> cands;
+            for (int i = 0; i < total; ++i) {
+                if (cellNetwork[i] == net && popcnt(edges[i]) >= 2) {
+                    cands.push_back(i);
+                }
+            }
+            if (cands.empty()) return LevelData{};
+            int srcId = cands[rng() % cands.size()];
+            int l, r, c;
+            decode(srcId, l, r, c);
+            data.sources.push_back({ { l, r, c }, net });
+        }
+        data.source = data.sources[0].pos;
+
+        // 2. 收集所有终端及其所属网络
+        for (int l = 0; l < D; ++l) {
+            for (int r = 0; r < H; ++r) {
+                for (int c = 0; c < W; ++c) {
+                    int id = idx(l, r, c);
+                    if (edges[id] > 0 && popcnt(edges[id]) == 1) {
+                        bool isSrc = false;
+                        for (const auto& s : data.sources) {
+                            if (s.pos.layer == l && s.pos.row == r && s.pos.col == c) {
+                                isSrc = true;
+                                break;
+                            }
+                        }
+                        if (!isSrc) {
+                            data.terminals.push_back({ l, r, c });
+                            data.terminalNetworks.push_back(cellNetwork[id]);
+                        }
                     }
-                    // rot==0 时 rotationHistory 保持空 = 出厂状态
                 }
             }
         }
+
+        // 3. 填充管道并保存标准解 + 充分随机打乱
+        data.cells.resize(D);
+        for (int l = 0; l < D; ++l) {
+            data.cells[l].resize(H);
+            for (int r = 0; r < H; ++r) {
+                data.cells[l][r].resize(W);
+                for (int c = 0; c < W; ++c) {
+                    int id = idx(l, r, c);
+                    Pipe& p = data.cells[l][r][c];
+                    p.type = toPipesgameType(getPipeType(l, r, c));
+                    p.solutionMask = edges[id];
+                    p.solutionNetwork = cellNetwork[id];
+
+                    if (p.type == PipeType::EMPTY) continue;
+
+                    // 先把管道对齐到标准解（作为打乱基准），然后随机旋转 1~3 步让初始朝向自然多样
+                    std::vector<int> solvedOps = FindShortestRotationOps(p.type, {}, p.solutionMask);
+                    p.rotationHistory = solvedOps;
+
+                    // 约 75% 的管道被打乱到非标准解方向
+                    if ((rng() % 100) < 75) {
+                        for (int attempt = 0; attempt < 6; ++attempt) {
+                            std::vector<int> candidate = solvedOps;
+                            int steps = 1 + static_cast<int>(rng() % 3);
+                            for (int s = 0; s < steps; ++s) {
+                                candidate.push_back(static_cast<int>(rng() % 4));
+                            }
+                            Pipe probe;
+                            probe.type = p.type;
+                            probe.rotationHistory = candidate;
+                            uint8_t newMask = probe.getInterfaceMask();
+                            if (newMask != p.solutionMask) {
+                                // 精简为从出厂态到 newMask 的最短操作序列，JSON 更干净
+                                p.rotationHistory = FindShortestRotationOps(p.type, {}, newMask);
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // 4. 确保初始状态绝不是“开局即通关”
+        if (SolveBFS(data, nullptr)) {
+            // 强制打乱水源节点
+            GridPos sp = data.sources[0].pos;
+            Pipe& spPipe = data.cells[sp.layer][sp.row][sp.col];
+            for (int op = 0; op < 4; ++op) {
+                spPipe.rotationHistory.push_back(op);
+                if (!SolveBFS(data, nullptr)) break;
+            }
+        }
+
         return data;
     }
 };
 
-}  // anonymous namespace
+} // namespace
 
-// ============================================================
-//  公开接口：第12关随机关卡生成
-// ============================================================
-LevelData GenerateRandomLevel(uint32_t seed) {
-    // —— 第12关参数：k 固定 0.2，W×H 随机 {3,4,5,6}，D 随机 {2,3,4} ——
-    const int wOptions[] = {3, 4, 5, 6};
-    const int hOptions[] = {3, 4, 5, 6};
-    const int dOptions[] = {2, 3, 4};
-    const float k = 0.2f;
-
-    std::mt19937 rng(seed);
-
-    int W = wOptions[rng() % 4];
-    int H = hOptions[rng() % 4];
-    int D = dOptions[rng() % 3];
-
-    // 用 rng 的下一个值作为生成器种子
-    unsigned genSeed = rng();
-
-    TreeGenerator gen;
-
-    // 1. Kruskal 生成树
-    if (!gen.generateWithRetry(W, H, D, genSeed)) {
-        return LevelData{};  // 极端失败，返回空 LevelData
-    }
-
-    // 2. EMPTY 剪枝
-    gen.pruneLeaves(k);
-
-    // 3. 自动选择水源：从度数 ≥2 的格子中随机选
-    int total = W * H * D;
-    std::vector<int> srcCandidates;
-    for (int i = 0; i < total; i++)
-        if (popcnt(gen.edges[i]) >= 2)
-            srcCandidates.push_back(i);
-
-    if (srcCandidates.empty()) {
-        return LevelData{};
-    }
-
-    int srcIdx = srcCandidates[rng() % srcCandidates.size()];
-    GridPos source;
-    source.layer = srcIdx / (H * W);
-    source.row   = (srcIdx % (H * W)) / W;
-    source.col   = srcIdx % W;
-
-    // 4. 自动标定终端：所有度数 = 1 且不是水源的格子
-    std::vector<GridPos> terminals;
-    for (int l = 0; l < D; l++) {
-        for (int r = 0; r < H; r++) {
-            for (int c = 0; c < W; c++) {
-                if (gen.degree(l, r, c) == 1 &&
-                    !(l == source.layer && r == source.row && c == source.col)) {
-                    terminals.push_back({l, r, c});
-                }
-            }
+LevelData GenerateCustomLevel(
+    int width,
+    int height,
+    int depth,
+    float emptyRatio,
+    int numSources,
+    uint32_t seed,
+    const std::string& name)
+{
+    ForestGenerator gen;
+    if (!gen.generateWithRetry(width, height, depth, numSources, seed)) {
+        // 如果极端尺寸/多源组合失败，退回单源重试
+        if (!gen.generateWithRetry(width, height, depth, 1, seed + 1337u)) {
+            return LevelData{};
         }
     }
+    gen.pruneLeaves(emptyRatio);
+    return gen.buildLevelData(name);
+}
 
-    // 5. 打乱旋转
-    gen.shuffleRotations();
+LevelData GenerateRandomLevel(uint32_t seed) {
+    std::mt19937 rng(seed);
 
-    // 6. 输出 LevelData
-    return gen.toLevelData(source, terminals);
+    // 随机 1~3 个互不相交水源！（偏向 2 源和 3 源以提升趣味性）
+    const int srcOptions[] = { 1, 2, 2, 3 };
+    int numSources = srcOptions[rng() % 4];
+
+    int W = 4, H = 4, D = 2;
+    float k = 0.18f;
+
+    if (numSources == 1) {
+        const int wOpts[] = { 4, 5, 6, 7 };
+        const int hOpts[] = { 4, 5, 6 };
+        const int dOpts[] = { 2, 3 };
+        W = wOpts[rng() % 4];
+        H = hOpts[rng() % 3];
+        D = dOpts[rng() % 2];
+        if (W == 7 && H == 6 && D == 3) D = 2; // 控制视觉舒适度
+        k = 0.20f;
+    } else if (numSources == 2) {
+        const int wOpts[] = { 4, 5, 6 };
+        const int hOpts[] = { 4, 5, 6 };
+        const int dOpts[] = { 2, 3 };
+        W = wOpts[rng() % 3];
+        H = hOpts[rng() % 3];
+        D = dOpts[rng() % 2];
+        k = 0.16f;
+    } else {
+        const int wOpts[] = { 5, 6 };
+        const int hOpts[] = { 5, 6 };
+        const int dOpts[] = { 2, 3 };
+        W = wOpts[rng() % 2];
+        H = hOpts[rng() % 2];
+        D = dOpts[rng() % 2];
+        k = 0.14f;
+    }
+
+    unsigned genSeed = rng();
+    return GenerateCustomLevel(W, H, D, k, numSources, genSeed, "Endless Workshop");
 }

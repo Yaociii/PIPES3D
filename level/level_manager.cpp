@@ -1,5 +1,6 @@
 #include "level_manager.h"
 #include "random_level_generator.h"
+#include "../core/bfs_solver.h"
 #include "../json.hpp"
 #include <cstdio>
 #include <fstream>
@@ -8,11 +9,9 @@
 
 using json = nlohmann::json;
 
-// ===== 第12关随机关卡全局状态（由 UI 层控制） =====
-inline bool     g_levelIsReplay   = false;
-uint32_t g_levelSavedSeed  = 0;
+bool     g_levelIsReplay  = false;
+uint32_t g_levelSavedSeed = 0;
 
-// 辅助：字符串 → PipeType
 static PipeType StringToPipeType(const std::string& s) {
     if (s == "STRAIGHT") return PipeType::STRAIGHT;
     if (s == "L_BEND")   return PipeType::L_BEND;
@@ -22,26 +21,43 @@ static PipeType StringToPipeType(const std::string& s) {
     return PipeType::EMPTY;
 }
 
-// 辅助：从已打开的 JSON 流解析 LevelData，LoadLevelByIndex会用
 static LevelData ParseLevelFromStream(std::istream& stream) {
     json j = json::parse(stream);
 
     LevelData data;
-    data.name   = j["name"].get<std::string>();
+    data.name   = j.value("name", "Level");
     data.width  = j["width"].get<int>();
     data.height = j["height"].get<int>();
     data.depth  = j["depth"].get<int>();
 
-    data.source.layer = j["source"]["layer"].get<int>();
-    data.source.row   = j["source"]["row"].get<int>();
-    data.source.col   = j["source"]["col"].get<int>();
+    // 多源支持（兼容旧版单源 "source" 字段）
+    if (j.contains("sources") && j["sources"].is_array() && !j["sources"].empty()) {
+        int idx = 0;
+        for (const auto& s : j["sources"]) {
+            SourceNode sn;
+            sn.pos.layer = s["layer"].get<int>();
+            sn.pos.row   = s["row"].get<int>();
+            sn.pos.col   = s["col"].get<int>();
+            sn.network   = s.value("network", idx);
+            data.sources.push_back(sn);
+            ++idx;
+        }
+        data.source = data.sources[0].pos;
+    } else if (j.contains("source")) {
+        data.source.layer = j["source"]["layer"].get<int>();
+        data.source.row   = j["source"]["row"].get<int>();
+        data.source.col   = j["source"]["col"].get<int>();
+        data.sources.push_back({ data.source, 0 });
+    }
+    data.sourceCount = static_cast<int>(data.sources.size());
 
-    for (auto& t : j["terminals"]) {
+    for (const auto& t : j["terminals"]) {
         GridPos pos;
         pos.layer = t["layer"].get<int>();
         pos.row   = t["row"].get<int>();
         pos.col   = t["col"].get<int>();
         data.terminals.push_back(pos);
+        data.terminalNetworks.push_back(t.value("network", 0));
     }
 
     data.cells.resize(data.depth);
@@ -50,12 +66,17 @@ static LevelData ParseLevelFromStream(std::istream& stream) {
         for (int r = 0; r < data.height; r++) {
             data.cells[l][r].resize(data.width);
             for (int c = 0; c < data.width; c++) {
-                auto& cell = j["cells"][l][r][c];
-                data.cells[l][r][c].type = StringToPipeType(
-                    cell["type"].get<std::string>()
-                );
-                for (auto& rot : cell["rotations"]) {
-                    data.cells[l][r][c].rotationHistory.push_back(rot.get<int>());
+                const auto& cell = j["cells"][l][r][c];
+                Pipe& p = data.cells[l][r][c];
+                p.type = StringToPipeType(cell["type"].get<std::string>());
+                for (const auto& rot : cell["rotations"]) {
+                    p.rotationHistory.push_back(rot.get<int>());
+                }
+                if (cell.contains("solution")) {
+                    p.solutionMask = static_cast<uint8_t>(cell["solution"].get<int>());
+                }
+                if (cell.contains("network")) {
+                    p.solutionNetwork = cell["network"].get<int>();
                 }
             }
         }
@@ -65,18 +86,17 @@ static LevelData ParseLevelFromStream(std::istream& stream) {
 }
 
 LevelData LoadLevelByIndex(int index) {
-    // —— 第12关（index == 11）：随机关卡 ——
-    if (index == 11) {
+    // —— 第 30 关（index == ENDLESS_LEVEL_INDEX）：无尽随机工坊 ——
+    if (index == ENDLESS_LEVEL_INDEX) {
         uint32_t seed;
-        if (g_levelIsReplay) {
-            // 重开/replay：复用上一次的种子，关卡不变
+        if (g_levelIsReplay && g_levelSavedSeed != 0) {
             seed = g_levelSavedSeed;
-            g_levelIsReplay = false;  // 复位，下次默认新种子
+            g_levelIsReplay = false;
         } else {
-            // 从选关菜单进入：生成全新种子
             std::random_device rd;
             seed = rd();
-            g_levelSavedSeed = seed;  // 保存，供后续重开使用
+            if (seed == 0) seed = 20261213u;
+            g_levelSavedSeed = seed;
         }
         return GenerateRandomLevel(seed);
     }
@@ -86,13 +106,13 @@ LevelData LoadLevelByIndex(int index) {
 
     std::ifstream file(filename);
     if (!file.is_open()) {
-        return LevelData{};   // 文件不存在
+        return LevelData{};
     }
 
     return ParseLevelFromStream(file);
 }
 
-void AttachLevelToRuntime(const LevelData& data, GameRuntime& runtime) {
+void AttachLevelToRuntime(LevelData& data, GameRuntime& runtime) {
     // 保存所有管道的初始旋转序列（供 ResetLevel 使用）
     runtime.initialHistory.clear();
     runtime.initialHistory.resize(data.depth);
@@ -108,30 +128,105 @@ void AttachLevelToRuntime(const LevelData& data, GameRuntime& runtime) {
     }
 
     runtime.moveCount = 0;
+    runtime.hintCount = 0;
     runtime.elapsedTime = 0.0f;
+    runtime.hasConflict = false;
+    runtime.connectedTerminals = 0;
+    runtime.totalTerminals = static_cast<int>(data.terminals.size());
+
     runtime.selectedLayer = -1;
     runtime.selectedRow = -1;
     runtime.selectedCol = -1;
     runtime.activeLayer = 0;
+    runtime.layerFilter = -1;
+    runtime.precisionSelectMode = false;
+
+    runtime.hintActive = false;
+    runtime.hintPos = { -1, -1, -1 };
+    runtime.hintTargetMask = 0;
+    runtime.hintToastTimer = 0.0f;
+    runtime.hintNoneFound = false;
+
+    // 重置教学追踪
+    runtime.tutSelectedPipe = false;
+    runtime.tutRotatedPipe = false;
+    runtime.tutOrbitedCam = false;
+    runtime.tutZoomedCam = false;
+    runtime.tutPannedCam = false;
+    runtime.tutUsedLayerSlice = false;
+    runtime.tutRestoredAllLayers = false;
+    runtime.tutUsedClickThrough = false;
+    runtime.tutUsedPrecisionMode = false;
+    runtime.tutMovedPrecisionCursor = false;
+    runtime.tutUsedHint = false;
+
     runtime.boardChanged = false;
-    runtime.connectivityUpdated = false;
+    runtime.connectivityUpdated = true;
     runtime.levelLoaded = true;
     runtime.levelCompleted = false;
-    runtime.completeDelayTimer = 0.0f;   
+    runtime.completeDelayTimer = 0.0f;
+
+    // 进关第 0 帧即计算一次连通状态，让水源和已有连接立刻发光
+    SolveBFS(data, &runtime);
+}
+
+void SavePlayerProgress(const PlayerProgress& prog) {
+    std::ofstream file("progress.dat");
+    if (file.is_open()) {
+        file << "V2 " << prog.unlockedMask << " " << prog.clearedMask << "\n";
+    }
+}
+
+PlayerProgress LoadPlayerProgress() {
+    PlayerProgress prog;
+    std::ifstream file("progress.dat");
+    if (!file.is_open()) {
+        return prog;
+    }
+
+    std::string token;
+    if (!(file >> token)) {
+        return prog;
+    }
+
+    if (token == "V2") {
+        uint32_t u = 1u, c = 0u;
+        if (file >> u >> c) {
+            prog.unlockedMask = u | 1u | (1u << ENDLESS_LEVEL_INDEX);
+            prog.clearedMask  = c;
+        }
+    } else {
+        // 兼容旧版单一整数格式（0..maxUnlocked 视为已解锁，0..maxUnlocked-1 视为已通关）
+        try {
+            int maxUnlocked = std::stoi(token);
+            if (maxUnlocked < 0) maxUnlocked = 0;
+            if (maxUnlocked >= GAME_TOTAL_LEVELS) maxUnlocked = GAME_TOTAL_LEVELS - 1;
+            for (int i = 0; i <= maxUnlocked && i < GAME_TOTAL_LEVELS; ++i) {
+                prog.unlockedMask |= (1u << i);
+            }
+            for (int i = 0; i < maxUnlocked && i < ENDLESS_LEVEL_INDEX; ++i) {
+                prog.clearedMask |= (1u << i);
+            }
+        } catch (...) {
+            // 保持默认进度
+        }
+    }
+    return prog;
 }
 
 void SaveProgress(int index) {
-    std::ofstream file("progress.dat");
-    if (file.is_open()) {
-        file << index;
+    PlayerProgress prog = LoadPlayerProgress();
+    for (int i = 0; i <= index && i < GAME_TOTAL_LEVELS; ++i) {
+        prog.unlockedMask |= (1u << i);
     }
+    SavePlayerProgress(prog);
 }
 
 int LoadProgress() {
-    std::ifstream file("progress.dat");
-    int index = 0;  // 默认返回 0（仅第1关解锁）
-    if (file.is_open()) {
-        file >> index;
+    PlayerProgress prog = LoadPlayerProgress();
+    int highest = 0;
+    for (int i = 0; i < ENDLESS_LEVEL_INDEX; ++i) {
+        if (prog.isUnlocked(i)) highest = i;
     }
-    return index;
+    return highest;
 }

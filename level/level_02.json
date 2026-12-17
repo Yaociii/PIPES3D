@@ -1,144 +1,189 @@
 {
-    "name": "Level 02",
-    "width": 4,
-    "height": 4,
-    "depth": 1,
-    "source": {
-        "layer": 0,
-        "row": 1,
-        "col": 1
-    },
-    "terminals": [
+  "cells": [
+    [
+      [
         {
-            "layer": 0,
-            "row": 0,
-            "col": 0
+          "network": 0,
+          "rotations": [],
+          "solution": 16,
+          "type": "TERMINAL"
         },
         {
-            "layer": 0,
-            "row": 2,
-            "col": 0
+          "network": 0,
+          "rotations": [
+            2,
+            2,
+            2
+          ],
+          "solution": 17,
+          "type": "L_BEND"
         },
         {
-            "layer": 0,
-            "row": 3,
-            "col": 3
+          "network": 0,
+          "rotations": [],
+          "solution": 2,
+          "type": "TERMINAL"
         },
         {
-            "layer": 0,
-            "row": 0,
-            "col": 3
-        },
-        {
-            "layer": 0,
-            "row": 0,
-            "col": 2
+          "network": 0,
+          "rotations": [],
+          "solution": 16,
+          "type": "TERMINAL"
         }
-    ],
-    "cells": [
-        [
-            [
-                {
-                    "type": "TERMINAL",
-                    "rotations": []
-                },
-                {
-                    "type": "L_BEND",
-                    "rotations": [
-                        2,
-                        2,
-                        2
-                    ]
-                },
-                {
-                    "type": "TERMINAL",
-                    "rotations": []
-                },
-                {
-                    "type": "TERMINAL",
-                    "rotations": []
-                }
-            ],
-            [
-                {
-                    "type": "L_BEND",
-                    "rotations": [
-                        0,
-                        0,
-                        2
-                    ]
-                },
-                {
-                    "type": "CROSS",
-                    "rotations": []
-                },
-                {
-                    "type": "L_BEND",
-                    "rotations": [
-                        0,
-                        0,
-                        2,
-                        2,
-                        2
-                    ]
-                },
-                {
-                    "type": "STRAIGHT",
-                    "rotations": []
-                }
-            ],
-            [
-                {
-                    "type": "TERMINAL",
-                    "rotations": []
-                },
-                {
-                    "type": "STRAIGHT",
-                    "rotations": [
-                        0
-                    ]
-                },
-                {
-                    "type": "L_BEND",
-                    "rotations": [
-                        2,
-                        2,
-                        2
-                    ]
-                },
-                {
-                    "type": "L_BEND",
-                    "rotations": [
-                        2
-                    ]
-                }
-            ],
-            [
-                {
-                    "type": "L_BEND",
-                    "rotations": [
-                        2,
-                        2,
-                        2
-                    ]
-                },
-                {
-                    "type": "T_JUNC",
-                    "rotations": [
-                        2
-                    ]
-                },
-                {
-                    "type": "STRAIGHT",
-                    "rotations": [
-                        0
-                    ]
-                },
-                {
-                    "type": "TERMINAL",
-                    "rotations": []
-                }
-            ]
-        ]
+      ],
+      [
+        {
+          "network": 0,
+          "rotations": [
+            0,
+            0,
+            2
+          ],
+          "solution": 33,
+          "type": "L_BEND"
+        },
+        {
+          "network": 0,
+          "rotations": [],
+          "solution": 51,
+          "type": "CROSS"
+        },
+        {
+          "network": 0,
+          "rotations": [
+            0,
+            0,
+            2,
+            2,
+            2
+          ],
+          "solution": 18,
+          "type": "L_BEND"
+        },
+        {
+          "network": 0,
+          "rotations": [],
+          "solution": 48,
+          "type": "STRAIGHT"
+        }
+      ],
+      [
+        {
+          "network": 0,
+          "rotations": [],
+          "solution": 16,
+          "type": "TERMINAL"
+        },
+        {
+          "network": 0,
+          "rotations": [
+            0
+          ],
+          "solution": 48,
+          "type": "STRAIGHT"
+        },
+        {
+          "network": 0,
+          "rotations": [
+            2,
+            2,
+            2
+          ],
+          "solution": 33,
+          "type": "L_BEND"
+        },
+        {
+          "network": 0,
+          "rotations": [
+            2
+          ],
+          "solution": 34,
+          "type": "L_BEND"
+        }
+      ],
+      [
+        {
+          "network": 0,
+          "rotations": [
+            2,
+            2,
+            2
+          ],
+          "solution": 33,
+          "type": "L_BEND"
+        },
+        {
+          "network": 0,
+          "rotations": [
+            2
+          ],
+          "solution": 35,
+          "type": "T_JUNC"
+        },
+        {
+          "network": 0,
+          "rotations": [
+            0
+          ],
+          "solution": 3,
+          "type": "STRAIGHT"
+        },
+        {
+          "network": 0,
+          "rotations": [],
+          "solution": 2,
+          "type": "TERMINAL"
+        }
+      ]
     ]
+  ],
+  "depth": 1,
+  "height": 4,
+  "name": "Level 02",
+  "source": {
+    "col": 1,
+    "layer": 0,
+    "row": 1
+  },
+  "sources": [
+    {
+      "col": 1,
+      "layer": 0,
+      "network": 0,
+      "row": 1
+    }
+  ],
+  "terminals": [
+    {
+      "col": 0,
+      "layer": 0,
+      "network": 0,
+      "row": 0
+    },
+    {
+      "col": 0,
+      "layer": 0,
+      "network": 0,
+      "row": 2
+    },
+    {
+      "col": 3,
+      "layer": 0,
+      "network": 0,
+      "row": 3
+    },
+    {
+      "col": 3,
+      "layer": 0,
+      "network": 0,
+      "row": 0
+    },
+    {
+      "col": 2,
+      "layer": 0,
+      "network": 0,
+      "row": 0
+    }
+  ],
+  "width": 4
 }

@@ -35,10 +35,13 @@
     <ClCompile Include="render\pipe_model.cpp" />
     <ClCompile Include="render\renderer.cpp" />
     <ClCompile Include="render\water_effect.cpp" />
+    <ClCompile Include="ui\font_manager.cpp" />
     <ClCompile Include="ui\hud.cpp" />
+    <ClCompile Include="ui\i18n.cpp" />
     <ClCompile Include="ui\menu.cpp" />
     <ClCompile Include="ui\popup.cpp" />
     <ClCompile Include="ui\select.cpp" />
+    <ClCompile Include="ui\tutorial.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="audio\audio_manager.h" />
@@ -58,10 +61,13 @@
     <ClInclude Include="render\pipe_model.h" />
     <ClInclude Include="render\renderer.h" />
     <ClInclude Include="render\water_effect.h" />
+    <ClInclude Include="ui\font_manager.h" />
     <ClInclude Include="ui\hud.h" />
+    <ClInclude Include="ui\i18n.h" />
     <ClInclude Include="ui\menu.h" />
     <ClInclude Include="ui\popup.h" />
     <ClInclude Include="ui\select.h" />
+    <ClInclude Include="ui\tutorial.h" />
     <ClInclude Include="ui\ui.h" />
   </ItemGroup>
   <ItemGroup>
@@ -79,6 +85,25 @@
     <None Include="level\level_08.json" />
     <None Include="level\level_09.json" />
     <None Include="level\level_10.json" />
+    <None Include="level\level_11.json" />
+    <None Include="level\level_12.json" />
+    <None Include="level\level_13.json" />
+    <None Include="level\level_14.json" />
+    <None Include="level\level_15.json" />
+    <None Include="level\level_16.json" />
+    <None Include="level\level_17.json" />
+    <None Include="level\level_18.json" />
+    <None Include="level\level_19.json" />
+    <None Include="level\level_20.json" />
+    <None Include="level\level_21.json" />
+    <None Include="level\level_22.json" />
+    <None Include="level\level_23.json" />
+    <None Include="level\level_24.json" />
+    <None Include="level\level_25.json" />
+    <None Include="level\level_26.json" />
+    <None Include="level\level_27.json" />
+    <None Include="level\level_28.json" />
+    <None Include="level\level_29.json" />
     <None Include="Pipes.slnx" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
@@ -154,7 +179,7 @@
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
     <PostBuildEvent>
-      <Command>copy /Y "$(ProjectDir)level\level_0*.json" "$(OutDir)"</Command>
+      <Command>copy /Y "$(ProjectDir)level\level_*.json" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -176,7 +201,7 @@
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
     <PostBuildEvent>
-      <Command>copy /Y "$(ProjectDir)level\level_0*.json" "$(OutDir)"</Command>
+      <Command>copy /Y "$(ProjectDir)level\level_*.json" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -199,7 +224,7 @@
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
     <PostBuildEvent>
-      <Command>copy /Y "$(ProjectDir)level\level_0*.json" "$(OutDir)"</Command>
+      <Command>copy /Y "$(ProjectDir)level\level_*.json" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -224,7 +249,7 @@
       <EnableSegmentHeap>true</EnableSegmentHeap>
     </Manifest>
     <PostBuildEvent>
-      <Command>copy /Y "$(ProjectDir)level\level_0*.json" "$(OutDir)"</Command>
+      <Command>copy /Y "$(ProjectDir)level\level_*.json" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

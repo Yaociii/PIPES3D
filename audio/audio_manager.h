@@ -19,6 +19,8 @@ void AudioPlaySFX_PageTurn();    // 页面改变
 void AudioPlaySFX_Rotate();    // 管道旋转
 void AudioPlaySFX_Complete();  // 通关
 void AudioPlaySFX_Reset();     // 重置关卡
+void AudioPlaySFX_LockHit(int hitCount); // 撬锁敲击（音高随连击次数递进升高）
+void AudioPlaySFX_LockBreak();           // 锁崩解解锁音效
 
 // 音量控制
 void AudioSetMusicVolume(float vol);   // 0.0 ~ 1.0

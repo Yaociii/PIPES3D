@@ -41,7 +41,7 @@ void AudioUpdate()
     UpdateMusicStream(bgmComplete);
 }
 
-// ===== 音量控制 =====
+// 音量控制 
 
 void AudioSetMusicVolume(float vol)
 {
@@ -81,7 +81,7 @@ void AudioStopBGM() {
     StopMusicStream(bgmComplete);
 }
 
-// ===== 音效（播放前应用当前音量）=====
+// 音效（播放前应用当前音量）
 
 void AudioPlaySFX_Select()
 {
@@ -91,12 +91,14 @@ void AudioPlaySFX_Select()
 
 void AudioPlaySFX_PageTurn()
 {
+    SetSoundPitch(sfxPageTurn, 1.0f);
     SetSoundVolume(sfxPageTurn, sfxVolume);
     PlaySound(sfxPageTurn);
 }
 
 void AudioPlaySFX_Rotate()
 {
+    SetSoundPitch(sfxRotate, 1.0f);
     SetSoundVolume(sfxRotate, sfxVolume);
     PlaySound(sfxRotate);
 }
@@ -109,11 +111,32 @@ void AudioPlaySFX_Complete()
 
 void AudioPlaySFX_Reset()
 {
+    SetSoundPitch(sfxReset, 1.0f);
     SetSoundVolume(sfxReset, sfxVolume);
     PlaySound(sfxReset);
 }
 
-// ===== 清理 =====
+void AudioPlaySFX_LockHit(int hitCount)
+{
+    float pitch = 0.88f + static_cast<float>(hitCount) * 0.16f;
+    if (pitch > 1.75f) pitch = 1.75f;
+    SetSoundPitch(sfxRotate, pitch);
+    SetSoundVolume(sfxRotate, sfxVolume);
+    PlaySound(sfxRotate);
+}
+
+void AudioPlaySFX_LockBreak()
+{
+    SetSoundPitch(sfxReset, 1.32f);
+    SetSoundVolume(sfxReset, sfxVolume);
+    PlaySound(sfxReset);
+
+    SetSoundPitch(sfxPageTurn, 1.38f);
+    SetSoundVolume(sfxPageTurn, sfxVolume * 0.9f);
+    PlaySound(sfxPageTurn);
+}
+
+// 清理 
 void AudioClose()
 {
     UnloadMusicStream(bgmMenu);

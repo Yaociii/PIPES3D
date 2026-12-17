@@ -1,15 +1,22 @@
 #pragma once
 #include "../core/pipe.h"
 #include <cstdint>
+#include <string>
 
 /**
- * 生成一个随机关卡数据（第12关专用）
- *
- * 内部使用 Kruskal 算法生成随机连通树，
- * 再通过剪枝制造 EMPTY 格子，自动选择水源和终端，
- * 最终返回可直接使用的 LevelData。
- *
- * @param seed  随机种子，相同种子可复现同一关卡
- * @return      返回生成的 LevelData
+ * 生成自定义规格的关卡（支持 1 / 2 / 3 个互不相交水源网络，并自动记录标准解掩码）
+ */
+LevelData GenerateCustomLevel(
+    int width,
+    int height,
+    int depth,
+    float emptyRatio,
+    int numSources,
+    uint32_t seed,
+    const std::string& name = "Random Level"
+);
+
+/**
+ * 生成无尽随机关卡（第 30 关专用，随机包含 1~3 个互不相交的水源网络）
  */
 LevelData GenerateRandomLevel(uint32_t seed);

@@ -1,110 +1,108 @@
 #include "popup.h"
+#include "i18n.h"
+#include "font_manager.h"
+#include <cstdio>
+#include <algorithm>
 
-//返回的是弹窗状态
 PopupAction UIDrawPausePopup()
 {
-    //将后面的背景半透明化
-    DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(),MASK);
-    //弹窗盘面的大小
-    Rectangle panel = { GetScreenWidth() / 8, GetScreenHeight() / 6,GetScreenWidth() * 3 / 4 , GetScreenHeight() * 2 / 3 };
-    DrawRectangleRounded(panel, BTN_ROUND_RATE, ROUND_SEGMENTS, BG);
-    // 按钮定义
-    MenuButton btResume={ {panel.x + panel.width / 9, panel.y + panel.height / 4, panel.width / 3, panel.height / 4}, "RESUME",SMALL};
-    MenuButton btRestart={ {panel.x + panel.width *5/ 9, panel.y + panel.height/4, panel.width / 3, panel.height / 4}, "RESTART", SMALL };
-    MenuButton btBack={ {panel.x + panel.width / 9, panel.y +panel.height*3/4, panel.width/3, panel.height / 4}, "BACK TO MENU", SMALL };
-    MenuButton btReturn = { {panel.x + panel.width *5/9 , panel.y+panel.height*3/4 , panel.width /3, panel.height / 4}, "BACK TO SELECT", SMALL };
-    bool isResume = CheckCollisionPointRec(GetMousePosition(), btResume.rect);
-    bool isRestart = CheckCollisionPointRec(GetMousePosition(), btRestart.rect);
-    bool isBack = CheckCollisionPointRec(GetMousePosition(), btBack.rect);
-    bool isReturn = CheckCollisionPointRec (GetMousePosition(), btReturn.rect);
-    // 标题
-    std::string text = "PAUSED";
-    int textWidth = MeasureText(text.c_str(), BIG);
-    //绘制按键
-    DrawText(text.c_str(),panel.x+(panel.width - textWidth) / 2, panel.y + BIG, BIG, TEXT);
-    DrawMenuButton(btResume, isResume);
-    DrawMenuButton(btRestart, isRestart);
-    DrawMenuButton(btBack, isBack);
-    DrawMenuButton(btReturn, isReturn);
-    PopupAction state = PopupAction::NONE;
+    float sw = (float)GetScreenWidth();
+    float sh = (float)GetScreenHeight();
 
-    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
-    {
-        if (isResume)
-        {
-            state = PopupAction::RESUME;
-        }
-        if (isRestart)
-        {
-            state = PopupAction::RESTART;
-        }
-        if (isBack)
-        {
-            state = PopupAction::BACK_TO_MENU;
-        }
-        if (isReturn)
-        {
-            state = PopupAction::BACK_TO_SELECT;
-        }
+    DrawRectangle(0, 0, (int)sw, (int)sh, PX_MASK);
+
+    float pw = std::min(520.0f, sw * 0.72f);
+    float ph = std::min(430.0f, sh * 0.68f);
+    Rectangle panel = { (sw - pw) * 0.5f, (sh - ph) * 0.5f, pw, ph };
+    DrawPixelPanel(panel, PX_CARD, PX_BORDER, 3, 6);
+
+    // 鏍囬鑹插甫
+    DrawRectangle((int)panel.x + 3, (int)panel.y + 3, (int)panel.width - 6, 54, PX_VIOLET);
+    DrawPixelTextCentered(Tr(TextId::PAUSE_TITLE), panel.x + panel.width * 0.5f, panel.y + 14.0f, PX_H1 - 4.0f, WHITE);
+
+    float padX = 34.0f;
+    float gap = 16.0f;
+    float btnW = (panel.width - padX * 2.0f - gap) * 0.5f;
+    float btnH = 56.0f;
+    float row1Y = panel.y + 92.0f;
+    float row2Y = row1Y + btnH + 18.0f;
+    float row3Y = row2Y + btnH + 18.0f;
+
+    PopupAction act = PopupAction::NONE;
+    if (IsKeyPressed(KEY_P) || IsKeyPressed(KEY_ESCAPE)) {
+        return PopupAction::RESUME;
     }
-    return state;
+
+    if (DrawPixelButton({ panel.x + padX, row1Y, btnW, btnH }, Tr(TextId::BTN_RESUME), PX_BODY, true, PX_BLUE)) {
+        act = PopupAction::RESUME;
+    }
+    if (DrawPixelButton({ panel.x + padX + btnW + gap, row1Y, btnW, btnH }, Tr(TextId::BTN_RESTART), PX_BODY, false, PX_AMBER)) {
+        act = PopupAction::RESTART;
+    }
+    // 涓棿鏁村锛氳鍒欎笌鎿嶄綔鍥鹃壌鎸夐挳
+    if (DrawPixelButton({ panel.x + padX, row2Y, panel.width - padX * 2.0f, btnH }, Tr(TextId::BTN_RULE_BOOK), PX_BODY, false, PX_GREEN)) {
+        act = PopupAction::OPEN_RULE;
+    }
+    if (DrawPixelButton({ panel.x + padX, row3Y, btnW, btnH }, Tr(TextId::BTN_BACK_SELECT), PX_BODY, false, PX_VIOLET)) {
+        act = PopupAction::BACK_TO_SELECT;
+    }
+    if (DrawPixelButton({ panel.x + padX + btnW + gap, row3Y, btnW, btnH }, Tr(TextId::BTN_BACK_MENU), PX_BODY, false, PX_RED)) {
+        act = PopupAction::BACK_TO_MENU;
+    }
+
+    return act;
 }
 
-
-//结算页面的状态
-PopupAction UIDrawCompletePopup(float passTime, int moveCount)//计时
+PopupAction UIDrawCompletePopup(float passTime, int moveCount, int hintCount, bool isEndless)
 {
+    float sw = (float)GetScreenWidth();
+    float sh = (float)GetScreenHeight();
 
-    int sw = GetScreenWidth();
-    int sh = GetScreenHeight();
-    DrawRectangle(0, 0, sw, sh, MASK);
-    //弹窗
-    Rectangle panel = { sw / 8, sh/ 6,sw * 3 / 4 , sh * 2 / 3 };
-    DrawRectangleRounded(panel, BTN_ROUND_RATE, ROUND_SEGMENTS, BG);
-    std::string text = "LEVEL COMPLETE!";
-    int textWidth = MeasureText(text.c_str(), BIG);
-    DrawText(text.c_str(), panel.x +(panel.width- textWidth) / 2, panel.y + BIG, BIG, TEXT);
-    // 显示用时步数
-    char timeBuf[128], moveBuf[128];
-    sprintf_s(timeBuf, "Time Used: %.2f Seconds", passTime);
-    sprintf_s(moveBuf, "Total Moves: %d", moveCount);
-    
-    DrawText(timeBuf, panel.x+panel.width/2-MeasureText(timeBuf,MIDDLE)/2, panel.y + panel.height / 5, MIDDLE, TEXT);
-    DrawText(moveBuf, panel.x+panel.width/2- MeasureText(moveBuf, MIDDLE) / 2, panel.y + panel.height / 5+1.5*MIDDLE, MIDDLE, TEXT);
+    DrawRectangle(0, 0, (int)sw, (int)sh, PX_MASK);
 
-    // 按钮
-    MenuButton btNext{ {panel.x +panel.width/9, panel.y +panel.height*2/5, panel.width/3, panel.height/5}, "NEXT LEVEL", SMALL};
-    MenuButton btReplay{ {panel.x + panel.width*5 / 9, panel.y + panel.height * 2 / 5, panel.width /3,panel.height/5}, "REPLAY",SMALL };
-    MenuButton btBack{ {panel.x + panel.width /9, panel.y + panel.height * 7 / 10, panel.width/3,panel.height / 5}, "BACK TO MENU", SMALL };
-    MenuButton btReturn = { {panel.x + panel.width * 5/9, panel.y + panel.height * 7 / 10, panel.width/3,panel.height / 5}, "BACK TO SELECT", SMALL};
-    bool isNext = CheckCollisionPointRec(GetMousePosition(), btNext.rect);
-    bool isReplay = CheckCollisionPointRec(GetMousePosition(), btReplay.rect);
-    bool isBack = CheckCollisionPointRec(GetMousePosition(), btBack.rect);
-    bool isReturn = CheckCollisionPointRec(GetMousePosition(), btReturn.rect);
-    DrawMenuButton(btNext, isNext);
-    DrawMenuButton(btReplay, isReplay);
-    DrawMenuButton(btBack, isBack);
-    DrawMenuButton(btReturn, isReturn);
-    //返回值的判断
+    float pw = std::min(560.0f, sw * 0.76f);
+    float ph = std::min(460.0f, sh * 0.72f);
+    Rectangle panel = { (sw - pw) * 0.5f, (sh - ph) * 0.5f, pw, ph };
+    DrawPixelPanel(panel, PX_CARD, PX_BORDER, 3, 6);
+
+    // 鑳滃埄鑹插甫
+    DrawRectangle((int)panel.x + 3, (int)panel.y + 3, (int)panel.width - 6, 58, PX_GREEN);
+    DrawPixelTextCentered(Tr(TextId::COMPLETE_TITLE), panel.x + panel.width * 0.5f, panel.y + 15.0f, PX_H1 - 2.0f, WHITE);
+
+    // 缁熻淇℃伅鍗＄墖
+    Rectangle statBox = { panel.x + 34.0f, panel.y + 80.0f, panel.width - 68.0f, 122.0f };
+    DrawRectangleRec(statBox, PX_CARD_ALT);
+    DrawRectangleLinesEx(statBox, 2.0f, PX_BEVEL_DARK);
+
+    char timeBuf[96], moveBuf[96], hintBuf[96];
+    std::snprintf(timeBuf, sizeof(timeBuf), Tr(TextId::COMPLETE_TIME_FMT), passTime);
+    std::snprintf(moveBuf, sizeof(moveBuf), Tr(TextId::COMPLETE_MOVES_FMT), moveCount);
+    std::snprintf(hintBuf, sizeof(hintBuf), Tr(TextId::COMPLETE_HINTS_FMT), hintCount);
+
+    DrawPixelTextCentered(timeBuf, statBox.x + statBox.width * 0.5f, statBox.y + 14.0f, PX_BODY + 2.0f, PX_TEXT);
+    DrawPixelTextCentered(moveBuf, statBox.x + statBox.width * 0.5f, statBox.y + 50.0f, PX_BODY + 2.0f, PX_TEXT);
+    DrawPixelTextCentered(hintBuf, statBox.x + statBox.width * 0.5f, statBox.y + 86.0f, PX_BODY, PX_TEXT_MUTED);
+
+    float padX = 34.0f;
+    float gap = 16.0f;
+    float btnW = (panel.width - padX * 2.0f - gap) * 0.5f;
+    float btnH = 58.0f;
+    float row1Y = statBox.y + statBox.height + 26.0f;
+    float row2Y = row1Y + btnH + 18.0f;
+
     PopupAction ret = PopupAction::NONE;
-    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
-    {
-        if (isNext)
-        {
-            ret = PopupAction::NEXT_LEVEL;
-        }
-        if (isReplay)
-        {
-            ret = PopupAction::REPLAY;
-        }
-        if (isBack)
-        {
-            ret = PopupAction::BACK_TO_MENU;
-        }
-        if (isReturn)
-        {
-            ret = PopupAction::BACK_TO_SELECT;
-        }
+    const char* nextLbl = isEndless ? Tr(TextId::BTN_NEW_RANDOM) : Tr(TextId::BTN_NEXT_LEVEL);
+    if (DrawPixelButton({ panel.x + padX, row1Y, btnW, btnH }, nextLbl, PX_BODY, true, PX_BLUE)) {
+        ret = PopupAction::NEXT_LEVEL;
+    }
+    if (DrawPixelButton({ panel.x + padX + btnW + gap, row1Y, btnW, btnH }, Tr(TextId::BTN_REPLAY), PX_BODY, false, PX_AMBER)) {
+        ret = PopupAction::REPLAY;
+    }
+    if (DrawPixelButton({ panel.x + padX, row2Y, btnW, btnH }, Tr(TextId::BTN_BACK_SELECT), PX_BODY, false, PX_VIOLET)) {
+        ret = PopupAction::BACK_TO_SELECT;
+    }
+    if (DrawPixelButton({ panel.x + padX + btnW + gap, row2Y, btnW, btnH }, Tr(TextId::BTN_BACK_MENU), PX_BODY, false, PX_RED)) {
+        ret = PopupAction::BACK_TO_MENU;
     }
 
     return ret;

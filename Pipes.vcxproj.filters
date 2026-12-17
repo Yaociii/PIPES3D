@@ -108,7 +108,7 @@
     <ClCompile Include="audio\audio_manager.cpp">
       <Filter>源文件\audio</Filter>
     </ClCompile>
-    <ClCompile Include="ime_guard.cpp">
+    <ClCompile Include="interact\ime_guard.cpp">
       <Filter>源文件\interact</Filter>
     </ClCompile>
   </ItemGroup>
@@ -152,9 +152,6 @@
     <ClInclude Include="level\random_level_generator.h">
       <Filter>头文件\level</Filter>
     </ClInclude>
-    <ClInclude Include="json.hpp">
-      <Filter>头文件\render</Filter>
-    </ClInclude>
     <ClInclude Include="ui\hud.h">
       <Filter>头文件\ui</Filter>
     </ClInclude>
@@ -176,7 +173,10 @@
     <ClInclude Include="audio\audio_manager.h">
       <Filter>头文件\audio</Filter>
     </ClInclude>
-    <ClInclude Include="ime_guard.h">
+    <ClInclude Include="json.hpp">
+      <Filter>资源文件</Filter>
+    </ClInclude>
+    <ClInclude Include="interact\ime_guard.h">
       <Filter>头文件\interact</Filter>
     </ClInclude>
   </ItemGroup>
@@ -216,6 +216,9 @@
       <Filter>资源文件</Filter>
     </None>
     <None Include="level\level_10.json">
+      <Filter>资源文件</Filter>
+    </None>
+    <None Include="level\level_11.json">
       <Filter>资源文件</Filter>
     </None>
   </ItemGroup>
